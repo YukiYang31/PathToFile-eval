@@ -1,0 +1,25 @@
+== unit loader
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java:102: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+		return create(Path.of(location).toFile());
+		                                      ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:171: warning: [return] incompatible types in return.
+		return new NestedPath(this, first);
+		       ^
+  type of expression: @MaybeToFileSupported NestedPath
+  method return type: @PolyToFileSupported Path
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:58: warning: [override.return] Incompatible return type.
+	public NestedFileSystem getFileSystem() {
+	       ^
+  found   : @MaybeToFileSupported NestedFileSystem
+  required: @PolyToFileSupported FileSystem
+  Consequence: method in @ToFileSupported NestedPath
+    @MaybeToFileSupported NestedFileSystem getFileSystem(@MaybeToFileSupported NestedPath this)
+  cannot override method in @ToFileSupported Path
+    @PolyToFileSupported FileSystem getFileSystem(@PolyToFileSupported Path this)
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+3 warnings

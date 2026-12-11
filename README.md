@@ -1,0 +1,116 @@
+# PathToFile Checker: evaluation on seven libraries
+
+This directory runs the PathToFile Checker on seven open-source Java libraries
+and records what it reports.
+
+## The checker
+
+The PathToFile Checker is not yet part of a Checker Framework release. It is in
+two open pull requests, and this evaluation requires both:
+
+| Pull request | Contents | Commit used |
+|---|---|---|
+| [typetools/checker-framework#8808](https://github.com/typetools/checker-framework/pull/8808) | the checker | `db8328a541` |
+| [typetools/jdk#306](https://github.com/typetools/jdk/pull/306) | its annotations in the annotated JDK | `0b5388176e6` |
+
+The branch of both pull requests is `to-file-supported`, in
+`mernst/checker-framework` and `mernst/jdk`. The Checker Framework build uses
+the annotated JDK in the sibling directory `jdk`, so clone the two side by side
+and build:
+
+```sh
+git clone -b to-file-supported https://github.com/mernst/checker-framework.git
+git clone -b to-file-supported --depth 1 https://github.com/mernst/jdk.git
+(cd checker-framework && ./gradlew assembleForJavac)
+```
+
+The scripts here use `checker/bin/javac` and `checker/dist/checker-qual.jar`
+from that build. They look for it in `../checker-framework`, which is where it
+is if this directory is next to the two above. Set the environment variable
+`CF` to use another location.
+
+## Reproducing
+
+```sh
+./run-all.sh
+```
+
+This fetches the seven libraries at fixed commits (each library's default
+branch as of 2026-12-01), counts and type-checks each one, and rewrites
+`summary.csv` and every file in `results/`.
+
+To run one library: `./setup.sh <subject>`, then `./run.sh count <subject>` and
+`./run.sh check <subject>`. The subject names are in `subjects.txt`.
+
+```sh
+./repro/run.sh
+```
+
+This runs the latest released jars of Liquibase and maven-resolver and prints
+each `UnsupportedOperationException` that `ANALYSIS.md` reports as reproduced.
+
+### Other requirements
+
+| Tool | Version used | Used for |
+|---|---|---|
+| JDK (`java`, `javac` on the path) | 25 | running the checker, the counter and the reproductions |
+| JDK 17, in `JAVA17_HOME` | 17 | bundletool's Gradle wrapper, which does not run on JDK 25 |
+| git | 2.52 | fetching the libraries |
+| Maven | 3.9.9 | resolving compile classpaths and the jars of the reproductions |
+| [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
+
+JUnit, fabric-loader, spring-boot-loader and bundletool resolve their
+classpaths with their own Gradle wrappers, which download Gradle.
+
+## What is in this directory
+
+Everything here was written by an AI assistant (Claude) directed by the
+authors. The files are of three kinds, kept apart because they need different
+amounts of trust.
+
+### 1. Scripts and their fixed inputs
+
+These decide nothing. They can be read and rerun.
+
+| Path | Contents |
+|---|---|
+| `subjects.txt` | The seven libraries: repository, default branch, commit (the branch's last commit on or before 2026-12-01) |
+| `units.txt` | Which source directories of each library are checked, how the classpath is obtained, and the extra jars, annotation processors and javac options that a few libraries need |
+| `setup.sh` | Fetches each library at its commit, applies its annotations, and resolves its classpaths |
+| `run.sh` | `count` describes one library; `check` runs the checker on it |
+| `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
+| `ToFileSites.java` | The javac plugin that `run.sh count` uses to find `toFile()` call sites and the other counted sites |
+| `repro/run.sh`, `repro/<subject>/Repro.java`, `repro/<subject>/pom.xml` | Programs that run the latest released jars and make the reported `toFile()` calls throw |
+
+### 2. Results: output of the scripts
+
+Nothing in `summary.csv` or `results/` was written or edited by hand or by the
+AI assistant. `./run-all.sh` regenerates all of it.
+
+| Path | Contents |
+|---|---|
+| `summary.csv` | One row per library, and a total |
+| `results/<subject>/counts.tsv` | Java files, code lines, `toFile()` call sites, `Path` implementations, `FileSystem` subclasses, declarations of type `Path` |
+| `results/<subject>/sites.tsv` | Each site behind those counts, with file and line |
+| `results/<subject>/unannotated.log` | Checker output on the library at its commit |
+| `results/<subject>/annotated.log` | Checker output with the annotations applied |
+
+Counts and line numbers in `counts.tsv`, `sites.tsv` and `unannotated.log` are
+those of the checked commit. Line numbers in `annotated.log` are those of the
+annotated source; `ANALYSIS.md` gives the line at the checked commit for each
+warning.
+
+### 3. Judgments made by the AI assistant
+
+These are claims, not measurements.
+
+| Path | Contents | How to check it |
+|---|---|---|
+| `annotations/<subject>.patch` | The annotations added to each library, as diffs against the checked commit. `run-all.sh` does not generate or change them; `setup.sh` applies them as they are. | Read the diffs. Each added line differs from the original line only in annotations, imports and line breaks. |
+| `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `summary.csv`. Its reasons can be read against the library source in `subjects/`, and `repro/run.sh` reruns the reproductions. |
+
+### Not kept
+
+`subjects/` (the fetched libraries), `work/` (classpaths and file lists) and
+`repro/<subject>/lib`, `classes`, `out.log` and `mvn.log` (downloaded jars,
+compiled reproductions and their output) are created by the scripts.

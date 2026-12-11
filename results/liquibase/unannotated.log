@@ -1,0 +1,32 @@
+== unit liquibase-standard
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+liquibase-standard/src/main/java/liquibase/resource/ClassLoaderResourceAccessor.java:151: warning: [argument] incompatible argument for parameter path of PathResource constructor.
+                    returnList.add(new PathResource(path, Paths.get(uri)));
+                                                                   ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:52: warning: [argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
+                return new ZipResourceAccessor(rootPath, Arrays.copyOfRange(paths, 1, paths.length));
+                                               ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:55: warning: [argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
+                return new ZipResourceAccessor(rootPath);
+                                               ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java:78: warning: [return] incompatible types in return.
+        return this.fileSystem.getPath("/");
+                                      ^
+  type of expression: @MaybeToFileSupported Path
+  method return type: @ToFileSupported Path
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: liquibase-standard/src/main/java/liquibase/integration/commandline/Main.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+4 warnings

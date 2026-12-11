@@ -1,0 +1,53 @@
+== unit loader
+src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java:136: warning: [return] incompatible types in return.
+		if (allDirs) return codeSourcePaths;
+		                    ^
+  type of expression: @MaybeToFileSupported List<@ToFileSupported Path>
+  method return type: @MaybeToFileSupported List<@MaybeToFileSupported Path>
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:71: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+	private String gameId;
+	               ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:73: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+	private String gameVersion;
+	               ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:75: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+	private String mappingName;
+	               ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:77: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+	private List<String> namespaces;
+	                     ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:79: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+	private MemoryMappingTree mappings;
+	                          ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:82: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
+	public String getGameId() {
+	              ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:89: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
+	public String getGameVersion() {
+	              ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:96: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
+	public String getMappingName() {
+	              ^
+src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java:103: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
+	public List<String> getNamespaces() {
+	                    ^
+src/main/java/net/fabricmc/loader/impl/discovery/RuntimeModRemapper.java:171: warning: [argument] incompatible argument for parameter srcFile of OutputConsumerPath.addNonClassFiles.
+				outputConsumer.addNonClassFiles(inputJar, NonClassCopyMode.FIX_META_INF, remapper);
+				                                ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java:47: warning: [return] incompatible types in return.
+					return Paths.get(baseUri);
+					                ^
+  type of expression: @MaybeToFileSupported Path
+  method return type: @ToFileSupported Path
+src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java:59: warning: [return] incompatible types in return.
+			return Paths.get(url.toURI());
+			                ^
+  type of expression: @MaybeToFileSupported Path
+  method return type: @ToFileSupported Path
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+13 warnings

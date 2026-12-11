@@ -1,0 +1,264 @@
+diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
+index 37a686b..929ffcb 100644
+--- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
++++ b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
+@@ -20,6 +20,7 @@ import java.nio.file.attribute.BasicFileAttributes;
+ import java.util.function.BiConsumer;
+ import java.util.function.Predicate;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.jspecify.annotations.Nullable;
+ import org.junit.platform.commons.logging.Logger;
+ import org.junit.platform.commons.logging.LoggerFactory;
+@@ -27,22 +28,23 @@ import org.junit.platform.commons.logging.LoggerFactory;
+ /**
+  * @since 1.11
+  */
+-class ClasspathFileVisitor extends SimpleFileVisitor<Path> {
++class ClasspathFileVisitor extends SimpleFileVisitor<@MaybeToFileSupported Path> {
+ 
+ 	private static final Logger logger = LoggerFactory.getLogger(ClasspathFileVisitor.class);
+ 
+-	private final Path basePath;
+-	private final BiConsumer<Path, Path> consumer;
+-	private final Predicate<Path> filter;
++	private final @MaybeToFileSupported Path basePath;
++	private final BiConsumer<@MaybeToFileSupported Path, @MaybeToFileSupported Path> consumer;
++	private final Predicate<@MaybeToFileSupported Path> filter;
+ 
+-	ClasspathFileVisitor(Path basePath, Predicate<Path> filter, BiConsumer<Path, Path> consumer) {
++	ClasspathFileVisitor(@MaybeToFileSupported Path basePath, Predicate<@MaybeToFileSupported Path> filter,
++			BiConsumer<@MaybeToFileSupported Path, @MaybeToFileSupported Path> consumer) {
+ 		this.basePath = basePath;
+ 		this.filter = filter;
+ 		this.consumer = consumer;
+ 	}
+ 
+ 	@Override
+-	public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) {
++	public FileVisitResult visitFile(@MaybeToFileSupported Path file, BasicFileAttributes attributes) {
+ 		if (filter.test(file)) {
+ 			consumer.accept(basePath, file);
+ 		}
+@@ -50,13 +52,13 @@ class ClasspathFileVisitor extends SimpleFileVisitor<Path> {
+ 	}
+ 
+ 	@Override
+-	public FileVisitResult visitFileFailed(Path file, IOException ex) {
++	public FileVisitResult visitFileFailed(@MaybeToFileSupported Path file, IOException ex) {
+ 		logger.warn(ex, () -> "I/O error visiting file: " + file);
+ 		return CONTINUE;
+ 	}
+ 
+ 	@Override
+-	public FileVisitResult postVisitDirectory(Path dir, @Nullable IOException ex) {
++	public FileVisitResult postVisitDirectory(@MaybeToFileSupported Path dir, @Nullable IOException ex) {
+ 		if (ex != null) {
+ 			logger.warn(ex, () -> "I/O error visiting directory: " + dir);
+ 		}
+diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java
+index ec82267..f648eb7 100644
+--- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java
++++ b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java
+@@ -20,6 +20,8 @@ import java.nio.file.Path;
+ import java.util.Map;
+ import java.util.concurrent.atomic.AtomicBoolean;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++
+ /**
+  * @since 1.0
+  */
+@@ -35,8 +37,8 @@ final class CloseablePath implements Closeable {
+ 
+ 	private final AtomicBoolean closed = new AtomicBoolean();
+ 
+-	private final Path path;
+-	private final Closeable delegate;
++	private final @MaybeToFileSupported Path path;
++	private final @MaybeToFileSupported Closeable delegate;
+ 
+ 	static CloseablePath create(URI uri) {
+ 		return create(uri, FileSystemProvider.DEFAULT);
+@@ -73,12 +75,12 @@ final class CloseablePath implements Closeable {
+ 		}
+ 	}
+ 
+-	private CloseablePath(Path path, Closeable delegate) {
++	private CloseablePath(@MaybeToFileSupported Path path, @MaybeToFileSupported Closeable delegate) {
+ 		this.path = path;
+ 		this.delegate = delegate;
+ 	}
+ 
+-	public Path getPath() {
++	public @MaybeToFileSupported Path getPath() {
+ 		return path;
+ 	}
+ 
+@@ -94,7 +96,7 @@ final class CloseablePath implements Closeable {
+ 		@SuppressWarnings("Convert2Lambda") // to support spying using Mockito
+ 		FileSystemProvider DEFAULT = new FileSystemProvider() {
+ 			@Override
+-			public FileSystem newFileSystem(Path path) {
++			public FileSystem newFileSystem(@MaybeToFileSupported Path path) {
+ 				try {
+ 					return FileSystems.newFileSystem(path, Map.of());
+ 				}
+@@ -104,6 +106,6 @@ final class CloseablePath implements Closeable {
+ 			}
+ 		};
+ 
+-		FileSystem newFileSystem(Path path);
++		FileSystem newFileSystem(@MaybeToFileSupported Path path);
+ 	}
+ }
+diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java
+index 8ee7e95..9c12d38 100644
+--- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java
++++ b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java
+@@ -34,6 +34,7 @@ import java.util.function.Predicate;
+ import java.util.function.Supplier;
+ import java.util.stream.Stream;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.junit.platform.commons.PreconditionViolationException;
+ import org.junit.platform.commons.function.Try;
+ import org.junit.platform.commons.io.Resource;
+@@ -163,7 +164,8 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		return resources;
+ 	}
+ 
+-	private static void walkFilesForUri(URI baseUri, Predicate<Path> filter, BiConsumer<Path, Path> consumer) {
++	private static void walkFilesForUri(URI baseUri, Predicate<@MaybeToFileSupported Path> filter,
++			BiConsumer<@MaybeToFileSupported Path, @MaybeToFileSupported Path> consumer) {
+ 		try (CloseablePath closeablePath = CloseablePath.create(baseUri)) {
+ 			Path baseDir = closeablePath.getPath();
+ 			Preconditions.condition(Files.exists(baseDir), () -> "baseDir must exist: " + baseDir);
+@@ -182,7 +184,7 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		}
+ 	}
+ 
+-	private void processClassFileSafely(Path baseDir, String basePackageName, ClassFilter classFilter, Path file,
++	private void processClassFileSafely(@MaybeToFileSupported Path baseDir, String basePackageName, ClassFilter classFilter, @MaybeToFileSupported Path file,
+ 			Consumer<Class<?>> classConsumer) {
+ 		try {
+ 			String fullyQualifiedClassName = determineFullyQualifiedClassName(baseDir, basePackageName, file);
+@@ -205,8 +207,8 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		}
+ 	}
+ 
+-	private void processResourceFileSafely(Path baseDir, String basePackageName, ResourceFilter resourceFilter,
+-			Path resourceFile, Consumer<Resource> resourceConsumer) {
++	private void processResourceFileSafely(@MaybeToFileSupported Path baseDir, String basePackageName, ResourceFilter resourceFilter,
++			@MaybeToFileSupported Path resourceFile, Consumer<Resource> resourceConsumer) {
+ 		try {
+ 			String fullyQualifiedResourceName = determineFullyQualifiedResourceName(baseDir, basePackageName,
+ 				resourceFile);
+@@ -221,7 +223,7 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		}
+ 	}
+ 
+-	private String determineFullyQualifiedClassName(Path baseDir, String basePackageName, Path file) {
++	private String determineFullyQualifiedClassName(@MaybeToFileSupported Path baseDir, String basePackageName, @MaybeToFileSupported Path file) {
+ 		// @formatter:off
+ 		return Stream.of(
+ 					basePackageName,
+@@ -241,7 +243,7 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 	 *
+ 	 * @return the resource name; never {@code null}
+ 	 */
+-	private String determineFullyQualifiedResourceName(Path baseDir, String basePackageName, Path resourceFile) {
++	private String determineFullyQualifiedResourceName(@MaybeToFileSupported Path baseDir, String basePackageName, @MaybeToFileSupported Path resourceFile) {
+ 		// @formatter:off
+ 		return Stream.of(
+ 					packagePath(basePackageName),
+@@ -253,17 +255,17 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		// @formatter:on
+ 	}
+ 
+-	private String determineSimpleResourceName(Path resourceFile) {
++	private String determineSimpleResourceName(@MaybeToFileSupported Path resourceFile) {
+ 		return resourceFile.getFileName().toString();
+ 	}
+ 
+-	private String determineSubpackageName(Path baseDir, Path file) {
++	private String determineSubpackageName(@MaybeToFileSupported Path baseDir, @MaybeToFileSupported Path file) {
+ 		Path relativePath = baseDir.relativize(file.getParent());
+ 		String pathSeparator = baseDir.getFileSystem().getSeparator();
+ 		return relativePath.toString().replace(pathSeparator, PACKAGE_SEPARATOR_STRING);
+ 	}
+ 
+-	private void handleInternalError(Path classFile, String fullyQualifiedClassName, InternalError ex) {
++	private void handleInternalError(@MaybeToFileSupported Path classFile, String fullyQualifiedClassName, InternalError ex) {
+ 		if (MALFORMED_CLASS_NAME_ERROR_MESSAGE.equals(ex.getMessage())) {
+ 			logMalformedClassName(classFile, fullyQualifiedClassName, ex);
+ 		}
+@@ -272,12 +274,12 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		}
+ 	}
+ 
+-	private void handleThrowable(Path classFile, Throwable throwable) {
++	private void handleThrowable(@MaybeToFileSupported Path classFile, Throwable throwable) {
+ 		UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
+ 		logGenericFileProcessingException(classFile, throwable);
+ 	}
+ 
+-	private void logMalformedClassName(Path classFile, String fullyQualifiedClassName, InternalError ex) {
++	private void logMalformedClassName(@MaybeToFileSupported Path classFile, String fullyQualifiedClassName, InternalError ex) {
+ 		try {
+ 			logger.debug(ex,
+ 				() -> "The java.lang.Class loaded from path [%s] has a malformed class name [%s].".formatted(
+@@ -290,7 +292,7 @@ class DefaultClasspathScanner implements ClasspathScanner {
+ 		}
+ 	}
+ 
+-	private void logGenericFileProcessingException(Path classpathFile, Throwable throwable) {
++	private void logGenericFileProcessingException(@MaybeToFileSupported Path classpathFile, Throwable throwable) {
+ 		logger.debug(throwable,
+ 			() -> "Failed to load [%s] during classpath scanning.".formatted(classpathFile.toAbsolutePath()));
+ 	}
+diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/SearchPathUtils.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/SearchPathUtils.java
+index a48f902..ca3074d 100644
+--- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/SearchPathUtils.java
++++ b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/SearchPathUtils.java
+@@ -13,6 +13,8 @@ package org.junit.platform.commons.util;
+ import static java.util.stream.Collectors.joining;
+ 
+ import java.nio.file.Path;
++
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.stream.IntStream;
+ 
+ import org.junit.platform.commons.JUnitException;
+@@ -35,11 +37,11 @@ class SearchPathUtils {
+ 	// System property defined since Java 12: https://bugs.java/bugdatabase/JDK-8210877
+ 	private static final boolean SOURCE_MODE = System.getProperty("jdk.launcher.sourcefile") != null;
+ 
+-	static boolean isResourceFile(Path file) {
++	static boolean isResourceFile(@MaybeToFileSupported Path file) {
+ 		return !isClassFile(file);
+ 	}
+ 
+-	static boolean isClassOrSourceFile(Path file) {
++	static boolean isClassOrSourceFile(@MaybeToFileSupported Path file) {
+ 		var fileName = file.getFileName().toString();
+ 		return isClassOrSourceFile(fileName) && !isModuleInfoOrPackageInfo(fileName);
+ 	}
+@@ -62,7 +64,7 @@ class SearchPathUtils {
+ 				.collect(joining(PACKAGE_SEPARATOR_STRING));
+ 	}
+ 
+-	static String determineSimpleClassName(Path file) {
++	static String determineSimpleClassName(@MaybeToFileSupported Path file) {
+ 		return removeExtension(file.getFileName().toString());
+ 	}
+ 
+@@ -78,7 +80,7 @@ class SearchPathUtils {
+ 		return name.endsWith(CLASS_FILE_SUFFIX) || (SOURCE_MODE && name.endsWith(SOURCE_FILE_SUFFIX));
+ 	}
+ 
+-	private static boolean isClassFile(Path file) {
++	private static boolean isClassFile(@MaybeToFileSupported Path file) {
+ 		return file.getFileName().toString().endsWith(CLASS_FILE_SUFFIX);
+ 	}
+ 

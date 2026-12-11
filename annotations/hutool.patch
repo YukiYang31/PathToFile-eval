@@ -1,0 +1,88 @@
+diff --git a/hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java b/hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java
+index 01fe26f..e9e784e 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java
++++ b/hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java
+@@ -12,6 +12,7 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.SimpleFileVisitor;
+ import java.nio.file.attribute.BasicFileAttributes;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * Zip文件拷贝的FileVisitor实现，zip中追加文件，此类非线程安全<br>
+@@ -82,7 +83,7 @@ public class ZipCopyVisitor extends SimpleFileVisitor<Path> {
+ 	 * @param file 需要拷贝的文件或目录Path
+ 	 * @return 目标Path
+ 	 */
+-	private Path resolveTarget(Path file) {
++	private @MaybeToFileSupported Path resolveTarget(Path file) {
+ 		return fileSystem.getPath(source.relativize(file).toString());
+ 	}
+ }
+diff --git a/hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java b/hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java
+index a6ab97b..eca7745 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java
++++ b/hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java
+@@ -7,17 +7,18 @@ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ 
+ import cn.hutool.core.convert.AbstractConverter;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * 字符串转换器
+  * @author Looly
+  *
+  */
+-public class PathConverter extends AbstractConverter<Path>{
++public class PathConverter extends AbstractConverter<@MaybeToFileSupported Path>{
+ 	private static final long serialVersionUID = 1L;
+ 
+ 	@Override
+-	protected Path convertInternal(Object value) {
++	protected @MaybeToFileSupported Path convertInternal(Object value) {
+ 		try {
+ 			if(value instanceof URI){
+ 				return Paths.get((URI)value);
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java
+index 215fd36..320e6fc 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java
+@@ -14,6 +14,7 @@ import java.nio.channels.FileChannel;
+ import java.nio.channels.ReadableByteChannel;
+ import java.nio.channels.WritableByteChannel;
+ import java.nio.charset.Charset;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * NIO相关工具封装，主要针对Channel读写、拷贝等封装
+@@ -263,7 +264,7 @@ public class NioUtil {
+ 	 *
+ 	 * @param closeable 被关闭的对象
+ 	 */
+-	public static void close(AutoCloseable closeable) {
++	public static void close(@MaybeToFileSupported AutoCloseable closeable) {
+ 		if (null != closeable) {
+ 			try {
+ 				closeable.close();
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java
+index 502bf09..0b6d6cb 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java
+@@ -13,6 +13,7 @@ import java.nio.file.FileSystems;
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.util.HashMap;
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ 
+ /**
+  * {@link FileSystem}相关工具类封装<br>
+@@ -78,7 +79,7 @@ public class FileSystemUtil {
+ 	 * @param fileSystem {@link FileSystem}
+ 	 * @return 根 {@link Path}
+ 	 */
+-	public static Path getRoot(FileSystem fileSystem) {
++	public static @PolyToFileSupported Path getRoot(@PolyToFileSupported FileSystem fileSystem) {
+ 		return fileSystem.getPath(StrUtil.SLASH);
+ 	}
+ }

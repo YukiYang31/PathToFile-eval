@@ -1,0 +1,43 @@
+# The source directories that are counted and type-checked, one unit per line:
+#
+#   subject|unit|source directories|classpath method|classpath argument|extra artifacts|extra
+#   annotation processors|extra javac options
+#
+# source directories  Comma-separated, relative to subjects/<subject>.  Only main source is checked,
+#                     never tests.  All directories of one unit are compiled by one javac run, so
+#                     that an annotation in one module is seen by the others.  The source
+#                     directories of a subject's other units are on that run's source path: javac
+#                     reads the classes that the unit uses from them, annotations included, but
+#                     they are counted and checked only in their own unit.
+# classpath method    How setup.sh obtains the unit's compile classpath (written to
+#                     work/<subject>/<unit>.cp):
+#                       mvn     mvn dependency:build-classpath in each module directory of the
+#                               comma-separated argument; the classpaths are joined.  For a subject
+#                               whose commit has a released version: other modules of the same
+#                               project are resolved from Maven Central at that version, but the
+#                               unit compiles them from source.
+#                       mvn-reactor  For a subject whose commit has an unreleased version, so that
+#                               its modules are not in Maven Central.  One Maven run at the
+#                               subject's root, for the modules of the comma-separated argument and
+#                               the modules they depend on (-pl, -am); the classpaths are joined.
+#                               Entries inside the subject, which are other modules of the same
+#                               project, are left out: the subject's units compile them from source.
+#                       gradle  The subject's own Gradle wrapper with setup.sh's init script.  The
+#                               argument is a comma-separated list of Gradle project names whose
+#                               classpaths are joined; entries inside the build are left out, because
+#                               the unit compiles those projects from source.
+# extra artifacts     Comma-separated Maven coordinates group:artifact:version, each appended to the
+#                     classpath without its dependencies.  Used for classes that the subject's build
+#                     generates and that are not in its source tree.
+# extra annotation processors  Comma-separated class names, run before the checker or the counter:
+#                     Lombok, so that the code it generates exists.
+# extra javac options For example --release, for code that does not compile against the current JDK.
+junit|platform+jupiter|junit-platform-commons/src/main/java,junit-platform-engine/src/main/java,junit-platform-launcher/src/main/java,junit-platform-reporting/src/main/java,junit-platform-console/src/main/java,junit-platform-suite-api/src/main/java,junit-platform-suite-engine/src/main/java,junit-platform-testkit/src/main/java,junit-jupiter-api/src/main/java,junit-jupiter-engine/src/main/java,junit-jupiter-params/src/main/java,junit-jupiter-migrationsupport/src/main/java,junit-vintage-engine/src/main/java,junit-platform-configuration-api/src/main/java,junit-platform-configuration-processor/src/main/java,junit-start/src/main/java,!junit-jupiter-api/src/main/java/org/junit/jupiter/api/MediaType.java,!junit-jupiter-api/src/main/java/org/junit/jupiter/api/extension/MediaType.java|gradle|junit-platform-commons,junit-platform-engine,junit-platform-launcher,junit-platform-reporting,junit-platform-console,junit-platform-suite-api,junit-platform-suite-engine,junit-platform-testkit,junit-jupiter-api,junit-jupiter-engine,junit-jupiter-params,junit-jupiter-migrationsupport,junit-vintage-engine,junit-platform-configuration-api,junit-platform-configuration-processor,junit-start|org.junit.jupiter:junit-jupiter-api:6.1.3||
+liquibase|liquibase-standard|liquibase-standard/src/main/java|mvn|liquibase-standard|org.liquibase:liquibase-core:5.0.4|lombok.launch.AnnotationProcessorHider$AnnotationProcessor|
+maven-resolver|main|maven-resolver-api/src/main/java,maven-resolver-spi/src/main/java,maven-resolver-util/src/main/java,maven-resolver-impl/src/main/java,maven-resolver-connector-basic/src/main/java,maven-resolver-named-locks/src/main/java,maven-resolver-named-locks-ipc/src/main/java,maven-resolver-named-locks-hazelcast/src/main/java,maven-resolver-named-locks-redisson/src/main/java,maven-resolver-transport-apache/src/main/java,maven-resolver-transport-classpath/src/main/java,maven-resolver-transport-file/src/main/java,maven-resolver-transport-jdk-parent/maven-resolver-transport-jdk11/src/main/java,maven-resolver-transport-jetty/src/main/java,maven-resolver-transport-minio/src/main/java,maven-resolver-transport-url/src/main/java,maven-resolver-transport-wagon/src/main/java,maven-resolver-supplier-mvn3/src/main/java,maven-resolver-generator-gnupg/src/main/java,maven-resolver-generator-sigstore/src/main/java|mvn-reactor|maven-resolver-api,maven-resolver-spi,maven-resolver-util,maven-resolver-impl,maven-resolver-connector-basic,maven-resolver-named-locks,maven-resolver-named-locks-ipc,maven-resolver-named-locks-hazelcast,maven-resolver-named-locks-redisson,maven-resolver-transport-apache,maven-resolver-transport-classpath,maven-resolver-transport-file,maven-resolver-transport-jdk-parent/maven-resolver-transport-jdk11,maven-resolver-transport-jetty,maven-resolver-transport-minio,maven-resolver-transport-url,maven-resolver-transport-wagon,maven-resolver-supplier-mvn3,maven-resolver-generator-gnupg,maven-resolver-generator-sigstore
+# supplier-mvn4 declares the same classes as supplier-mvn3, so it is a unit of its own.
+maven-resolver|supplier-mvn4|maven-resolver-supplier-mvn4/src/main/java|mvn-reactor|maven-resolver-supplier-mvn4
+fabric-loader|loader|src/main/java,src/main/legacyJava|gradle|root
+spring-boot-loader|loader|loader/spring-boot-loader/src/main/java|gradle|loader:spring-boot-loader
+hutool|all|hutool-core/src/main/java,hutool-extra/src/main/java,hutool-db/src/main/java,hutool-http/src/main/java,hutool-crypto/src/main/java,hutool-poi/src/main/java,hutool-json/src/main/java,hutool-ai/src/main/java,hutool-cron/src/main/java,hutool-log/src/main/java,hutool-setting/src/main/java,hutool-cache/src/main/java,hutool-system/src/main/java,hutool-jwt/src/main/java,hutool-socket/src/main/java,hutool-captcha/src/main/java,hutool-bloomFilter/src/main/java,hutool-script/src/main/java,hutool-dfa/src/main/java,hutool-aop/src/main/java|mvn|hutool-core,hutool-extra,hutool-db,hutool-http,hutool-crypto,hutool-poi,hutool-json,hutool-ai,hutool-cron,hutool-log,hutool-setting,hutool-cache,hutool-system,hutool-jwt,hutool-socket,hutool-captcha,hutool-bloomFilter,hutool-script,hutool-dfa,hutool-aop|||--release 8
+bundletool|bundletool|src/main/java,!src/main/java/com/android/tools/build/bundletool/validation/ApexBundleValidator.java|gradle|root|com.android.tools.build:bundletool:1.18.3||

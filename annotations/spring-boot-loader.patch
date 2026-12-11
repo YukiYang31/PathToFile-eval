@@ -1,0 +1,268 @@
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
+index dd5b75c6..417b7c0a 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
+@@ -21,6 +21,7 @@ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.Set;
+ 
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ import org.springframework.boot.loader.net.protocol.nested.NestedLocation;
+ 
+ /**
+@@ -144,7 +145,7 @@ class NestedFileSystem extends FileSystem {
+ 	}
+ 
+ 	@Override
+-	public Iterable<Path> getRootDirectories() {
++	public Iterable<@PolyToFileSupported Path> getRootDirectories() {
+ 		assertNotClosed();
+ 		return Collections.emptySet();
+ 	}
+@@ -162,7 +163,7 @@ class NestedFileSystem extends FileSystem {
+ 	}
+ 
+ 	@Override
+-	public Path getPath(String first, String... more) {
++	public @PolyToFileSupported Path getPath(@PolyToFileSupported NestedFileSystem this, String first, String... more) {
+ 		assertNotClosed();
+ 		if (more.length != 0) {
+ 			throw new IllegalArgumentException("Nested paths must contain a single element");
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java
+index 8ac8d6be..0f0cd9a3 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java
+@@ -28,6 +28,8 @@ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.Set;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ import org.springframework.boot.loader.net.protocol.nested.NestedLocation;
+ 
+ /**
+@@ -73,7 +75,7 @@ public class NestedFileSystemProvider extends FileSystemProvider {
+ 
+ 	@Override
+ 	@SuppressWarnings("resource")
+-	public Path getPath(URI uri) {
++	public @MaybeToFileSupported Path getPath(URI uri) {
+ 		NestedLocation location = NestedLocation.fromUri(uri);
+ 		synchronized (this.fileSystems) {
+ 			NestedFileSystem fileSystem = this.fileSystems.computeIfAbsent(location.path(),
+@@ -90,85 +92,85 @@ public class NestedFileSystemProvider extends FileSystemProvider {
+ 	}
+ 
+ 	@Override
+-	public SeekableByteChannel newByteChannel(Path path, Set<? extends OpenOption> options, FileAttribute<?>... attrs)
++	public SeekableByteChannel newByteChannel(@MaybeToFileSupported Path path, Set<? extends OpenOption> options, FileAttribute<?>... attrs)
+ 			throws IOException {
+ 		NestedPath nestedPath = NestedPath.cast(path);
+ 		return new NestedByteChannel(nestedPath.getJarPath(), nestedPath.getNestedEntryName());
+ 	}
+ 
+ 	@Override
+-	public DirectoryStream<Path> newDirectoryStream(Path dir, Filter<? super Path> filter) throws IOException {
++	public DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@PolyToFileSupported Path dir, Filter<? super @PolyToFileSupported Path> filter) throws IOException {
+ 		throw new NotDirectoryException(NestedPath.cast(dir).toString());
+ 	}
+ 
+ 	@Override
+-	public void createDirectory(Path dir, FileAttribute<?>... attrs) throws IOException {
++	public void createDirectory(@MaybeToFileSupported Path dir, FileAttribute<?>... attrs) throws IOException {
+ 		throw new ReadOnlyFileSystemException();
+ 	}
+ 
+ 	@Override
+-	public void delete(Path path) throws IOException {
++	public void delete(@MaybeToFileSupported Path path) throws IOException {
+ 		throw new ReadOnlyFileSystemException();
+ 	}
+ 
+ 	@Override
+-	public void copy(Path source, Path target, CopyOption... options) throws IOException {
++	public void copy(@MaybeToFileSupported Path source, @MaybeToFileSupported Path target, CopyOption... options) throws IOException {
+ 		throw new ReadOnlyFileSystemException();
+ 	}
+ 
+ 	@Override
+-	public void move(Path source, Path target, CopyOption... options) throws IOException {
++	public void move(@MaybeToFileSupported Path source, @MaybeToFileSupported Path target, CopyOption... options) throws IOException {
+ 		throw new ReadOnlyFileSystemException();
+ 	}
+ 
+ 	@Override
+-	public boolean isSameFile(Path path, Path path2) throws IOException {
++	public boolean isSameFile(@MaybeToFileSupported Path path, @MaybeToFileSupported Path path2) throws IOException {
+ 		return path.equals(path2);
+ 	}
+ 
+ 	@Override
+-	public boolean isHidden(Path path) throws IOException {
++	public boolean isHidden(@MaybeToFileSupported Path path) throws IOException {
+ 		return false;
+ 	}
+ 
+ 	@Override
+-	public FileStore getFileStore(Path path) throws IOException {
++	public FileStore getFileStore(@MaybeToFileSupported Path path) throws IOException {
+ 		NestedPath nestedPath = NestedPath.cast(path);
+ 		nestedPath.assertExists();
+ 		return new NestedFileStore(nestedPath.getFileSystem());
+ 	}
+ 
+ 	@Override
+-	public void checkAccess(Path path, AccessMode... modes) throws IOException {
++	public void checkAccess(@MaybeToFileSupported Path path, AccessMode... modes) throws IOException {
+ 		Path jarPath = getJarPath(path);
+ 		jarPath.getFileSystem().provider().checkAccess(jarPath, modes);
+ 	}
+ 
+ 	@Override
+-	public <V extends FileAttributeView> V getFileAttributeView(Path path, Class<V> type, LinkOption... options) {
++	public <V extends FileAttributeView> V getFileAttributeView(@MaybeToFileSupported Path path, Class<V> type, LinkOption... options) {
+ 		Path jarPath = getJarPath(path);
+ 		return jarPath.getFileSystem().provider().getFileAttributeView(jarPath, type, options);
+ 	}
+ 
+ 	@Override
+-	public <A extends BasicFileAttributes> A readAttributes(Path path, Class<A> type, LinkOption... options)
++	public <A extends BasicFileAttributes> A readAttributes(@MaybeToFileSupported Path path, Class<A> type, LinkOption... options)
+ 			throws IOException {
+ 		Path jarPath = getJarPath(path);
+ 		return jarPath.getFileSystem().provider().readAttributes(jarPath, type, options);
+ 	}
+ 
+ 	@Override
+-	public Map<String, Object> readAttributes(Path path, String attributes, LinkOption... options) throws IOException {
++	public Map<String, Object> readAttributes(@MaybeToFileSupported Path path, String attributes, LinkOption... options) throws IOException {
+ 		Path jarPath = getJarPath(path);
+ 		return jarPath.getFileSystem().provider().readAttributes(jarPath, attributes, options);
+ 	}
+ 
+-	protected Path getJarPath(Path path) {
++	protected Path getJarPath(@MaybeToFileSupported Path path) {
+ 		return NestedPath.cast(path).getJarPath();
+ 	}
+ 
+ 	@Override
+-	public void setAttribute(Path path, String attribute, Object value, LinkOption... options) throws IOException {
++	public void setAttribute(@MaybeToFileSupported Path path, String attribute, Object value, LinkOption... options) throws IOException {
+ 		throw new ReadOnlyFileSystemException();
+ 	}
+ 
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
+index 7a2d9cfd..3de84227 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
+@@ -19,6 +19,8 @@ import java.nio.file.WatchKey;
+ import java.nio.file.WatchService;
+ import java.util.Objects;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ import org.springframework.boot.loader.net.protocol.nested.NestedLocation;
+ import org.springframework.boot.loader.zip.ZipContent;
+ 
+@@ -36,7 +38,7 @@ final class NestedPath implements Path {
+ 
+ 	private volatile Boolean entryExists;
+ 
+-	NestedPath(NestedFileSystem fileSystem, String nestedEntryName) {
++	@MaybeToFileSupported NestedPath(@MaybeToFileSupported NestedFileSystem fileSystem, String nestedEntryName) {
+ 		if (fileSystem == null) {
+ 			throw new IllegalArgumentException("'fileSystem' must not be null");
+ 		}
+@@ -68,7 +70,7 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public Path getFileName() {
++	public @PolyToFileSupported Path getFileName(@PolyToFileSupported NestedPath this) {
+ 		return this;
+ 	}
+ 
+@@ -83,7 +85,7 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public Path getName(int index) {
++	public @PolyToFileSupported Path getName(@PolyToFileSupported NestedPath this, int index) {
+ 		if (index != 0) {
+ 			throw new IllegalArgumentException("Nested paths only have a single element");
+ 		}
+@@ -91,7 +93,7 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public Path subpath(int beginIndex, int endIndex) {
++	public @PolyToFileSupported Path subpath(@PolyToFileSupported NestedPath this, int beginIndex, int endIndex) {
+ 		if (beginIndex != 0 || endIndex != 1) {
+ 			throw new IllegalArgumentException("Nested paths only have a single element");
+ 		}
+@@ -99,27 +101,27 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public boolean startsWith(Path other) {
++	public boolean startsWith(@MaybeToFileSupported Path other) {
+ 		return equals(other);
+ 	}
+ 
+ 	@Override
+-	public boolean endsWith(Path other) {
++	public boolean endsWith(@MaybeToFileSupported Path other) {
+ 		return equals(other);
+ 	}
+ 
+ 	@Override
+-	public Path normalize() {
++	public @PolyToFileSupported Path normalize(@PolyToFileSupported NestedPath this) {
+ 		return this;
+ 	}
+ 
+ 	@Override
+-	public Path resolve(Path other) {
++	public Path resolve(@MaybeToFileSupported Path other) {
+ 		throw new UnsupportedOperationException("Unable to resolve nested path");
+ 	}
+ 
+ 	@Override
+-	public Path relativize(Path other) {
++	public Path relativize(@MaybeToFileSupported Path other) {
+ 		throw new UnsupportedOperationException("Unable to relativize nested path");
+ 	}
+ 
+@@ -138,12 +140,12 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public Path toAbsolutePath() {
++	public @PolyToFileSupported Path toAbsolutePath(@PolyToFileSupported NestedPath this) {
+ 		return this;
+ 	}
+ 
+ 	@Override
+-	public Path toRealPath(LinkOption... options) throws IOException {
++	public @PolyToFileSupported Path toRealPath(@PolyToFileSupported NestedPath this, LinkOption... options) throws IOException {
+ 		return this;
+ 	}
+ 
+@@ -153,7 +155,7 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
+-	public int compareTo(Path other) {
++	public int compareTo(@MaybeToFileSupported Path other) {
+ 		NestedPath otherNestedPath = cast(other);
+ 		return this.nestedEntryName.compareTo(otherNestedPath.nestedEntryName);
+ 	}
+@@ -206,7 +208,7 @@ final class NestedPath implements Path {
+ 		}
+ 	}
+ 
+-	static NestedPath cast(Path path) {
++	static @MaybeToFileSupported NestedPath cast(@MaybeToFileSupported Path path) {
+ 		if (path instanceof NestedPath nestedPath) {
+ 			return nestedPath;
+ 		}

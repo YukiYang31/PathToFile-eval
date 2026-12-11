@@ -1,0 +1,135 @@
+== unit main
+maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java:134: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return basePath != null ? basePath.toFile() : null;
+                                                 ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java:196: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java:255: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java:72: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java:66: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java:341: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java:236: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java:56: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        merge(current.toFile(), result.toFile());
+                            ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java:56: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        merge(current.toFile(), result.toFile());
+                                             ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java:77: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java:77: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java:115: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return dataPath != null ? dataPath.toFile() : null;
+                                                 ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java:92: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return dataPath != null ? dataPath.toFile() : null;
+                                                 ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-generator-sigstore/src/main/java/org/eclipse/aether/generator/sigstore/SigstoreSignatureArtifactGenerator.java:126: warning: [argument] incompatible argument for parameter artifact of KeylessSigner.signFile.
+                    Bundle bundle = signer.signFile(fileToSign);
+                                                    ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java:119: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: Signal is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                                               ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: SignalHandler is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                                                                       ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: Signal is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                    ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: Signal is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                                                   ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: SignalHandler is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                                                                            ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: Signal is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                        ^
+maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java:438: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+            final File file = dataPath != null ? dataPath.toFile() : null;
+                                                                ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java:447: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+                    File dst = tempFile.getPath().toFile();
+                                                        ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java:497: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+            final File file = dataPath != null ? dataPath.toFile() : null;
+                                                                ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java:508: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+                    wagon.put(tempFile.getPath().toFile(), dst);
+                                                       ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java:197: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+        return path != null ? path.toFile() : null;
+                                         ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java:166: warning: [type.arguments.not.inferred] Could not infer type arguments for Stream.map
+                .map(Path::toString)
+                    ^
+  unsatisfiable constraint: @PolyToFileSupported Path -> @ToFileSupported Path
+  Path::toString -> inference type: java.util.function.Function<? super java.nio.file.Path,? extends R>
+  From: Argument constraint
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: maven-resolver-util/src/main/java/org/eclipse/aether/util/concurrency/RunnableErrorForwarder.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+27 warnings
+== unit supplier-mvn4
+Note: maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: maven-resolver-util/src/main/java/org/eclipse/aether/util/concurrency/RunnableErrorForwarder.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

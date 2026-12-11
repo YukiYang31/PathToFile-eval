@@ -1,0 +1,21 @@
+# The subject programs, one per line:
+#
+#   name|GitHub repository|branch|commit|Java version for Gradle
+#
+# branch                   The repository's default branch.
+# commit                   The commit that is fetched and checked: the last commit of the default
+#                          branch, following first parents, whose commit date is on or before
+#                          2026-12-01 (UTC).
+# Java version for Gradle  Empty: the subject's Gradle wrapper, if units.txt uses it, runs on the
+#                          default JDK.  A version N: it runs with JAVA_HOME=$JAVA<N>_HOME, for a
+#                          wrapper too old for the default JDK.
+#
+# units.txt lists which source directories of each subject are checked and how their classpaths
+# are obtained.
+junit|junit-team/junit-framework|main|af88c19ae0cde983df760fcc84f4ea2ec45b9abb
+liquibase|liquibase/liquibase|main|5e5d0811f06789a0d73b13e0ea14a9627e94375a
+maven-resolver|apache/maven-resolver|master|72d17565ab270eceddbdcf5e7f8c54a865647ccc
+fabric-loader|FabricMC/fabric-loader|master|cb9523bc29ef775c50b6aef5e43bc56927cd8e67
+spring-boot-loader|spring-projects/spring-boot|main|fc7904e3b3c977a2b9f132ef10202e5ebee8d004
+hutool|chinabugotech/hutool|v5-master|87ec11862baae72914df703e25939eb44a8a843c
+bundletool|google/bundletool|master|586a43a450712a1067f3d92cf7574dee68226302|17

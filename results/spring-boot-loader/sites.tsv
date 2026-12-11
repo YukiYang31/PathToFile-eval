@@ -1,0 +1,93 @@
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java:102	Path.of(location)
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:144	path
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.java:74	location.path()
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.java:88	local
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.java:89	local
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/nested/NestedUrlConnection.java:166	this.resources.getLocation().path()
+CALL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:212	this.path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:100	local	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:107	return	getTempUnpackDirectory
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:108	local	tempUnpackDirectory
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:122	parameter	parent
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:122	return	createUnpackDirectory
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:126	local	unpackDirectory
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:138	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:142	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:150	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:154	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:49	field	TEMP
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/JarFileArchive.java:55	field	tempUnpackDirectory
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.java:85	local	local
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.java:98	parameter	local
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/nested/NestedLocation.java:42	field	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/nested/NestedLocation.java:48	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/net/protocol/nested/NestedLocation.java:96	return	asPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedByteChannel.java:131	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedByteChannel.java:40	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedByteChannel.java:44	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:102	return	getJarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:164	return	getPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:42	field	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:48	parameter	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:100	parameter	dir
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:105	parameter	dir
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:110	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115	parameter	source
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115	parameter	target
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120	parameter	source
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120	parameter	target
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125	parameter	path2
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:130	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:135	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:136	local	nestedPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:142	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:143	local	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:148	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:149	local	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:154	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:156	local	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:161	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:162	local	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:166	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:166	return	getJarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:171	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:51	local	jarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:74	return	getPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:80	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:93	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:95	local	nestedPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:102	parameter	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:107	parameter	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:111	return	normalize
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:116	return	resolve
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:117	parameter	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:121	return	relativize
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:122	parameter	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:140	return	toAbsolutePath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:145	return	toRealPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:156	parameter	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:157	local	otherNestedPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:169	local	other
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:209	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:209	return	cast
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:210	local	nestedPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:47	return	getJarPath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:65	return	getRoot
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:70	return	getFileName
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:75	return	getParent
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:85	return	getName
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:93	return	subpath
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:149	field	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:167	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:292	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:296	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:301	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:303	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java:39	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java:350	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java:362	parameter	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java:415	field	path
+DECL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java:415	parameter	path
+FSIMPL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:32	org.springframework.boot.loader.nio.file.NestedFileSystem
+IMPL	loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:31	org.springframework.boot.loader.nio.file.NestedPath	inherits toFile

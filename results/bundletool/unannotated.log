@@ -1,0 +1,74 @@
+== unit bundletool
+src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java:46: warning: [argument] incompatible argument for parameter sourceJar of ResourceReader.readFromJar.
+            Paths.get(
+                     ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java:49: warning: [argument] incompatible argument for parameter sourceDirectory of ResourceReader.readFromDirectory.
+        : readFromDirectory(Paths.get(pathUrl.toURI()));
+                                     ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java:61: warning: [assignment] incompatible types in assignment.
+        Stream<Path> stream = Files.list(fs.getPath(path))) {
+                                        ^
+  found   : @MaybeToFileSupported Stream<@MaybeToFileSupported Path>
+  required: @MaybeToFileSupported Stream<@ToFileSupported Path>
+src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:98: warning: [assignment] incompatible types in assignment.
+            Files.find(Paths.get(osDirUrl.toURI()), /* maxDepth= */ 3, AAPT2_MATCHER)) {
+                      ^
+  found   : @MaybeToFileSupported Stream<@MaybeToFileSupported Path>
+  required: @MaybeToFileSupported Stream<@ToFileSupported Path>
+src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:98: warning: [argument] incompatible argument for parameter matcher of Files.find.
+            Files.find(Paths.get(osDirUrl.toURI()), /* maxDepth= */ 3, AAPT2_MATCHER)) {
+                                                                       ^
+  found   : @MaybeToFileSupported BiPredicate<@ToFileSupported Path, @MaybeToFileSupported BasicFileAttributes>
+  required: @MaybeToFileSupported BiPredicate<@MaybeToFileSupported Path, @MaybeToFileSupported BasicFileAttributes>
+src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:140: warning: [assignment] incompatible types in assignment.
+        Stream<Path> paths = Files.walk(fs.getPath(startDir))) {
+                                       ^
+  found   : @MaybeToFileSupported Stream<@MaybeToFileSupported Path>
+  required: @MaybeToFileSupported Stream<@ToFileSupported Path>
+src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:220: warning: [assignment] incompatible types in assignment.
+        Files.find(
+                  ^
+  found   : @MaybeToFileSupported Stream<@MaybeToFileSupported Path>
+  required: @MaybeToFileSupported Stream<@ToFileSupported Path>
+src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:247: warning: [assignment] incompatible types in assignment.
+          Files.find(
+                    ^
+  found   : @MaybeToFileSupported Stream<@MaybeToFileSupported Path>
+  required: @MaybeToFileSupported Stream<@ToFileSupported Path>
+src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java:338: warning: [type.argument.inference.crashed] Type argument inference crashed for ApkMatcher.checkCompatibleWithApkTargetingHelper
+    apkMatchers.forEach(matcher -> checkCompatibleWithApkTargetingHelper(matcher, apkTargeting));
+                                                                        ^
+  error: An exception occurred:  False bound for: Constraint: ? extends @MaybeToFileSupported Object <= use of T from checkCompatibleWithApkTargetingHelper(matcher, apkTargeting) Result: FALSE
+  ? extends @MaybeToFileSupported Object <= use of T from checkCompatibleWithApkTargetingHelper(matcher, apkTargeting)
+  capture#04 extends @MaybeToFileSupported TargetingDimensionMatcher<? extends @MaybeToFileSupported Object> <: inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  capture#04 extends @MaybeToFileSupported TargetingDimensionMatcher<? extends @MaybeToFileSupported Object> -> inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  matcher -> inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  From: Argument constraint
+src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java:141: warning: [type.argument.inference.crashed] Type argument inference crashed for VariantMatcher.checkCompatibleWithVariantTargetingHelper
+        .forEach(matcher -> checkCompatibleWithVariantTargetingHelper(matcher, targeting));
+                                                                     ^
+  error: An exception occurred:  False bound for: Constraint: ? extends @MaybeToFileSupported Object <= use of T from checkCompatibleWithVariantTargetingHelper(matcher, targeting) Result: FALSE
+  ? extends @MaybeToFileSupported Object <= use of T from checkCompatibleWithVariantTargetingHelper(matcher, targeting)
+  capture#05 extends @MaybeToFileSupported TargetingDimensionMatcher<? extends @MaybeToFileSupported Object> <: inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  capture#05 extends @MaybeToFileSupported TargetingDimensionMatcher<? extends @MaybeToFileSupported Object> -> inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  matcher -> inference type: com.android.tools.build.bundletool.device.TargetingDimensionMatcher<T>
+  From: Argument constraint
+src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java:57: warning: [type.arguments.not.inferred] Could not infer type arguments for Stream.collect
+    return paths.stream().map(Path::getParent).distinct().collect(toImmutableList());
+                                                                 ^
+  unsatisfiable constraint: @PolyToFileSupported Path <: @ToFileSupported Path
+  From complementary bound: use of E from toImmutableList() = @ToFileSupported Path
+  use of E from toImmutableList() <= @ToFileSupported Path
+  inference type: com.google.common.collect.ImmutableList<E> <: @MaybeToFileSupported ImmutableList<@ToFileSupported Path>
+  From complementary bound: use of R from paths.stream().map(Path::getParent).distinct().collect(toImmutableList()) <: @MaybeToFileSupported ImmutableList<@ToFileSupported Path>
+  use of R from paths.stream().map(Path::getParent).distinct().collect(toImmutableList()) -> @MaybeToFileSupported ImmutableList<@ToFileSupported Path>
+  From: Constraint between method call type and target type for method call:paths.stream().map(Path::getParent).distinct().collect(toImmutableList())
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+11 warnings

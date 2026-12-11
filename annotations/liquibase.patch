@@ -1,0 +1,155 @@
+diff --git a/liquibase-standard/src/main/java/liquibase/resource/AbstractPathResourceAccessor.java b/liquibase-standard/src/main/java/liquibase/resource/AbstractPathResourceAccessor.java
+index 91d0da0..afb035a 100644
+--- a/liquibase-standard/src/main/java/liquibase/resource/AbstractPathResourceAccessor.java
++++ b/liquibase-standard/src/main/java/liquibase/resource/AbstractPathResourceAccessor.java
+@@ -9,6 +9,7 @@ import java.io.IOException;
+ import java.nio.file.*;
+ import java.nio.file.attribute.BasicFileAttributes;
+ import java.util.*;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * Base class for {@link ResourceAccessor}s that resolve a caller-supplied path against a
+@@ -41,7 +42,7 @@ import java.util.*;
+  */
+ public abstract class AbstractPathResourceAccessor extends AbstractResourceAccessor {
+ 
+-    abstract protected Path getRootPath();
++    abstract protected @MaybeToFileSupported Path getRootPath();
+ 
+     @Override
+     public String toString() {
+@@ -174,9 +175,9 @@ public abstract class AbstractPathResourceAccessor extends AbstractResourceAcces
+         // strict containment is active; otherwise the per-entry checks are no-ops.
+         final Path rootRealPath = strictContainment ? rootPath.toRealPath() : null;
+ 
+-        SimpleFileVisitor<Path> fileVisitor = new SimpleFileVisitor<Path>() {
++        SimpleFileVisitor<@MaybeToFileSupported Path> fileVisitor = new SimpleFileVisitor<@MaybeToFileSupported Path>() {
+             @Override
+-            public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
++            public FileVisitResult preVisitDirectory(@MaybeToFileSupported Path dir, BasicFileAttributes attrs) throws IOException {
+                 // walkFileTree is invoked with FOLLOW_LINKS so subdirectories may be
+                 // reached via symlinks. Skip any subtree whose canonical location
+                 // escapes the canonical root.
+@@ -188,7 +189,7 @@ public abstract class AbstractPathResourceAccessor extends AbstractResourceAcces
+             }
+ 
+             @Override
+-            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
++            public FileVisitResult visitFile(@MaybeToFileSupported Path file, BasicFileAttributes attrs) throws IOException {
+                 // Per-file symlink check (e.g. file-level link pointing outside the root).
+                 if (strictContainment && !file.toRealPath().startsWith(rootRealPath)) {
+                     log.fine("Skipping file '" + file + "' that resolves outside accessor root");
+@@ -202,11 +203,11 @@ public abstract class AbstractPathResourceAccessor extends AbstractResourceAcces
+             }
+ 
+             @Override
+-            public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
++            public FileVisitResult postVisitDirectory(@MaybeToFileSupported Path dir, IOException exc) throws IOException {
+                 return FileVisitResult.CONTINUE;
+             }
+ 
+-            private boolean meetsSearchCriteria(Path file) {
++            private boolean meetsSearchCriteria(@MaybeToFileSupported Path file) {
+                 final int depth = file.getParent().getNameCount() - basePath.getNameCount() + 1;
+ 
+                 if (depth < minDepth) {
+@@ -222,7 +223,7 @@ public abstract class AbstractPathResourceAccessor extends AbstractResourceAcces
+                 return true;
+             }
+ 
+-            private void addToReturnList(Path file) {
++            private void addToReturnList(@MaybeToFileSupported Path file) {
+                 String pathToAdd = rootPath.relativize(file).normalize().toString().replace("\\", "/");
+ 
+                 pathToAdd = pathToAdd.replaceFirst("/$", "");
+@@ -244,6 +245,6 @@ public abstract class AbstractPathResourceAccessor extends AbstractResourceAcces
+         return search(startPath, searchOptions);
+     }
+ 
+-    protected abstract Resource createResource(Path file, String pathToAdd);
++    protected abstract Resource createResource(@MaybeToFileSupported Path file, String pathToAdd);
+ 
+ }
+diff --git a/liquibase-standard/src/main/java/liquibase/resource/DirectoryResourceAccessor.java b/liquibase-standard/src/main/java/liquibase/resource/DirectoryResourceAccessor.java
+index ff0cdc4..8e2674e 100644
+--- a/liquibase-standard/src/main/java/liquibase/resource/DirectoryResourceAccessor.java
++++ b/liquibase-standard/src/main/java/liquibase/resource/DirectoryResourceAccessor.java
+@@ -4,6 +4,7 @@ import liquibase.Scope;
+ 
+ import java.io.*;
+ import java.nio.file.*;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * A @{link ResourceAccessor} implementation for files on the file system.
+@@ -49,7 +50,7 @@ public class DirectoryResourceAccessor extends AbstractPathResourceAccessor {
+     }
+ 
+     @Override
+-    protected Resource createResource(Path file, String pathToAdd) {
++    protected Resource createResource(@MaybeToFileSupported Path file, String pathToAdd) {
+         return new PathResource(pathToAdd, file);
+     }
+ 
+diff --git a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java b/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
+index 1ea1cce..0e7d43c 100644
+--- a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
++++ b/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
+@@ -11,12 +11,13 @@ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.List;
+ import java.util.zip.GZIPInputStream;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ public class PathResource extends AbstractResource {
+ 
+-    private final Path path;
++    private final @MaybeToFileSupported Path path;
+ 
+-    public PathResource(String logicalPath, Path path) {
++    public PathResource(String logicalPath, @MaybeToFileSupported Path path) {
+         super(logicalPath, path.normalize().toUri());
+         this.path = path.normalize();
+     }
+diff --git a/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java b/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java
+index 5995d9a..23b99f0 100644
+--- a/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java
++++ b/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java
+@@ -10,6 +10,7 @@ import java.net.URI;
+ import java.nio.file.*;
+ import java.util.Collections;
+ import java.util.List;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ public class ZipResourceAccessor extends AbstractPathResourceAccessor {
+ 
+@@ -22,11 +23,11 @@ public class ZipResourceAccessor extends AbstractPathResourceAccessor {
+         this(file.toPath());
+     }
+ 
+-    public ZipResourceAccessor(Path file) throws FileNotFoundException {
++    public ZipResourceAccessor(@MaybeToFileSupported Path file) throws FileNotFoundException {
+         this(file, new String[0]);
+     }
+ 
+-    protected ZipResourceAccessor(Path file, String[] embeddedPaths) throws FileNotFoundException {
++    protected ZipResourceAccessor(@MaybeToFileSupported Path file, String[] embeddedPaths) throws FileNotFoundException {
+         if (file == null) {
+             throw new IllegalArgumentException("File must not be null");
+         }
+@@ -74,12 +75,12 @@ public class ZipResourceAccessor extends AbstractPathResourceAccessor {
+     }
+ 
+     @Override
+-    protected Path getRootPath() {
++    protected @MaybeToFileSupported Path getRootPath() {
+         return this.fileSystem.getPath("/");
+     }
+ 
+     @Override
+-    protected Resource createResource(Path file, String pathToAdd) {
++    protected Resource createResource(@MaybeToFileSupported Path file, String pathToAdd) {
+         return new PathResource(pathToAdd, file);
+     }
+ 

@@ -1,0 +1,86 @@
+diff --git a/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java b/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java
+index 478b17c..f682dc5 100644
+--- a/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java
++++ b/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java
+@@ -51,6 +51,7 @@ import java.nio.file.Path;
+ import java.util.Optional;
+ import java.util.function.Consumer;
+ import java.util.logging.Logger;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /** Helper methods for managing extra resources for archived apps. */
+ public final class ArchivedResourcesHelper {
+@@ -94,7 +95,7 @@ public final class ArchivedResourcesHelper {
+   public String findArchivedClassesDexPath(Version bundleToolVersion, boolean transparencyEnabled)
+       throws IOException {
+     try {
+-      ImmutableList<Path> allResources =
++      ImmutableList<@MaybeToFileSupported Path> allResources =
+           resourceReader.listResourceFilesInFolder(
+               ArchivedResourcesHelper.ARCHIVED_CLASSES_DEX_PATH_PREFIX);
+       ImmutableList<Version> availableVersions =
+diff --git a/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java b/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java
+index 17ed3a1..e197d90 100644
+--- a/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java
++++ b/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java
+@@ -31,6 +31,7 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.util.stream.Stream;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /** Helps to read resources */
+ public class ResourceReader {
+@@ -38,7 +39,7 @@ public class ResourceReader {
+   public ResourceReader() {}
+ 
+   /** Returns a list of paths from a specified path using specific {@link FileSystem} */
+-  public ImmutableList<Path> listResourceFilesInFolder(String path)
++  public ImmutableList<@MaybeToFileSupported Path> listResourceFilesInFolder(String path)
+       throws URISyntaxException, IOException {
+     URL pathUrl = ResourceReader.class.getResource(path);
+     return pathUrl.getProtocol().equals("jar")
+@@ -49,16 +50,18 @@ public class ResourceReader {
+         : readFromDirectory(Paths.get(pathUrl.toURI()));
+   }
+ 
+-  private ImmutableList<Path> readFromDirectory(Path sourceDirectory) throws IOException {
+-    try (Stream<Path> stream = Files.list(sourceDirectory)) {
++  private ImmutableList<@MaybeToFileSupported Path> readFromDirectory(
++      @MaybeToFileSupported Path sourceDirectory) throws IOException {
++    try (Stream<@MaybeToFileSupported Path> stream = Files.list(sourceDirectory)) {
+       return stream.collect(toImmutableList());
+     }
+   }
+ 
+-  private ImmutableList<Path> readFromJar(Path sourceJar, String path) throws IOException {
++  private ImmutableList<@MaybeToFileSupported Path> readFromJar(
++      @MaybeToFileSupported Path sourceJar, String path) throws IOException {
+     try (FileSystem fs =
+             FileSystems.newFileSystem(sourceJar, Thread.currentThread().getContextClassLoader());
+-        Stream<Path> stream = Files.list(fs.getPath(path))) {
++        Stream<@MaybeToFileSupported Path> stream = Files.list(fs.getPath(path))) {
+       return stream.collect(toImmutableList());
+     }
+   }
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
+index 4d4114b..67f698a 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
+@@ -41,6 +41,7 @@ import java.util.NoSuchElementException;
+ import java.util.Optional;
+ import java.util.function.BiPredicate;
+ import java.util.stream.Stream;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /** Helper to locate various tools in the SDK dir. */
+ public final class SdkToolsLocator {
+@@ -137,7 +138,7 @@ public final class SdkToolsLocator {
+     // aapt2 is not statically built, so some other libraries are also included, sometimes in
+     // subdirectories, hence we look down 3 directories down just in case to extract everything.
+     try (FileSystem fs = FileSystems.newFileSystem(directoryUrl.toURI(), ImmutableMap.of());
+-        Stream<Path> paths = Files.walk(fs.getPath(startDir))) {
++        Stream<@MaybeToFileSupported Path> paths = Files.walk(fs.getPath(startDir))) {
+       for (Path path : paths.collect(toImmutableList())) {
+         String pathStr = path.toString();
+         try (InputStream is = sanitize(getClass().getResourceAsStream(pathStr))) {

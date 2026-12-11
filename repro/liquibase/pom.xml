@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>pathtofile.repro</groupId>
+  <artifactId>liquibase-repro</artifactId>
+  <version>1</version>
+  <!-- Only used to fetch the released jars: mvn dependency:copy-dependencies -->
+  <dependencies>
+    <dependency><groupId>org.liquibase</groupId><artifactId>liquibase-core</artifactId><version>5.0.4</version></dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,386 @@
+CALL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:255	getBundlePath()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1080	sdkArchivePaths.get(index)
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1182	sdkBundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1811	lineagePath.get()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:956	getBundlePath()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:154	file
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:208	modulePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:311	getSdkBundlePath().get()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:339	getSdkArchivePath().get()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:414	getSdkBundlePath().get()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:442	getSdkArchivePath().get()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:114	getSdkBundlePath()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarManager.java:77	extractedModulesFilePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:165	file
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:198	modulePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:245	descriptorPath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java:66	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java:81	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java:92	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java:144	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java:160	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java:66	bundlePath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:302	getApksArchivePath()
+CALL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:483	zipPath
+CALL	src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java:75	getBundlePath()
+CALL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:290	path
+CALL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:300	localFilePath
+CALL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:86	apkPath
+CALL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:87	signedApkPath
+CALL	src/main/java/com/android/tools/build/bundletool/io/SdkBundleSerializer.java:57	modulesPath
+CALL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:123	outputDir
+CALL	src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java:68	modulesFilePath
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java:54	apksArchive
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java:303	modulesPath
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:119	file
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:65	apksArchivePath
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:122	aapt2
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java:64	path
+CALL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:85	path
+CALL	src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java:58	apkPath
+CALL	src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java:43	apkPath
+CALL	src/main/java/com/android/tools/build/bundletool/transparency/BundleModeTransparencyChecker.java:30	command.getBundlePath().get()
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:29	parameter	binaryApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:29	parameter	protoApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:31	parameter	originalApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:31	parameter	outputApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:34	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:38	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:44	parameter	binaryApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:44	parameter	protoApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:59	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:76	parameter	originalApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:76	parameter	outputApk
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java:91	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/AdbCommand.java:40	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/AdbCommand.java:47	field	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/AdbCommand.java:49	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/P7ZipCommand.java:31	parameter	inputDirectoryPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/P7ZipCommand.java:31	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/P7ZipCommand.java:37	parameter	p7zipExecutable
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/P7ZipCommand.java:38	parameter	inputDirectoryPath
+DECL	src/main/java/com/android/tools/build/bundletool/androidtools/P7ZipCommand.java:38	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java:102	parameter	dir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:127	return	getBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:129	return	getOutputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:156	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:162	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:172	parameter	transparencySignaturePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java:199	local	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1043	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1049	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1082	local	sdkModulesZipPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1181	local	sdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1895	local	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:1944	parameter	configPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:239	return	getBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:241	return	getOutputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:360	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:374	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:414	parameter	deviceSpecFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:455	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:825	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:856	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:893	parameter	p7zipPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:934	parameter	configPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:945	return	execute
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java:948	local	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildApksManager.java:309	parameter	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:104	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:123	parameter	bundleConfigFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:142	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:147	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:165	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:190	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:206	local	modulePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:263	local	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:282	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:291	parameter	bundleConfigJsonPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java:80	return	getOutputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:103	return	getOutputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:146	parameter	sdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:149	parameter	sdkArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:163	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:278	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:297	return	execute
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:317	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:344	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:409	parameter	sdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java:414	parameter	sdkArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:117	return	getOutputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:150	parameter	sdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:153	parameter	sdkArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:160	parameter	inheritedAppProperties
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:165	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:362	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:369	return	execute
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:373	local	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:415	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:443	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java:476	parameter	propertiesInheritedFromAppFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppManager.java:69	parameter	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:111	return	execute
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:119	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:57	return	getSdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:61	return	getOutputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:74	parameter	sdkBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java:80	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarManager.java:48	parameter	extractedModulesFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarManager.java:57	parameter	extractedModulesFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:110	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:125	parameter	sdkBundleConfigFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:133	parameter	sdkModulesConfigFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:137	parameter	sdkInterfaceDescriptors
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:154	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:159	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:196	local	modulePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:245	parameter	descriptorPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:252	local	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:274	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:280	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:302	parameter	sdkBundleConfigJsonPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:308	parameter	sdkModulesConfigJsonPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:315	parameter	configJsonPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java:88	return	getOutputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:115	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:124	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:127	parameter	apkZipPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:162	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:176	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:181	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:198	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:203	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java:208	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CommandUtils.java:33	return	getAdbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/CommandUtils.java:62	parameter	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DebugKeystoreUtils.java:56	parameter	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DebugKeystoreUtils.java:81	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java:116	local	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java:54	return	getBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java:78	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java:45	field	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java:47	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java:143	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java:159	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java:109	local	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java:52	return	getBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java:74	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java:44	field	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java:46	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:103	parameter	deviceTargetingConfigurationPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:105	parameter	devicePropertiesPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:117	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:171	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:217	local	pathToAdb
+DECL	src/main/java/com/android/tools/build/bundletool/commands/EvaluateDeviceTargetingConfigCommand.java:85	return	getDeviceTargetingConfigurationPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:118	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:122	parameter	deviceSpecPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:126	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:171	local	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:172	local	deviceSpecPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:277	local	tocFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:289	local	outputDirectoryPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:294	parameter	dir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:306	local	extractedApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:331	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:365	return	createTempDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:92	return	getApksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:103	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:146	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:164	local	pathToAdb
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:185	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:191	local	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:70	return	getAdbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:74	return	getOutputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetDeviceSpecCommand.java:93	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetSizeCommand.java:122	return	getApksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetSizeCommand.java:153	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetSizeCommand.java:157	parameter	deviceSpecPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/GetSizeCommand.java:183	local	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:123	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:125	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:159	local	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:160	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:273	parameter	output
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:307	parameter	output
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:338	parameter	apk
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:86	return	getAdbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java:88	return	getApksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:118	return	getAdbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:157	parameter	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:170	parameter	value
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:174	parameter	value
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:204	local	adbPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:216	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:255	local	aapt2Dir
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:266	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:369	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:372	local	extractedFile
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:399	parameter	zip
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:407	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:420	local	output
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:436	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:457	local	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:458	local	withApexExtension
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:478	parameter	zipPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:481	local	zipExtractedSubDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:498	local	extractedApksPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:666	parameter	tempDirectoryForJarCommand
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:677	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:682	return	getPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/PrintDeviceTargetingConfigCommand.java:63	return	getDeviceTargetingConfigurationPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/PrintDeviceTargetingConfigCommand.java:73	parameter	deviceTargetingConfigurationPath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java:45	return	getBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java:56	parameter	bundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/device/AdbServer.java:33	parameter	pathToAdb
+DECL	src/main/java/com/android/tools/build/bundletool/device/DdmlibAdbServer.java:50	field	pathToAdb
+DECL	src/main/java/com/android/tools/build/bundletool/device/DdmlibAdbServer.java:72	parameter	pathToAdb
+DECL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:288	local	path
+DECL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:297	return	syncPackageToDevice
+DECL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:298	parameter	localFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/device/Device.java:165	return	getDestinationPath
+DECL	src/main/java/com/android/tools/build/bundletool/device/Device.java:176	parameter	destinationPath
+DECL	src/main/java/com/android/tools/build/bundletool/device/Device.java:69	parameter	localFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/device/Device.java:69	return	syncPackageToDevice
+DECL	src/main/java/com/android/tools/build/bundletool/device/DeviceSpecParser.java:38	parameter	deviceSpecFile
+DECL	src/main/java/com/android/tools/build/bundletool/device/DeviceSpecParser.java:46	parameter	deviceSpecFile
+DECL	src/main/java/com/android/tools/build/bundletool/device/DeviceSpecParser.java:54	parameter	deviceSpecFile
+DECL	src/main/java/com/android/tools/build/bundletool/flags/Flag.java:348	return	parse
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:124	local	protoApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:125	local	binaryApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:135	return	writePartialProtoApk
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:136	local	protoApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:156	parameter	protoApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:156	return	convertAndOptimizeProtoApk
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:157	local	binaryApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:173	parameter	binaryApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Aapt2ResourceConverter.java:229	local	resourceConfigPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializer.java:42	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializer.java:47	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializer.java:53	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializerManager.java:190	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializerManager.java:224	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializerManager.java:246	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSerializerManager.java:331	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:37	return	getSplitsDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:47	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:49	return	getSplitsDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:73	parameter	outputFile
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:73	parameter	tempDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSetWriter.java:75	return	getSplitsDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:155	local	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:156	local	embeddedApk
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:71	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:80	local	signedApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/AppBundleSerializer.java:48	parameter	pathOnDisk
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleEntriesPacker.java:34	field	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleEntriesPacker.java:41	parameter	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleSplitSerializer.java:114	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleSplitSerializer.java:240	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleSplitSerializer.java:253	parameter	outputDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleSplitSerializer.java:258	local	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ModuleSplitSerializer.java:271	parameter	outputPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java:52	parameter	sourceDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java:58	parameter	sourceJar
+DECL	src/main/java/com/android/tools/build/bundletool/io/SdkAsarSerializer.java:36	parameter	pathOnDisk
+DECL	src/main/java/com/android/tools/build/bundletool/io/SdkBundleSerializer.java:39	parameter	pathOnDisk
+DECL	src/main/java/com/android/tools/build/bundletool/io/SdkBundleSerializer.java:55	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:47	return	getRootDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:51	return	getResourcesEntriesPackPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:55	return	getCompressedResourceEntriesPackPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:59	return	getCompressedEntriesPackPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:63	return	getUncompressedEntriesPackPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:67	return	getNextAapt2ProtoApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:71	return	getNextAapt2BinaryApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/SerializationFilesManager.java:75	parameter	zipPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/TempDirectory.java:32	field	dirPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/TempDirectory.java:52	return	getPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipBuilder.java:71	parameter	target
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipBuilder.java:71	return	writeTo
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipBuilder.java:74	local	tempFile
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:134	parameter	pathOnDisk
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:134	parameter	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:164	local	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:170	parameter	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:287	local	pathToBundle
+DECL	src/main/java/com/android/tools/build/bundletool/io/ZipFlingerBundleSerializer.java:62	parameter	destBundlePath
+DECL	src/main/java/com/android/tools/build/bundletool/io/Zipper.java:103	parameter	tempDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/io/Zipper.java:104	parameter	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/io/Zipper.java:55	parameter	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/io/Zipper.java:59	parameter	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/io/Zipper.java:73	parameter	outputZip
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:146	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:185	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:194	parameter	dex
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:202	parameter	dex
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:212	parameter	input
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:212	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:212	return	copyDexToOutput
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:214	local	output
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:223	parameter	dexFile
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:250	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/D8DexMerger.java:72	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/DexMerger.java:42	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:301	parameter	filePath
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:359	local	dexOriginalDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:362	local	dexMergedDir
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:452	local	mainDexListFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:470	local	proguardMapFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:499	parameter	toDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:502	local	fileName
+DECL	src/main/java/com/android/tools/build/bundletool/mergers/ModuleSplitsToShardMerger.java:509	parameter	toFile
+DECL	src/main/java/com/android/tools/build/bundletool/model/Aapt2Command.java:34	parameter	aapt2Path
+DECL	src/main/java/com/android/tools/build/bundletool/model/KeystoreProperties.java:108	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/KeystoreProperties.java:46	return	getKeystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/KeystoreProperties.java:62	parameter	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/ModuleEntry.java:136	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/ModuleEntry.java:153	parameter	pathToBundle
+DECL	src/main/java/com/android/tools/build/bundletool/model/ModuleEntry.java:159	return	pathToFile
+DECL	src/main/java/com/android/tools/build/bundletool/model/Password.java:60	local	passwordFile
+DECL	src/main/java/com/android/tools/build/bundletool/model/Password.java:69	parameter	passwordFile
+DECL	src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java:52	parameter	modulesFilePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/SignerConfig.java:102	parameter	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/SigningConfiguration.java:135	parameter	keystorePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java:40	parameter	apksArchive
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java:52	parameter	apksArchive
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java:299	parameter	modulesPath
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/GZipUtils.java:35	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:111	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:49	parameter	apksPath
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:63	parameter	apksArchivePath
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java:75	parameter	apksDirectoryPath
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:135	parameter	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:141	local	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:153	local	target
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:212	local	platformToolsDir
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:223	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:250	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:54	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:75	parameter	tempDir
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:83	local	aapt2
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java:85	local	outputDir
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java:61	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/BufferedIo.java:44	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/BufferedIo.java:49	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/BufferedIo.java:54	parameter	file
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:29	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:34	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:41	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:62	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:77	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java:83	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java:42	parameter	path
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java:47	parameter	dir
+DECL	src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java:94	return	getPath
+DECL	src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java:57	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java:99	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java:50	parameter	zipOfApksPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java:52	local	zipExtractedSubDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java:65	local	extractedApkPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java:41	local	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java:117	parameter	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java:124	local	apkPath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/CodeTransparencyCryptoUtils.java:110	parameter	certificatePath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/CodeTransparencyCryptoUtils.java:121	parameter	certificatePath
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ConnectedDeviceModeTransparencyChecker.java:65	local	apksExtractedSubDirectory
+DECL	src/main/java/com/android/tools/build/bundletool/transparency/ConnectedDeviceModeTransparencyChecker.java:95	parameter	apksExtractedSubDirectory

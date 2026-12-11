@@ -1,0 +1,1276 @@
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java b/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
+index 22bc0bb..2f37a5c 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
+@@ -28,6 +28,8 @@ import org.eclipse.aether.metadata.Metadata;
+ import org.eclipse.aether.repository.ArtifactRepository;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * An event describing an action performed by the repository system. Note that events which indicate the end of an
+@@ -37,6 +39,7 @@ import static java.util.Objects.requireNonNull;
+  * @see RepositoryListener
+  * @see RepositoryEvent.Builder
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class RepositoryEvent {
+ 
+     /**
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java
+index 2fe8955..21d3f1c 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java
+@@ -26,10 +26,13 @@ import java.util.Map;
+ import java.util.Objects;
+ import java.util.regex.Matcher;
+ import java.util.regex.Pattern;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A skeleton class for artifacts.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class AbstractArtifact implements Artifact {
+ 
+     private static final String SNAPSHOT = "SNAPSHOT";
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/Artifact.java b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/Artifact.java
+index d512104..006499b 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/Artifact.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/Artifact.java
+@@ -21,6 +21,8 @@ package org.eclipse.aether.artifact;
+ import java.io.File;
+ import java.nio.file.Path;
+ import java.util.Map;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A specific artifact. In a nutshell, an artifact has identifying coordinates and optionally a file that denotes its
+@@ -31,6 +33,7 @@ import java.util.Map;
+  * @noimplement This interface is not intended to be implemented by clients.
+  * @noextend This interface is not intended to be extended by clients.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface Artifact {
+ 
+     /**
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
+index 6f52a27..2910dff 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
+@@ -25,11 +25,14 @@ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.regex.Matcher;
+ import java.util.regex.Pattern;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A simple artifact. <em>Note:</em> Instances of this class are immutable and the exposed mutators return new objects
+  * rather than changing the current instance.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class DefaultArtifact extends AbstractArtifact {
+     private static final Pattern COORDINATE_PATTERN =
+             Pattern.compile("([^: ]+):([^: ]+)(:([^: ]*)(:([^: ]+))?)?:([^: ]+)");
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java
+index c195462..c04db61 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java
+@@ -24,10 +24,13 @@ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.Objects;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A skeleton class for metadata.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class AbstractMetadata implements Metadata {
+ 
+     /**
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
+index 5eeed67..511e71a 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
+@@ -23,11 +23,14 @@ import java.nio.file.Path;
+ import java.util.Map;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A basic metadata instance. <em>Note:</em> Instances of this class are immutable and the exposed mutators return new
+  * objects rather than changing the current instance.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class DefaultMetadata extends AbstractMetadata {
+ 
+     private final String groupId;
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
+index 54c96a1..88f0fb0 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
+@@ -22,10 +22,13 @@ import java.io.File;
+ import java.nio.file.Path;
+ 
+ import org.eclipse.aether.RepositoryException;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A piece of metadata that needs to be merged with any current metadata before installation/deployment.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface MergeableMetadata extends Metadata {
+ 
+     /**
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java
+index fa9f84d..9990463 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java
+@@ -21,6 +21,8 @@ package org.eclipse.aether.metadata;
+ import java.io.File;
+ import java.nio.file.Path;
+ import java.util.Map;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A piece of repository metadata, e.g. an index of available versions. In contrast to an artifact, which usually exists
+@@ -33,6 +35,7 @@ import java.util.Map;
+  * @noimplement This interface is not intended to be implemented by clients.
+  * @noextend This interface is not intended to be extended by clients.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface Metadata {
+ 
+     /**
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
+index 02869c1..6eb58aa 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
+@@ -22,12 +22,15 @@ import java.io.File;
+ import java.nio.file.Path;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A result from the local repository about the existence of an artifact.
+  *
+  * @see LocalRepositoryManager#find(org.eclipse.aether.RepositorySystemSession, LocalArtifactRequest)
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class LocalArtifactResult {
+ 
+     private final LocalArtifactRequest request;
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
+index 7faf9fc..1f13760 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
+@@ -20,6 +20,7 @@ package org.eclipse.aether.repository;
+ 
+ import java.io.File;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ import static java.util.Objects.requireNonNull;
+ 
+@@ -32,7 +33,7 @@ public final class LocalMetadataResult {
+ 
+     private final LocalMetadataRequest request;
+ 
+-    private Path path;
++    private @MaybeToFileSupported Path path;
+ 
+     private boolean stale;
+ 
+@@ -71,7 +72,7 @@ public final class LocalMetadataResult {
+      * @return The file to the requested metadata or {@code null}.
+      * @since 2.0.0
+      */
+-    public Path getPath() {
++    public @MaybeToFileSupported Path getPath() {
+         return path;
+     }
+ 
+@@ -94,7 +95,7 @@ public final class LocalMetadataResult {
+      * @return This result for chaining, never {@code null}.
+      * @since 2.0.0
+      */
+-    public LocalMetadataResult setPath(Path path) {
++    public LocalMetadataResult setPath(@MaybeToFileSupported Path path) {
+         this.path = path;
+         return this;
+     }
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
+index d4d4c6f..72892a6 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
+@@ -23,6 +23,7 @@ import java.net.URI;
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.util.Objects;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * A repository on the local file system used to cache contents of remote repositories and to store locally installed
+@@ -37,7 +38,7 @@ public final class LocalRepository implements ArtifactRepository {
+      */
+     public static final String ID = "local";
+ 
+-    private final Path basePath;
++    private final @MaybeToFileSupported Path basePath;
+ 
+     private final String type;
+ 
+@@ -83,7 +84,7 @@ public final class LocalRepository implements ArtifactRepository {
+      * @param basePath The base directory of the repository, may be {@code null}.
+      * @since 2.0.0
+      */
+-    public LocalRepository(Path basePath) {
++    public LocalRepository(@MaybeToFileSupported Path basePath) {
+         this(basePath, "");
+     }
+ 
+@@ -106,7 +107,7 @@ public final class LocalRepository implements ArtifactRepository {
+      * @param type The type of the repository, may be {@code null}.
+      * @since 2.0.0
+      */
+-    public LocalRepository(Path basePath, String type) {
++    public LocalRepository(@MaybeToFileSupported Path basePath, String type) {
+         this.basePath = basePath;
+         this.type = (type != null) ? type : "";
+         this.hashCode = Objects.hash(this.basePath, this.type);
+@@ -139,7 +140,7 @@ public final class LocalRepository implements ArtifactRepository {
+      * @return The base directory or {@code null} if none.
+      * @since 2.0.0
+      */
+-    public Path getBasePath() {
++    public @MaybeToFileSupported Path getBasePath() {
+         return basePath;
+     }
+ 
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepositoryManager.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepositoryManager.java
+index 6d23deb..fdf9da8 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepositoryManager.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepositoryManager.java
+@@ -23,6 +23,7 @@ import java.nio.file.Path;
+ import org.eclipse.aether.RepositorySystemSession;
+ import org.eclipse.aether.artifact.Artifact;
+ import org.eclipse.aether.metadata.Metadata;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * Manages access to a local repository.
+@@ -47,7 +48,7 @@ public interface LocalRepositoryManager {
+      * @return The path, relative to the local repository's base directory.
+      * @since 2.0.5
+      */
+-    default Path getAbsolutePathForLocalArtifact(Artifact artifact) {
++    default @MaybeToFileSupported Path getAbsolutePathForLocalArtifact(Artifact artifact) {
+         return getRepository().getBasePath().resolve(getPathForLocalArtifact(artifact));
+     }
+ 
+@@ -73,7 +74,7 @@ public interface LocalRepositoryManager {
+      * @return The path, relative to the local repository's base directory.
+      * @since 2.0.5
+      */
+-    default Path getAbsolutePathForRemoteArtifact(Artifact artifact, RemoteRepository repository, String context) {
++    default @MaybeToFileSupported Path getAbsolutePathForRemoteArtifact(Artifact artifact, RemoteRepository repository, String context) {
+         return getRepository().getBasePath().resolve(getPathForRemoteArtifact(artifact, repository, context));
+     }
+ 
+@@ -99,7 +100,7 @@ public interface LocalRepositoryManager {
+      * @return The path, relative to the local repository's base directory.
+      * @since 2.0.5
+      */
+-    default Path getAbsolutePathForLocalMetadata(Metadata metadata) {
++    default @MaybeToFileSupported Path getAbsolutePathForLocalMetadata(Metadata metadata) {
+         return getRepository().getBasePath().resolve(getPathForLocalMetadata(metadata));
+     }
+ 
+@@ -125,7 +126,7 @@ public interface LocalRepositoryManager {
+      * @return The path, relative to the local repository's base directory.
+      * @since 2.0.5
+      */
+-    default Path getAbsolutePathForRemoteMetadata(Metadata metadata, RemoteRepository repository, String context) {
++    default @MaybeToFileSupported Path getAbsolutePathForRemoteMetadata(Metadata metadata, RemoteRepository repository, String context) {
+         return getRepository().getBasePath().resolve(getPathForRemoteMetadata(metadata, repository, context));
+     }
+ 
+diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java b/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
+index 866b99e..5c3396d 100644
+--- a/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
++++ b/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
+@@ -24,10 +24,13 @@ import java.time.Clock;
+ import java.time.Instant;
+ 
+ import org.eclipse.aether.RequestTrace;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Describes a resource being uploaded or downloaded by the repository system.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class TransferResource {
+ 
+     private static Clock clock = Clock.systemUTC();
+diff --git a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java
+index a123a21..70ac1df 100644
+--- a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java
++++ b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java
+@@ -79,6 +79,8 @@ import static org.eclipse.aether.connector.basic.BasicRepositoryConnectorConfigu
+ import static org.eclipse.aether.connector.basic.BasicRepositoryConnectorConfigurationKeys.DEFAULT_INCLUDED_CHECKSUMS;
+ import static org.eclipse.aether.connector.basic.BasicRepositoryConnectorConfigurationKeys.DEFAULT_PARALLEL_PUT;
+ import static org.eclipse.aether.connector.basic.BasicRepositoryConnectorConfigurationKeys.DEFAULT_PERSISTED_CHECKSUMS;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++
+ import static org.eclipse.aether.connector.basic.BasicRepositoryConnectorConfigurationKeys.DEFAULT_THREADS;
+ 
+ /**
+@@ -507,13 +509,13 @@ final class BasicRepositoryConnector implements RepositoryConnector {
+ 
+     class GetTaskRunner extends TaskRunner implements ChecksumValidator.ChecksumFetcher {
+ 
+-        private final Path file;
++        private final @MaybeToFileSupported Path file;
+ 
+         private final ChecksumValidator checksumValidator;
+ 
+         GetTaskRunner(
+                 URI path,
+-                Path file,
++                @MaybeToFileSupported Path file,
+                 ChecksumPolicy checksumPolicy,
+                 List<ChecksumAlgorithmFactory> checksumAlgorithmFactories,
+                 List<RepositoryLayout.ChecksumLocation> checksumLocations,
+@@ -533,7 +535,7 @@ final class BasicRepositoryConnector implements RepositoryConnector {
+         }
+ 
+         @Override
+-        public boolean fetchChecksum(URI remote, Path local) throws Exception {
++        public boolean fetchChecksum(URI remote, @MaybeToFileSupported Path local) throws Exception {
+             try {
+                 transporter.get(new GetTask(remote).setDataPath(local));
+             } catch (Exception e) {
+@@ -580,13 +582,13 @@ final class BasicRepositoryConnector implements RepositoryConnector {
+ 
+     class PutTaskRunner extends TaskRunner {
+ 
+-        private final Path file;
++        private final @MaybeToFileSupported Path file;
+ 
+         private final Collection<RepositoryLayout.ChecksumLocation> checksumLocations;
+ 
+         PutTaskRunner(
+                 URI path,
+-                Path file,
++                @MaybeToFileSupported Path file,
+                 List<RepositoryLayout.ChecksumLocation> checksumLocations,
+                 TransferTransportListener<?> listener) {
+             super(path, listener);
+@@ -605,7 +607,7 @@ final class BasicRepositoryConnector implements RepositoryConnector {
+          * @param path  source
+          * @param bytes transformed data from file or {@code null}
+          */
+-        private void uploadChecksums(Path path, byte[] bytes) throws Exception {
++        private void uploadChecksums(@MaybeToFileSupported Path path, byte[] bytes) throws Exception {
+             if (checksumLocations.isEmpty()) {
+                 return;
+             }
+diff --git a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumCalculator.java b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumCalculator.java
+index aa89212..c13e0dd 100644
+--- a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumCalculator.java
++++ b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumCalculator.java
+@@ -37,10 +37,13 @@ import org.eclipse.aether.spi.connector.checksum.ChecksumAlgorithm;
+ import org.eclipse.aether.spi.connector.checksum.ChecksumAlgorithmFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Calculates checksums for a downloaded file.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ final class ChecksumCalculator {
+ 
+     static class Checksum {
+diff --git a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumValidator.java b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumValidator.java
+index 7ab4dc6..e11cb23 100644
+--- a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumValidator.java
++++ b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/ChecksumValidator.java
+@@ -35,10 +35,13 @@ import org.eclipse.aether.spi.io.PathProcessor;
+ import org.eclipse.aether.transfer.ChecksumFailureException;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Performs checksum validation for a downloaded file.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ final class ChecksumValidator {
+ 
+     interface ChecksumFetcher {
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
+index 2fa4635..9fc3ab3 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
+@@ -23,6 +23,8 @@ import java.nio.file.Path;
+ 
+ import org.eclipse.aether.RepositoryException;
+ import org.eclipse.aether.repository.RemoteRepository;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A request to check if an update of an artifact/metadata from a remote repository is needed.
+@@ -32,6 +34,7 @@ import org.eclipse.aether.repository.RemoteRepository;
+  * @see UpdateCheckManager
+  * @provisional This type is provisional and can be changed, moved or removed without prior notice.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class UpdateCheck<T, E extends RepositoryException> {
+ 
+     private long localLastUpdated;
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java
+index acecfbb..e2b7df4 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java
+@@ -83,12 +83,15 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  *
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultArtifactResolver implements ArtifactResolver {
+ 
+     public static final String CONFIG_PROPS_PREFIX = ConfigurationProperties.PREFIX_AETHER + "artifactResolver.";
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultChecksumProcessor.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultChecksumProcessor.java
+index e558b51..37c0638 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultChecksumProcessor.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultChecksumProcessor.java
+@@ -32,12 +32,15 @@ import org.eclipse.aether.spi.io.ChecksumProcessor;
+ import org.eclipse.aether.spi.io.PathProcessor;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A utility class helping with file-based operations.
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultChecksumProcessor implements ChecksumProcessor {
+     /**
+      * Upper bound (in characters) for data read from a checksum file. Every sane checksum file format fits well
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultDeployer.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultDeployer.java
+index 361e809..91b6f5c 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultDeployer.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultDeployer.java
+@@ -78,11 +78,14 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultDeployer implements Deployer {
+     private final Logger logger = LoggerFactory.getLogger(getClass());
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultInstaller.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultInstaller.java
+index ca9733e..6ea28d1 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultInstaller.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultInstaller.java
+@@ -66,11 +66,14 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultInstaller implements Installer {
+     private static final Object SESSION_HARDLINK_LOGGED = Keys.of(new Object() {
+         @Override
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultMetadataResolver.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultMetadataResolver.java
+index ec7688a..3736af1 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultMetadataResolver.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultMetadataResolver.java
+@@ -73,11 +73,14 @@ import org.eclipse.aether.util.concurrency.SmartExecutor;
+ import org.eclipse.aether.util.concurrency.SmartExecutorUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultMetadataResolver implements MetadataResolver {
+     private static final String CONFIG_PROPS_PREFIX = ConfigurationProperties.PREFIX_AETHER + "metadataResolver.";
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultUpdateCheckManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultUpdateCheckManager.java
+index aed94a7..b2fe94b 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultUpdateCheckManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultUpdateCheckManager.java
+@@ -54,11 +54,14 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  */
+ @Singleton
+ @Named
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class DefaultUpdateCheckManager implements UpdateCheckManager {
+ 
+     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultUpdateCheckManager.class);
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
+index ca801e7..f2e44cb 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
+@@ -28,6 +28,7 @@ import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Properties;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.regex.Pattern;
+ 
+@@ -44,6 +45,7 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * These are implementation details for enhanced local repository manager, subject to change without prior notice.
+@@ -72,6 +74,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @see EnhancedLocalRepositoryManagerFactory
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
+ 
+     private static final Logger LOGGER = LoggerFactory.getLogger(EnhancedLocalRepositoryManager.class);
+@@ -138,7 +141,7 @@ class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
+     private final ConcurrentHashMap<Path, Properties> trackingFileCache = new ConcurrentHashMap<>();
+ 
+     EnhancedLocalRepositoryManager(
+-            Path basedir,
++            @MaybeToFileSupported Path basedir,
+             LocalPathComposer localPathComposer,
+             RepositoryKeyFunction trackingRepositoryKeyFunction,
+             String trackingFilename,
+@@ -242,7 +245,7 @@ class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
+         return result;
+     }
+ 
+-    private Path getPrefixDirectory(String prefix) {
++    private @MaybeToFileSupported Path getPrefixDirectory(String prefix) {
+         Path basePath = getRepository().getBasePath();
+         return prefix == null || prefix.isEmpty() ? basePath : basePath.resolve(prefix);
+     }
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java
+index 8335b7c..6a74fec 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java
+@@ -36,6 +36,8 @@ import java.util.Properties;
+ 
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Manages access to a properties file in legacy compatible way.
+@@ -52,6 +54,7 @@ import org.slf4j.LoggerFactory;
+  * @see NamedLocksTrackingFileManager
+  * @see TrackingFileManagerSupplier
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class LegacyTrackingFileManager implements TrackingFileManager {
+     private static final Logger LOGGER = LoggerFactory.getLogger(LegacyTrackingFileManager.class);
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/NamedLocksTrackingFileManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/NamedLocksTrackingFileManager.java
+index 5c6d19b..d8cefd4 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/NamedLocksTrackingFileManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/NamedLocksTrackingFileManager.java
+@@ -38,6 +38,8 @@ import org.eclipse.aether.spi.io.PathProcessor;
+ import org.eclipse.aether.util.StringDigestUtil;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Manages access to a properties file using named locks.
+@@ -49,6 +51,7 @@ import org.slf4j.LoggerFactory;
+  * @see LegacyTrackingFileManager
+  * @see TrackingFileManagerSupplier
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class NamedLocksTrackingFileManager implements TrackingFileManager {
+     private static final Logger LOGGER = LoggerFactory.getLogger(NamedLocksTrackingFileManager.class);
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/SimpleLocalRepositoryManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/SimpleLocalRepositoryManager.java
+index dff5fd6..b7d4949 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/SimpleLocalRepositoryManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/SimpleLocalRepositoryManager.java
+@@ -21,6 +21,7 @@ package org.eclipse.aether.internal.impl;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.util.Objects;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ import org.eclipse.aether.RepositorySystemSession;
+ import org.eclipse.aether.artifact.Artifact;
+@@ -50,7 +51,7 @@ class SimpleLocalRepositoryManager implements LocalRepositoryManager {
+ 
+     protected final RepositoryKeyFunction simpleRepositoryKeyFunction;
+ 
+-    SimpleLocalRepositoryManager(Path basePath, String type, LocalPathComposer localPathComposer) {
++    SimpleLocalRepositoryManager(@MaybeToFileSupported Path basePath, String type, LocalPathComposer localPathComposer) {
+         requireNonNull(basePath, "base directory cannot be null");
+         repository = new LocalRepository(basePath.toAbsolutePath(), type);
+         this.localPathComposer = requireNonNull(localPathComposer);
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/TrackingFileManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/TrackingFileManager.java
+index 886dafa..575a431 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/TrackingFileManager.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/TrackingFileManager.java
+@@ -22,10 +22,13 @@ import java.io.File;
+ import java.nio.file.Path;
+ import java.util.Map;
+ import java.util.Properties;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Manages access to a properties file.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface TrackingFileManager {
+     /**
+      * Reads up the specified properties file into {@link Properties}, if exists, otherwise {@code null} is returned.
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/FileTrustedChecksumsSourceSupport.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/FileTrustedChecksumsSourceSupport.java
+index 16b3dab..443e16a 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/FileTrustedChecksumsSourceSupport.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/FileTrustedChecksumsSourceSupport.java
+@@ -39,6 +39,8 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Support class for implementing {@link TrustedChecksumsSource} backed by local filesystem. It implements basic support
+@@ -59,6 +61,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @since 1.9.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class FileTrustedChecksumsSourceSupport implements TrustedChecksumsSource {
+     protected static final String CONFIG_PROPS_PREFIX =
+             ConfigurationProperties.PREFIX_AETHER + "trustedChecksumsSource.";
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SparseDirectoryTrustedChecksumsSource.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SparseDirectoryTrustedChecksumsSource.java
+index 7ea8185..c063fe9 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SparseDirectoryTrustedChecksumsSource.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SparseDirectoryTrustedChecksumsSource.java
+@@ -43,6 +43,8 @@ import org.eclipse.aether.util.ConfigUtils;
+ import org.eclipse.aether.util.PathUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Sparse file {@link FileTrustedChecksumsSourceSupport} implementation that use specified directory as base
+@@ -65,6 +67,7 @@ import static java.util.Objects.requireNonNull;
+  */
+ @Singleton
+ @Named(SparseDirectoryTrustedChecksumsSource.NAME)
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class SparseDirectoryTrustedChecksumsSource extends FileTrustedChecksumsSourceSupport {
+     public static final String NAME = "sparseDirectory";
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SummaryFileTrustedChecksumsSource.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SummaryFileTrustedChecksumsSource.java
+index 9108b72..a261c47 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SummaryFileTrustedChecksumsSource.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/checksum/SummaryFileTrustedChecksumsSource.java
+@@ -52,6 +52,8 @@ import org.eclipse.aether.util.ConfigUtils;
+ import org.eclipse.aether.util.PathUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Compact file {@link FileTrustedChecksumsSourceSupport} implementation that use specified directory as base
+@@ -90,6 +92,7 @@ import static java.util.Objects.requireNonNull;
+  */
+ @Singleton
+ @Named(SummaryFileTrustedChecksumsSource.NAME)
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class SummaryFileTrustedChecksumsSource extends FileTrustedChecksumsSourceSupport {
+     public static final String NAME = "summaryFile";
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/GroupIdRemoteRepositoryFilterSource.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/GroupIdRemoteRepositoryFilterSource.java
+index cc34409..8e96055 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/GroupIdRemoteRepositoryFilterSource.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/GroupIdRemoteRepositoryFilterSource.java
+@@ -54,6 +54,8 @@ import org.eclipse.aether.spi.resolution.ArtifactResolverPostProcessor;
+ import org.eclipse.aether.util.ConfigUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Remote repository filter source filtering on G coordinate. It is backed by a file that is parsed into {@link GroupTree}.
+@@ -74,6 +76,7 @@ import static java.util.Objects.requireNonNull;
+  */
+ @Singleton
+ @Named(GroupIdRemoteRepositoryFilterSource.NAME)
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class GroupIdRemoteRepositoryFilterSource extends RemoteRepositoryFilterSourceSupport
+         implements ArtifactResolverPostProcessor {
+     public static final String NAME = "groupId";
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/PrefixesRemoteRepositoryFilterSource.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/PrefixesRemoteRepositoryFilterSource.java
+index 6c81a14..2801296 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/PrefixesRemoteRepositoryFilterSource.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/PrefixesRemoteRepositoryFilterSource.java
+@@ -58,6 +58,8 @@ import org.eclipse.aether.transfer.NoRepositoryLayoutException;
+ import org.eclipse.aether.util.ConfigUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Remote repository filter source filtering on path prefixes. It is backed by a file that lists all allowed path
+@@ -84,6 +86,7 @@ import static java.util.Objects.requireNonNull;
+  */
+ @Singleton
+ @Named(PrefixesRemoteRepositoryFilterSource.NAME)
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class PrefixesRemoteRepositoryFilterSource extends RemoteRepositoryFilterSourceSupport {
+     public static final String NAME = "prefixes";
+ 
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/RemoteRepositoryFilterSourceSupport.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/RemoteRepositoryFilterSourceSupport.java
+index 8f94247..3f357f3 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/RemoteRepositoryFilterSourceSupport.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/RemoteRepositoryFilterSourceSupport.java
+@@ -35,6 +35,8 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Support class for {@link RemoteRepositoryFilterSource} implementations.
+@@ -53,6 +55,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @since 1.9.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class RemoteRepositoryFilterSourceSupport implements RemoteRepositoryFilterSource {
+     protected static final String CONFIG_PROPS_PREFIX =
+             ConfigurationProperties.PREFIX_AETHER + "remoteRepositoryFilter.";
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/prefixes/PrefixesSource.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/prefixes/PrefixesSource.java
+index 02747b1..f76732f 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/prefixes/PrefixesSource.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/filter/prefixes/PrefixesSource.java
+@@ -31,6 +31,8 @@ import java.util.List;
+ import org.eclipse.aether.repository.RemoteRepository;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Prefixes source and parser.
+@@ -40,6 +42,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @since 2.0.11
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface PrefixesSource {
+     /**
+      * The origin repository of this source.
+diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/synccontext/named/BasedirNameMapper.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/synccontext/named/BasedirNameMapper.java
+index 0cff3c4..49aa5bd 100644
+--- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/synccontext/named/BasedirNameMapper.java
++++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/synccontext/named/BasedirNameMapper.java
+@@ -31,6 +31,8 @@ import org.eclipse.aether.named.NamedLockKey;
+ import org.eclipse.aether.util.DirectoryUtils;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Wrapping {@link NameMapper} class that is file system friendly: it wraps another
+@@ -39,6 +41,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @since 1.9.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class BasedirNameMapper implements NameMapper {
+     /**
+      * The location of the directory toi use for locks. If relative path, it is resolved from the local repository root.
+diff --git a/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java b/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java
+index 04e4161..39da1ee 100644
+--- a/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java
++++ b/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java
+@@ -40,6 +40,7 @@ import org.eclipse.aether.named.NamedLockKey;
+ import org.eclipse.aether.named.support.FileLockNamedLock;
+ import org.eclipse.aether.named.support.NamedLockFactorySupport;
+ import org.eclipse.aether.named.support.NamedLockSupport;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ import static org.eclipse.aether.named.support.Retry.retry;
+ 
+@@ -156,7 +157,7 @@ public class FileLockNamedLockFactory extends NamedLockFactorySupport {
+         return new FileLockNamedLock(key, fileChannel, this);
+     }
+ 
+-    private FileChannel openFileChannel(NamedLockKey key, Path path) {
++    private FileChannel openFileChannel(NamedLockKey key, @MaybeToFileSupported Path path) {
+         try {
+             Files.createDirectories(path.getParent());
+             FileChannel channel = retry(
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactDownload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactDownload.java
+index dee0856..1592810 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactDownload.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactDownload.java
+@@ -29,12 +29,15 @@ import org.eclipse.aether.artifact.Artifact;
+ import org.eclipse.aether.repository.RemoteRepository;
+ import org.eclipse.aether.transfer.ArtifactTransferException;
+ import org.eclipse.aether.transfer.TransferListener;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A download of an artifact from a remote repository. A repository connector processing this download has to use
+  * {@link #setException(ArtifactTransferException)} and {@link #setSupportedContexts(Collection)} (if applicable) to
+  * report the results of the transfer.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class ArtifactDownload extends ArtifactTransfer {
+ 
+     private boolean existenceCheck;
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
+index 80fe7ef..175d0ca 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
+@@ -23,12 +23,15 @@ import java.nio.file.Path;
+ 
+ import org.eclipse.aether.artifact.Artifact;
+ import org.eclipse.aether.transfer.ArtifactTransferException;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A download/upload of an artifact.
+  *
+  * @noextend This class is not intended to be extended by clients.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class ArtifactTransfer extends Transfer {
+ 
+     private Artifact artifact;
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java
+index 496dff9..94bb1e8 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java
+@@ -25,11 +25,14 @@ import org.eclipse.aether.RequestTrace;
+ import org.eclipse.aether.artifact.Artifact;
+ import org.eclipse.aether.transfer.ArtifactTransferException;
+ import org.eclipse.aether.transfer.TransferListener;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * An upload of an artifact to a remote repository. A repository connector processing this upload has to use
+  * {@link #setException(ArtifactTransferException)} to report the results of the transfer.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class ArtifactUpload extends ArtifactTransfer {
+     /**
+      * Creates a new uninitialized upload.
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataDownload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataDownload.java
+index 87a97a9..617b7eb 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataDownload.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataDownload.java
+@@ -28,11 +28,14 @@ import org.eclipse.aether.metadata.Metadata;
+ import org.eclipse.aether.repository.RemoteRepository;
+ import org.eclipse.aether.transfer.MetadataTransferException;
+ import org.eclipse.aether.transfer.TransferListener;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A download of metadata from a remote repository. A repository connector processing this download has to use
+  * {@link #setException(MetadataTransferException)} to report the results of the transfer.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class MetadataDownload extends MetadataTransfer {
+ 
+     private String checksumPolicy = "";
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
+index c9976eb..277c9b7 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
+@@ -23,12 +23,15 @@ import java.nio.file.Path;
+ 
+ import org.eclipse.aether.metadata.Metadata;
+ import org.eclipse.aether.transfer.MetadataTransferException;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A download/upload of metadata.
+  *
+  * @noextend This class is not intended to be extended by clients.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class MetadataTransfer extends Transfer {
+ 
+     private Metadata metadata;
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java
+index ebaaaac..acf5095 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java
+@@ -25,11 +25,14 @@ import org.eclipse.aether.RequestTrace;
+ import org.eclipse.aether.metadata.Metadata;
+ import org.eclipse.aether.transfer.MetadataTransferException;
+ import org.eclipse.aether.transfer.TransferListener;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * An upload of metadata to a remote repository. A repository connector processing this upload has to use
+  * {@link #setException(MetadataTransferException)} to report the results of the transfer.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class MetadataUpload extends MetadataTransfer {
+ 
+     /**
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/checksum/ChecksumAlgorithmHelper.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/checksum/ChecksumAlgorithmHelper.java
+index 8e311cd..0df92c6 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/checksum/ChecksumAlgorithmHelper.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/checksum/ChecksumAlgorithmHelper.java
+@@ -29,12 +29,15 @@ import java.nio.file.Path;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Helper for checksum operations.
+  *
+  * @since 1.8.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class ChecksumAlgorithmHelper {
+     private ChecksumAlgorithmHelper() {
+         // nop
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
+index 19b3d79..c5d342a 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
+@@ -31,12 +31,15 @@ import java.nio.file.StandardOpenOption;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.Map;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A task to download a resource from the remote repository.
+  *
+  * @see Transporter#get(GetTask)
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class GetTask extends TransportTask {
+ 
+     private Path dataPath;
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
+index 549f5a9..3eb8a0e 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
+@@ -27,12 +27,15 @@ import java.net.URI;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A task to upload a resource to the remote repository.
+  *
+  * @see Transporter#put(PutTask)
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class PutTask extends TransportTask {
+ 
+     private Path dataPath;
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java
+index e9dcb3e..f0e0fb4 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java
+@@ -20,12 +20,15 @@ package org.eclipse.aether.spi.io;
+ 
+ import java.io.IOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A utility component to perform checksum related operations.
+  *
+  * @since 2.0.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface ChecksumProcessor {
+     /**
+      * Reads checksum from specified file.
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessor.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessor.java
+index cc41f73..640fcc0 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessor.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessor.java
+@@ -26,12 +26,15 @@ import java.nio.ByteBuffer;
+ import java.nio.file.Files;
+ import java.nio.file.NoSuchFileException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A utility component to perform file-based operations.
+  *
+  * @since 2.0.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public interface PathProcessor {
+     /**
+      * Returns last modified of path in milliseconds, if exists.
+diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessorSupport.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessorSupport.java
+index 2b701e2..7574036 100644
+--- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessorSupport.java
++++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/PathProcessorSupport.java
+@@ -40,6 +40,8 @@ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Utility class serving as base of {@link PathProcessor} implementations. This class can be extended or replaced
+@@ -47,6 +49,7 @@ import static java.util.Objects.requireNonNull;
+  *
+  * @since 2.0.13
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public class PathProcessorSupport implements PathProcessor {
+     private static final Logger LOGGER = LoggerFactory.getLogger(PathProcessorSupport.class);
+ 
+diff --git a/maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporter.java b/maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporter.java
+index 1dbc4fd..e62325f 100644
+--- a/maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporter.java
++++ b/maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporter.java
+@@ -31,6 +31,7 @@ import org.eclipse.aether.spi.connector.transport.GetTask;
+ import org.eclipse.aether.spi.connector.transport.PeekTask;
+ import org.eclipse.aether.spi.connector.transport.PutTask;
+ import org.eclipse.aether.spi.connector.transport.TransportTask;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ import static java.util.Objects.requireNonNull;
+ 
+@@ -61,14 +62,14 @@ final class FileTransporter extends AbstractTransporter {
+     private final FileSystem fileSystem;
+     private final boolean closeFileSystem;
+     private final boolean writableFileSystem;
+-    private final Path basePath;
++    private final @MaybeToFileSupported Path basePath;
+     private final WriteOp writeOp;
+ 
+     FileTransporter(
+             FileSystem fileSystem,
+             boolean closeFileSystem,
+             boolean writableFileSystem,
+-            Path basePath,
++            @MaybeToFileSupported Path basePath,
+             WriteOp writeOp) {
+         this.fileSystem = requireNonNull(fileSystem);
+         this.closeFileSystem = closeFileSystem;
+@@ -82,7 +83,7 @@ final class FileTransporter extends AbstractTransporter {
+         }
+     }
+ 
+-    Path getBasePath() {
++    @MaybeToFileSupported Path getBasePath() {
+         return basePath;
+     }
+ 
+@@ -161,7 +162,7 @@ final class FileTransporter extends AbstractTransporter {
+         }
+     }
+ 
+-    private Path getPath(TransportTask task, boolean required) throws Exception {
++    private @MaybeToFileSupported Path getPath(TransportTask task, boolean required) throws Exception {
+         String path = task.getLocation().getPath();
+         if (path == null) {
+             throw new IllegalArgumentException("illegal resource path: null");
+diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java
+index 410a8a1..cd840cb 100644
+--- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java
++++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java
+@@ -25,6 +25,8 @@ import java.nio.file.Paths;
+ 
+ import org.eclipse.aether.RepositorySystemSession;
+ import org.eclipse.aether.repository.LocalRepository;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ 
+ import static java.util.Objects.requireNonNull;
+ 
+@@ -60,7 +62,7 @@ public final class DirectoryUtils {
+      * @return the {@link Path} instance that is resolved and backed by existing directory
+      * @throws IOException if some IO related errors happens
+      */
+-    public static Path resolveDirectory(String name, Path base, boolean mayCreate) throws IOException {
++    public static @PolyToFileSupported Path resolveDirectory(String name, @PolyToFileSupported Path base, boolean mayCreate) throws IOException {
+         requireNonNull(name, "name is null");
+         requireNonNull(base, "base is null");
+         final Path namePath = Paths.get(name);
+@@ -96,7 +98,7 @@ public final class DirectoryUtils {
+      * @throws IOException if some IO related errors happens
+      * @see #resolveDirectory(String, Path, boolean)
+      */
+-    public static Path resolveDirectory(
++    public static @MaybeToFileSupported Path resolveDirectory(
+             RepositorySystemSession session, String defaultName, String nameKey, boolean mayCreate) throws IOException {
+         requireNonNull(session, "session is null");
+         requireNonNull(defaultName, "defaultName is null");
+diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/DelegatingArtifact.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/DelegatingArtifact.java
+index b904336..cc016fa 100644
+--- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/DelegatingArtifact.java
++++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/DelegatingArtifact.java
+@@ -26,11 +26,14 @@ import org.eclipse.aether.artifact.AbstractArtifact;
+ import org.eclipse.aether.artifact.Artifact;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * An artifact that delegates to another artifact instance. This class serves as a base for subclasses that want to
+  * carry additional data fields.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public abstract class DelegatingArtifact extends AbstractArtifact {
+ 
+     private final Artifact delegate;
+diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
+index b5dd919..cec3246 100644
+--- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
++++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
+@@ -27,11 +27,14 @@ import org.eclipse.aether.artifact.AbstractArtifact;
+ import org.eclipse.aether.artifact.Artifact;
+ 
+ import static java.util.Objects.requireNonNull;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * An artifact whose identity is derived from another artifact. <em>Note:</em> Instances of this class are immutable and
+  * the exposed mutators return new objects rather than changing the current instance.
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class SubArtifact extends AbstractArtifact {
+ 
+     private final Artifact mainArtifact;
+diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
+index 27e905d..904204a 100644
+--- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
++++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
+@@ -31,6 +31,8 @@ import org.eclipse.aether.graph.DependencyNode;
+ 
+ import static java.util.stream.Collectors.joining;
+ import static java.util.stream.Collectors.toList;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * Node list generator usable with different traversing strategies. It is wrapped {@link List}{@code <DependencyNode>} but
+@@ -41,6 +43,7 @@ import static java.util.stream.Collectors.toList;
+  * @see LevelOrderDependencyNodeConsumerVisitor
+  * @since 2.0.0
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class NodeListGenerator implements Consumer<DependencyNode> {
+ 
+     private final ArrayList<DependencyNode> nodes;
+diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java
+index cdc5b71..1c0bb1c 100644
+--- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java
++++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java
+@@ -39,6 +39,8 @@ import org.eclipse.aether.util.ConfigUtils;
+ 
+ import static java.util.Objects.requireNonNull;
+ import static java.util.stream.Collectors.toList;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.framework.qual.DefaultQualifier;
+ 
+ /**
+  * A local repository manager that chains multiple local repository managers: it directs all the write operations
+@@ -50,6 +52,7 @@ import static java.util.stream.Collectors.toList;
+  *
+  * @since 1.9.2
+  */
++@DefaultQualifier(MaybeToFileSupported.class)
+ public final class ChainedLocalRepositoryManager implements LocalRepositoryManager {
+     private static final String CONFIG_PROPS_PREFIX = ConfigurationProperties.PREFIX_AETHER + "chainedLocalRepository.";
+ 

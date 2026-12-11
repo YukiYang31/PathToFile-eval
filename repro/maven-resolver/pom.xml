@@ -1,0 +1,15 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>pathtofile.repro</groupId>
+  <artifactId>maven-resolver-repro</artifactId>
+  <version>1</version>
+  <!-- Only used to fetch the released jars: mvn dependency:copy-dependencies -->
+  <dependencies>
+    <dependency><groupId>org.apache.maven.resolver</groupId><artifactId>maven-resolver-transport-wagon</artifactId><version>2.0.26</version></dependency>
+    <dependency><groupId>org.apache.maven.resolver</groupId><artifactId>maven-resolver-impl</artifactId><version>2.0.26</version></dependency>
+    <dependency><groupId>org.apache.maven.resolver</groupId><artifactId>maven-resolver-generator-sigstore</artifactId><version>2.0.26</version></dependency>
+    <dependency><groupId>org.apache.maven.wagon</groupId><artifactId>wagon-file</artifactId><version>3.5.3</version></dependency>
+    <dependency><groupId>com.google.jimfs</groupId><artifactId>jimfs</artifactId><version>1.3.2</version></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.17</version></dependency>
+  </dependencies>
+</project>

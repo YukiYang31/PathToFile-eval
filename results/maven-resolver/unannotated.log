@@ -1,0 +1,70 @@
+== unit main
+maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java:54: warning: [assignment] incompatible types in assignment.
+        this.basePath = Paths.get(RepositoryUriUtils.toUri(basedir)).toAbsolutePath();
+                                                                                   ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java:66: warning: [argument] incompatible argument for parameter basePath of LocalRepository constructor.
+        this((basedir != null) ? Paths.get(basedir) : null, "");
+                               ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: Signal is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                                               ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: SignalHandler is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                                                                       ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:179: warning: Signal is internal proprietary API and may be removed in a future release
+            sun.misc.Signal.handle(new sun.misc.Signal("INT"), sun.misc.SignalHandler.SIG_IGN);
+                    ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: Signal is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                                                   ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: SignalHandler is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                                                                            ^
+maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcServer.java:181: warning: Signal is internal proprietary API and may be removed in a future release
+                sun.misc.Signal.handle(new sun.misc.Signal("TSTP"), sun.misc.SignalHandler.SIG_IGN);
+                        ^
+maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java:146: warning: [argument] incompatible argument for parameter path of FileLockNamedLockFactory.openFileChannel.
+            fileChannel = fileChannels.computeIfAbsent(key, k -> openFileChannel(key, path));
+                                                                                      ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java:153: warning: [argument] incompatible argument for parameter path of FileLockNamedLockFactory.openFileChannel.
+                fileChannel = fileChannels.computeIfAbsent(key, k -> openFileChannel(key, path));
+                                                                                          ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporter.java:185: warning: [return] incompatible types in return.
+        return file;
+               ^
+  type of expression: @MaybeToFileSupported Path
+  method return type: @ToFileSupported Path
+maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporterFactory.java:95: warning: [argument] incompatible argument for parameter basePath of FileTransporter constructor.
+                        fileSystem.getPath(fileSystem.getSeparator()),
+                                          ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-transport-file/src/main/java/org/eclipse/aether/transport/file/FileTransporterFactory.java:118: warning: [argument] incompatible argument for parameter basePath of FileTransporter constructor.
+                        basePath,
+                        ^
+  found   : @MaybeToFileSupported Path
+  required: @ToFileSupported Path
+maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java:163: warning: [type.arguments.not.inferred] Could not infer type arguments for Stream.map
+                .map(Path::toString)
+                    ^
+  unsatisfiable constraint: @PolyToFileSupported Path -> @ToFileSupported Path
+  Path::toString -> inference type: java.util.function.Function<? super java.nio.file.Path,? extends R>
+  From: Argument constraint
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: maven-resolver-util/src/main/java/org/eclipse/aether/util/concurrency/RunnableErrorForwarder.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+14 warnings
+== unit supplier-mvn4
+Note: maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: maven-resolver-util/src/main/java/org/eclipse/aether/util/concurrency/RunnableErrorForwarder.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.

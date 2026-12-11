@@ -1,0 +1,171 @@
+diff --git a/src/main/java/net/fabricmc/loader/api/ModContainer.java b/src/main/java/net/fabricmc/loader/api/ModContainer.java
+index 8b56201..0d4950a 100644
+--- a/src/main/java/net/fabricmc/loader/api/ModContainer.java
++++ b/src/main/java/net/fabricmc/loader/api/ModContainer.java
+@@ -22,6 +22,8 @@ import java.util.Collection;
+ import java.util.List;
+ import java.util.Optional;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++
+ import net.fabricmc.loader.api.metadata.ModMetadata;
+ import net.fabricmc.loader.api.metadata.ModOrigin;
+ 
+@@ -45,7 +47,7 @@ public interface ModContainer {
+ 	 *
+ 	 * @return the root directories of the mod, may be empty for builtin or other synthetic mods
+ 	 */
+-	List<Path> getRootPaths();
++	List<@MaybeToFileSupported Path> getRootPaths();
+ 
+ 	/**
+ 	 * Gets an NIO reference to a file inside the JAR/folder.
+@@ -58,7 +60,7 @@ public interface ModContainer {
+ 	 * @param file The location from a root path, using {@code /} as a separator.
+ 	 * @return optional containing the path to a given file or empty if it can't be found
+ 	 */
+-	default Optional<Path> findPath(String file) {
++	default Optional<@MaybeToFileSupported Path> findPath(String file) {
+ 		for (Path root : getRootPaths()) {
+ 			Path path = root.resolve(file.replace("/", root.getFileSystem().getSeparator()));
+ 			if (Files.exists(path)) return Optional.of(path);
+@@ -102,7 +104,7 @@ public interface ModContainer {
+ 	 * @deprecated use {@link #getRootPaths()} instead
+ 	 */
+ 	@Deprecated
+-	default Path getRoot() {
++	default @MaybeToFileSupported Path getRoot() {
+ 		return getRootPath();
+ 	}
+ 
+@@ -110,11 +112,11 @@ public interface ModContainer {
+ 	 * @deprecated use {@link #getRootPaths()} instead
+ 	 */
+ 	@Deprecated
+-	Path getRootPath();
++	@MaybeToFileSupported Path getRootPath();
+ 
+ 	/**
+ 	 * @deprecated use {@link #findPath} instead
+ 	 */
+ 	@Deprecated
+-	Path getPath(String file);
++	@MaybeToFileSupported Path getPath(String file);
+ }
+diff --git a/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java b/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
+index 5fb9073..369e5b1 100644
+--- a/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
++++ b/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
+@@ -28,6 +28,8 @@ import java.util.Collections;
+ import java.util.List;
+ import java.util.Optional;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++
+ import net.fabricmc.loader.api.ModContainer;
+ import net.fabricmc.loader.api.metadata.ModOrigin;
+ import net.fabricmc.loader.impl.discovery.ModCandidateImpl;
+@@ -46,7 +48,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 	private final String parentModId;
+ 	private final Collection<String> childModIds;
+ 
+-	private volatile List<Path> roots;
++	private volatile List<@MaybeToFileSupported Path> roots;
+ 
+ 	public ModContainerImpl(ModCandidateImpl candidate) {
+ 		this.info = candidate.getMetadata();
+@@ -80,8 +82,8 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 	}
+ 
+ 	@Override
+-	public Path getRootPath() {
+-		List<Path> paths = getRootPaths();
++	public @MaybeToFileSupported Path getRootPath() {
++		List<@MaybeToFileSupported Path> paths = getRootPaths();
+ 
+ 		if (paths.size() != 1 && !warnedMultiPath) {
+ 			if (!FabricLoaderImpl.INSTANCE.isDevelopmentEnvironment()) warnedMultiPath = true;
+@@ -94,8 +96,8 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 	private static boolean warnedMultiPath = false;
+ 
+ 	@Override
+-	public List<Path> getRootPaths() {
+-		List<Path> ret = roots;
++	public List<@MaybeToFileSupported Path> getRootPaths() {
++		List<@MaybeToFileSupported Path> ret = roots;
+ 
+ 		if (ret == null || !checkFsOpen(ret)) {
+ 			roots = ret = obtainRootPaths(); // obtainRootPaths is thread safe, but we need to avoid plain or repeated reads to root
+@@ -104,7 +106,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 		return ret;
+ 	}
+ 
+-	private boolean checkFsOpen(List<Path> paths) {
++	private boolean checkFsOpen(List<@MaybeToFileSupported Path> paths) {
+ 		for (Path path : paths) {
+ 			if (path.getFileSystem().isOpen()) continue;
+ 
+@@ -121,7 +123,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 
+ 	private boolean warnedClose = false;
+ 
+-	private List<Path> obtainRootPaths() {
++	private List<@MaybeToFileSupported Path> obtainRootPaths() {
+ 		boolean allDirs = true;
+ 
+ 		for (Path path : codeSourcePaths) {
+@@ -137,7 +139,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 			if (codeSourcePaths.size() == 1) {
+ 				return Collections.singletonList(obtainRootPath(codeSourcePaths.get(0)));
+ 			} else {
+-				List<Path> ret = new ArrayList<>(codeSourcePaths.size());
++				List<@MaybeToFileSupported Path> ret = new ArrayList<>(codeSourcePaths.size());
+ 
+ 				for (Path path : codeSourcePaths) {
+ 					ret.add(obtainRootPath(path));
+@@ -150,7 +152,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 		}
+ 	}
+ 
+-	private static Path obtainRootPath(Path path) throws IOException {
++	private static @MaybeToFileSupported Path obtainRootPath(Path path) throws IOException {
+ 		if (Files.isDirectory(path)) {
+ 			return path;
+ 		} else /* JAR */ {
+@@ -168,11 +170,11 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+ 	}
+ 
+ 	@Override
+-	public Path getPath(String file) {
+-		Optional<Path> res = findPath(file);
++	public @MaybeToFileSupported Path getPath(String file) {
++		Optional<@MaybeToFileSupported Path> res = findPath(file);
+ 		if (res.isPresent()) return res.get();
+ 
+-		List<Path> roots = this.roots;
++		List<@MaybeToFileSupported Path> roots = this.roots;
+ 
+ 		if (!roots.isEmpty()) {
+ 			Path root = roots.get(0);
+diff --git a/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java b/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java
+index b2fb616..fff2254 100644
+--- a/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java
++++ b/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java
+@@ -32,6 +32,8 @@ import java.util.StringTokenizer;
+ import java.util.jar.Attributes.Name;
+ import java.util.jar.Manifest;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++
+ import net.fabricmc.loader.impl.util.FileSystemUtil.AccessMode;
+ 
+ public final class ManifestUtil {
+@@ -73,7 +75,7 @@ public final class ManifestUtil {
+ 		}
+ 	}
+ 
+-	public static Manifest readManifestFromBasePath(Path basePath) throws IOException {
++	public static Manifest readManifestFromBasePath(@MaybeToFileSupported Path basePath) throws IOException {
+ 		Path path = basePath.resolve("META-INF").resolve("MANIFEST.MF");
+ 		if (!Files.exists(path)) return null;
+ 
