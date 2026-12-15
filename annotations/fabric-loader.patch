@@ -53,7 +53,7 @@ index 8b56201..0d4950a 100644
 +	@MaybeToFileSupported Path getPath(String file);
  }
 diff --git a/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java b/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
-index 5fb9073..369e5b1 100644
+index 5fb9073..4bad1ca 100644
 --- a/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
 +++ b/src/main/java/net/fabricmc/loader/impl/ModContainerImpl.java
 @@ -28,6 +28,8 @@ import java.util.Collections;
@@ -105,16 +105,17 @@ index 5fb9073..369e5b1 100644
  		for (Path path : paths) {
  			if (path.getFileSystem().isOpen()) continue;
  
-@@ -121,7 +123,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+@@ -121,7 +123,8 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
  
  	private boolean warnedClose = false;
  
 -	private List<Path> obtainRootPaths() {
++	@SuppressWarnings("pathtofile:return") // false positive: a List<Path> is returned as a List<@MaybeToFileSupported Path>, which invariant generics do not allow
 +	private List<@MaybeToFileSupported Path> obtainRootPaths() {
  		boolean allDirs = true;
  
  		for (Path path : codeSourcePaths) {
-@@ -137,7 +139,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+@@ -137,7 +140,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
  			if (codeSourcePaths.size() == 1) {
  				return Collections.singletonList(obtainRootPath(codeSourcePaths.get(0)));
  			} else {
@@ -123,7 +124,7 @@ index 5fb9073..369e5b1 100644
  
  				for (Path path : codeSourcePaths) {
  					ret.add(obtainRootPath(path));
-@@ -150,7 +152,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+@@ -150,7 +153,7 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
  		}
  	}
  
@@ -132,7 +133,7 @@ index 5fb9073..369e5b1 100644
  		if (Files.isDirectory(path)) {
  			return path;
  		} else /* JAR */ {
-@@ -168,11 +170,11 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
+@@ -168,11 +171,11 @@ public class ModContainerImpl extends net.fabricmc.loader.ModContainer {
  	}
  
  	@Override
@@ -147,6 +148,30 @@ index 5fb9073..369e5b1 100644
  
  		if (!roots.isEmpty()) {
  			Path root = roots.get(0);
+diff --git a/src/main/java/net/fabricmc/loader/impl/discovery/RuntimeModRemapper.java b/src/main/java/net/fabricmc/loader/impl/discovery/RuntimeModRemapper.java
+index 0b307e8..779541d 100644
+--- a/src/main/java/net/fabricmc/loader/impl/discovery/RuntimeModRemapper.java
++++ b/src/main/java/net/fabricmc/loader/impl/discovery/RuntimeModRemapper.java
+@@ -67,6 +67,7 @@ public final class RuntimeModRemapper {
+ 	private static final String REMAP_TYPE_MIXIN = "mixin";
+ 	private static final String REMAP_TYPE_STATIC = "static";
+ 
++	@SuppressWarnings("pathtofile:argument") // false positive: a path in a zip file system is passed to tiny-remapper, which is not annotated; whether tiny-remapper calls toFile() on it was not examined
+ 	public static void remap(Collection<ModCandidateImpl> modCandidates, Path tmpDir, Path outputDir) {
+ 		List<ModCandidateImpl> modsToRemap = new ArrayList<>();
+ 		Set<InputTag> remapMixins = new HashSet<>();
+diff --git a/src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java b/src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java
+index 8712ede..b735fb2 100644
+--- a/src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java
++++ b/src/main/java/net/fabricmc/loader/impl/launch/MappingConfiguration.java
+@@ -49,6 +49,7 @@ import net.fabricmc.mappingio.MappingVisitor;
+ import net.fabricmc.mappingio.tree.MappingTree;
+ import net.fabricmc.mappingio.tree.MemoryMappingTree;
+ 
++@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework, 9 warnings): style warnings about where @Nullable is written; no Path is involved
+ public final class MappingConfiguration {
+ 	private static final boolean FIX_PACKAGE_ACCESS = SystemProperties.isSet(SystemProperties.FIX_PACKAGE_ACCESS);
+ 
 diff --git a/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java b/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java
 index b2fb616..fff2254 100644
 --- a/src/main/java/net/fabricmc/loader/impl/util/ManifestUtil.java
@@ -169,3 +194,23 @@ index b2fb616..fff2254 100644
  		Path path = basePath.resolve("META-INF").resolve("MANIFEST.MF");
  		if (!Files.exists(path)) return null;
  
+diff --git a/src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java b/src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java
+index b02013a..0e952ad 100644
+--- a/src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java
++++ b/src/main/java/net/fabricmc/loader/impl/util/UrlUtil.java
+@@ -30,6 +30,7 @@ import java.security.CodeSource;
+ public final class UrlUtil {
+ 	public static final Path LOADER_CODE_SOURCE = getCodeSource(UrlUtil.class);
+ 
++	@SuppressWarnings("pathtofile:return") // false positive: the URI's scheme is not tracked; the URL is a code source, and the jar: case is handled first
+ 	public static Path getCodeSource(URL url, String localPath) throws UrlConversionException {
+ 		try {
+ 			URLConnection connection = url.openConnection();
+@@ -54,6 +55,7 @@ public final class UrlUtil {
+ 		}
+ 	}
+ 
++	@SuppressWarnings("pathtofile:return") // false positive: the URI's scheme is not tracked; the URL is a code source
+ 	public static Path asPath(URL url) {
+ 		try {
+ 			return Paths.get(url.toURI());

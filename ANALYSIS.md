@@ -1,6 +1,6 @@
 # PathToFile Checker on seven libraries: analysis
 
-Last run on 2026-12-11, on JDK 25, with the PathToFile Checker of these two
+Last run on 2026-12-14, on JDK 25, with the PathToFile Checker of these two
 pull requests, unmodified:
 
 - [typetools/checker-framework#8808](https://github.com/typetools/checker-framework/pull/8808),
@@ -28,13 +28,50 @@ The checker's own tests (`./gradlew :checker:test --tests '*PathToFileTest'`,
    - **true positive**: the `toFile()` call that the warning is about can throw
      `UnsupportedOperationException` in a use that the library supports, and
      the exception is not caught;
-   - **false positive**: anything else.
+   - **false positive of the Checker Framework**: the framework, on which the
+     checker is built, gives the same warning with another checker. Either the
+     Tainting Checker reports it at the same place, or the warning does not
+     depend on the checker (`type.anno.before.modifier`), or the Tainting
+     Checker reports it on a small class with the same code pattern;
+   - **false positive of the PathToFile Checker**: any other warning.
+6. Suppress each warning that stays with a `@SuppressWarnings` on the
+   enclosing method, commented `// true positive: ...`,
+   `// false positive: ...` (the PathToFile Checker's) or
+   `// false positive (Checker Framework): ...` (in
+   `annotations/<subject>.patch`, with the annotations). A suppression covers
+   one warning, or the number that its comment gives, as in
+   `// true positive (2 warnings): ...`, when it covers several with the same
+   classification. Two kinds of warning have their suppression elsewhere:
+   - where one method has a true positive and a false positive (the two `run`
+     methods in maven-resolver's `WagonTransporter.java`), it is on the local
+     variable declaration;
+   - for `type.anno.before.modifier`, which is about a field or method
+     declaration, it is on the enclosing class (or on the enclosing method,
+     for a field of an anonymous class). On the declaration itself, a
+     `@SuppressWarnings` changes the order of the annotations that the
+     warning is about.
+7. Run the checker on the annotated library with `-AwarnUnneededSuppressions`.
+   It reports no warning, so each suppression matches a warning.
 
-No warning was suppressed, and no code was changed: each patch in
-`annotations/` adds only annotations (with a receiver parameter where the
-annotation is on the receiver), their imports, and line breaks. A script
-checked this by comparing each changed file with the checked commit after
-removing those things.
+Every run of the checker has two more options:
+
+- `-ArequirePrefixInWarningSuppressions`: a `@SuppressWarnings` suppresses a
+  checker warning only if it names the checker, as in
+  `"pathtofile:method.invocation"`. The option changed no warning: no
+  `@SuppressWarnings` that a library already has hides one.
+- `-AwarnRedundantAnnotations`: the checker warns at an annotation that is the
+  same as the default at its location. It reported 3 of the 163 qualifiers
+  that had been written (2 in maven-resolver, 1 in spring-boot-loader). They
+  were removed, and it reports none now.
+
+No code was changed: each patch in `annotations/` adds only annotations (with
+a receiver parameter where the annotation is on the receiver), their imports,
+line breaks, and the suppressions with their comments. A script checked this
+by comparing each changed file with the checked commit after removing those
+things. The counts in the comments were checked by running the checker on
+the annotated libraries without the 56 suppression lines: each library gave
+the number of warnings that its comments give, 70 in all. Neither script is
+kept.
 
 ## Summary
 
@@ -42,17 +79,26 @@ removing those things.
   last commit of its default branch on or before 2026-12-01, containing 119
   `Path.toFile()` call sites, 1 `Path` implementation and 1 `FileSystem`
   subclass.
-- 89 warnings on the unannotated code. Another 21 warnings
-  (`type.anno.before.modifier`, in JUnit and fabric-loader) are about where the
-  source writes type annotations of other tools and are not counted anywhere
-  below.
-- 163 qualifiers and 47 class-level defaults were written, in 76 files.
-- 49 warnings remain: 20 true positives and 29 false positives.
+- 110 warnings on the unannotated code.
+- 160 qualifiers and 47 class-level defaults were written, in 76 files.
+- 70 warnings remain:
+  - 20 true positives;
+  - 23 false positives of the PathToFile Checker;
+  - 27 false positives of the Checker Framework, which any checker built on
+    it gives on the same code: 21 `type.anno.before.modifier` warnings, about
+    where JUnit and fabric-loader write `@Nullable`, and 6 failures or
+    crashes of type argument inference.
+- 56 `@SuppressWarnings` suppress the 70, each with a comment that says which
+  kind it is and why. 26 more files have only suppressions.
+- The checker did not crash on any library, and no file was left unchecked.
+  Type argument inference crashed at 3 expressions; each is reported as a
+  warning (`type.argument.inference.crashed`, among the 6 above), and the
+  checker goes on.
 - The 20 true positives are 5 distinct problems in 2 libraries (Liquibase and
   maven-resolver). 4 of the 5 were made to throw
   `UnsupportedOperationException` on the latest released jars; the other was
   confirmed by reading bytecode.
-- 25 of the 89 unannotated warnings are `override.param` or `override.return`
+- 25 of the 110 unannotated warnings are `override.param` or `override.return`
   on a method that overrides a JDK method, all in spring-boot-loader. They say
   nothing about a `toFile()` call; they are the price of implementing `Path`,
   `FileSystem` or `FileSystemProvider`.
@@ -105,17 +151,19 @@ From `summary.csv`:
 
 ## Checker results
 
-| Subject | Warnings, unannotated | Qualifiers written | Class-level defaults | Warnings, annotated | True positives | False positives |
-|---|---:|---:|---:|---:|---:|---:|
-| JUnit | 12 | 41 | 0 | 5 | 0 | 5 |
-| Liquibase | 4 | 16 | 0 | 2 | 2 | 0 |
-| maven-resolver | 8 | 28 | 47 | 21 | 18 | 3 |
-| fabric-loader | 7 | 18 | 0 | 4 | 0 | 4 |
-| spring-boot-loader | 33 | 45 | 0 | 3 | 0 | 3 |
-| Hutool | 14 | 6 | 0 | 7 | 0 | 7 |
-| bundletool | 11 | 9 | 0 | 7 | 0 | 7 |
-| **Total** | **89** | **163** | **47** | **49** | **20** | **29** |
+| Subject | Warnings, unannotated | Qualifiers written | Class-level defaults | Warnings that remain | True positives | False positives of the PathToFile Checker | False positives of the Checker Framework |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| JUnit | 24 | 41 | 0 | 17 | 0 | 3 | 14 |
+| Liquibase | 4 | 16 | 0 | 2 | 2 | 0 | 0 |
+| maven-resolver | 8 | 26 | 47 | 21 | 18 | 2 | 1 |
+| fabric-loader | 16 | 18 | 0 | 13 | 0 | 4 | 9 |
+| spring-boot-loader | 33 | 44 | 0 | 3 | 0 | 3 | 0 |
+| Hutool | 14 | 6 | 0 | 7 | 0 | 7 | 0 |
+| bundletool | 11 | 9 | 0 | 7 | 0 | 4 | 3 |
+| **Total** | **110** | **160** | **47** | **70** | **20** | **23** | **27** |
 
+"Warnings that remain" are the warnings on the annotated library before the
+suppressions were written; with the suppressions, `annotated.log` has none.
 Line numbers below are those of the unannotated source at the checked commit.
 
 - **The warning count can go up.** maven-resolver has 8 warnings unannotated
@@ -126,12 +174,16 @@ Line numbers below are those of the unannotated source at the checked commit.
 - **Time per checker run** (javac with the checker): 4 s for
   spring-boot-loader up to about 30 s for Liquibase. javac without the checker
   was not measured, so the overhead is unknown.
-- **Kinds of the 89 unannotated warnings:** 53 about the flow of a path
+- **Kinds of the 110 unannotated warnings:** 53 about the flow of a path
   (`argument`, `return`, `assignment`), 25 `override.param` or
   `override.return` (all in spring-boot-loader: 18 in its `FileSystemProvider`
-  subclass, 6 in its `Path` implementation, 1 in its `FileSystem` subclass), 4
-  failures of type argument inference and 3 crashes of it, 3
-  `method.invocation` on a `toFile()` call, 1 `tofile.implementation.inherited`.
+  subclass, 6 in its `Path` implementation, 1 in its `FileSystem` subclass),
+  21 `type.anno.before.modifier`, 4 failures of type argument inference and 3
+  crashes of it, 3 `method.invocation` on a `toFile()` call, 1
+  `tofile.implementation.inherited`.
+- **No checker crash.** No log has "The Checker Framework crashed", a stack
+  trace or a compile error, so every file was checked to its end. `run.sh`
+  prints the number of crashes for each run.
 
 ### True positives (20 warnings, 5 problems)
 
@@ -193,13 +245,12 @@ mention Jimfs. So every path in the local repository is
    any annotation of sigstore-java, because an unannotated `Path` parameter is
    `@ToFileSupported`.
 
-### False positives (29)
+### False positives of the PathToFile Checker (23)
 
 | Cause | Warnings | Where |
 |---|---:|---|
 | A `Path` or `FileSystem` implementation must repeat the JDK's `@PolyToFileSupported` signatures, but its paths are never on the default file system | 2 | spring-boot-loader 2 |
-| The scheme of a URI or URL is not tracked | 11 | Hutool 6, fabric-loader 2, bundletool 2, spring-boot-loader 1 |
-| Type argument inference fails or crashes | 7 | bundletool 3, JUnit 3, maven-resolver 1 |
+| The scheme of a URI or URL is not tracked | 12 | Hutool 6, fabric-loader 2, bundletool 2, spring-boot-loader 1, JUnit 1 |
 | The qualifier leaks into generic code that has nothing to do with paths | 1 | Hutool 1 |
 | The exception is caught | 2 | JUnit 2 |
 | Other | 6 | maven-resolver 2, bundletool 2, fabric-loader 2 |
@@ -216,7 +267,7 @@ returns `new NestedPath(...)`, whose constructor is `@MaybeToFileSupported`,
 so it gets a `return` warning. No `NestedPath` is ever on the default file
 system, so no caller can observe a wrong result.
 
-**URI scheme (11).** `Paths.get(URI)` returns `@MaybeToFileSupported`, because
+**URI scheme (12).** `Paths.get(URI)` returns `@MaybeToFileSupported`, because
 a `jar:` URI gives a path in a zip file system. In these places the URI has the
 `file` scheme or the path is never passed to `toFile()`:
 
@@ -229,14 +280,11 @@ a `jar:` URI gives a path in a zip file system. In these places the URI has the
 - bundletool `SdkToolsLocator.java:98` (2 warnings): the branch is taken only
   when the URL's protocol is not `jar`.
 - spring-boot-loader `Archive.java:102`: the code source of the launcher class.
-
-**Type argument inference (7).** JUnit `CollectionUtils.java:189`,
-`ClasspathRootSelector.java:117` and a crash, `SuiteAnnotationSupport.java:32`;
-bundletool `FileUtils.java:57` and two crashes, `ApkMatcher.java:338` and
-`VariantMatcher.java:141`; maven-resolver `NodeListGenerator.java:163`. The
-crashes are `type.argument.inference.crashed`, "False bound for: Constraint:
-? extends @MaybeToFileSupported ...". Most of the others involve a method
-reference to a polymorphic method such as `Path::toAbsolutePath`.
+- JUnit `ClasspathRootSelector.java:117`: the path goes to
+  `selectClasspathRoots`, which only converts it back to a URI. The warning's
+  key is `type.arguments.not.inferred`, but its message is the constraint
+  `@MaybeToFileSupported Path <: @ToFileSupported Path` for `Set.of(path)`,
+  and the Tainting Checker does not report this line.
 
 **Generic code (1).** Hutool `ObjectUtil.java:574`. A generic method whose type
 parameter has nothing to do with paths gets a warning, because the strict
@@ -261,6 +309,79 @@ whose `catch (RuntimeException)` falls back to another representation.
   passed to tiny-remapper, which is not annotated. Whether tiny-remapper calls
   `toFile()` on it was not examined.
 
+### False positives of the Checker Framework (27)
+
+These do not depend on the PathToFile Checker. The Tainting Checker, built
+from the same commit, was run on the unannotated JUnit, maven-resolver and
+bundletool for comparison; its results are not kept.
+
+| Cause | Warnings | Where |
+|---|---:|---|
+| `type.anno.before.modifier`: a style warning | 21 | JUnit 12, fabric-loader 9 |
+| Type argument inference fails or crashes, at the same place with the Tainting Checker | 4 | JUnit 2, bundletool 2 |
+| Type argument inference does not resolve the polymorphic qualifier of a method reference | 2 | maven-resolver 1, bundletool 1 |
+
+**Style (21).** The framework asks for `private @Nullable String gameId`
+where the source writes `@Nullable` before `private`. It issues this warning
+for every checker (the Tainting Checker reports the same 12 in JUnit), and no
+`Path` is involved. They are 12 fields in 10 classes of JUnit and 5 fields
+and 4 methods of fabric-loader's `MappingConfiguration`.
+
+**Type argument inference, same place (4).** The Tainting Checker reports the
+same warning at the same line:
+
+- JUnit `CollectionUtils.java:189`, `type.arguments.not.inferred`;
+- JUnit `SuiteAnnotationSupport.java:32`, bundletool `ApkMatcher.java:338` and
+  `VariantMatcher.java:141`, `type.argument.inference.crashed`: "False bound
+  for: Constraint: ? extends @MaybeToFileSupported ...". The checker reports
+  the crash as this warning and goes on with the rest of the file.
+
+**Method reference to a polymorphic method (2).** maven-resolver
+`NodeListGenerator.java:163` (`.map(Path::toAbsolutePath).map(Path::toString)`)
+and bundletool `FileUtils.java:57`
+(`.map(Path::getParent).distinct().collect(toImmutableList())`). The annotated
+JDK declares `@PolyToFileSupported Path getParent(@PolyToFileSupported Path this)`.
+For the method reference, inference leaves `@PolyToFileSupported` in the
+stream's element type instead of replacing it by the receiver's qualifier, and
+the next call fails with `@PolyToFileSupported Path <: @ToFileSupported Path`.
+The Tainting Checker does not report these two lines, because the JDK has no
+`@PolyTainted` there, but it does the same on this class: it reports
+`methodref.receiver` in `f` and `type.arguments.not.inferred` ("@PolyTainted P
+<: @Untainted P") in `g`, and nothing in `h`, where a lambda replaces the
+method reference.
+
+```java
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.checkerframework.checker.tainting.qual.PolyTainted;
+import org.checkerframework.checker.tainting.qual.Untainted;
+
+class P {
+  @PolyTainted P parent(@PolyTainted P this) {
+    return this;
+  }
+
+  String name(@Untainted P this) {
+    return "";
+  }
+}
+
+class T {
+  static String f(List<@Untainted P> ps) {
+    return ps.stream().map(P::parent).map(P::name).collect(Collectors.joining(":"));
+  }
+
+  static List<@Untainted P> g(Collection<@Untainted P> ps) {
+    return ps.stream().map(P::parent).distinct().collect(Collectors.toList());
+  }
+
+  static List<@Untainted P> h(Collection<@Untainted P> ps) {
+    return ps.stream().map(p -> p.parent()).distinct().collect(Collectors.toList());
+  }
+}
+```
+
 ### A problem that is not about `toFile()`
 
 This was noticed while writing the Liquibase reproduction. It was run once on
@@ -274,9 +395,9 @@ throws `StackOverflowError`.
 
 ## How hard it was
 
-- **Most annotations are in maven-resolver.** It has 75 of the 210 annotations
-  (28 qualifiers and 47 class-level defaults). The other six libraries needed
-  6 to 45 qualifiers each.
+- **Most annotations are in maven-resolver.** It has 73 of the 207 annotations
+  (26 qualifiers and 47 class-level defaults). The other six libraries needed
+  6 to 44 qualifiers each.
 - **Overrides of JDK methods.** A subclass of `FileSystemProvider` must write
   `@MaybeToFileSupported` on each `Path` parameter of each method that it
   overrides, and an implementation of `Path` must write `@PolyToFileSupported`
@@ -326,7 +447,7 @@ What needed thought:
 
 These came up during the run. None was changed in the checker.
 
-1. **Overrides should inherit the JDK's parameter annotations.** 25 of the 89
+1. **Overrides should inherit the JDK's parameter annotations.** 25 of the 110
    unannotated warnings would not exist.
 2. **There is no way to say that every instance of a class is
    `@MaybeToFileSupported`.** A `NestedPath` parameter is `@ToFileSupported` by
@@ -340,7 +461,9 @@ These came up during the run. None was changed in the checker.
    `CloseablePath` needed one on the `Closeable` field and constructor
    parameter that hold a zip file system, and the "generic code" false
    positive has the same origin.
-4. **Type argument inference crashes** in bundletool and JUnit (see above).
+4. **Type argument inference** crashes in bundletool and JUnit and does not
+   resolve polymorphic qualifiers of method references (see "False positives
+   of the Checker Framework").
 5. **`@DefaultQualifier(MaybeToFileSupported.class)` on a class** is the only
    practical way to annotate code that is written for any file system. The
    manual does not mention it, nor its effect on the lower bounds of the
@@ -351,7 +474,7 @@ These came up during the run. None was changed in the checker.
    the argument file to avoid this.
 7. **A rule for `"file".equals(uri.getScheme())` was tried and not adopted.**
    With it, `Path.of(uri)` is `@ToFileSupported` after such a test. Tried on
-   the latest releases, it removed 1 of their 84 unannotated warnings (Liquibase
+   the latest releases, it removed 1 of their 105 unannotated warnings (Liquibase
    `ClassLoaderResourceAccessor.java:151`), because the libraries rarely test
    the scheme before `Paths.get(uri)`. It needs `URI` to be a relevant type and
    about 180 lines in the checker. The results in this directory do not use
@@ -359,15 +482,18 @@ These came up during the run. None was changed in the checker.
 
 ## The latest releases
 
-The same procedure was first run on each subject's latest release. That run
-gave 84 warnings on the unannotated code, 160 qualifiers, 47 class-level
-defaults, and 48 remaining warnings: 20 true positives and 28 false positives.
-Its results are not in this directory. fabric-loader, Hutool and bundletool
-are at the same commit in both runs.
+The same procedure was first run on each subject's latest release, without
+the two options above and without suppressions. Counted as above, that run
+gave 105 warnings on the unannotated code, 160 qualifiers, 47 class-level
+defaults, and 69 remaining warnings: 20 true positives and 49 false
+positives. Its 160 qualifiers include the 3 redundant ones, which
+maven-resolver and spring-boot-loader still had then. Its results are not in
+this directory. fabric-loader, Hutool and bundletool are at the same commit
+in both runs.
 
 | Subject | Release | Release date | At the release, compared with the checked commit |
 |---|---|---|---|
-| JUnit | `r6.1.3` | 2026-08-07 | 7 unannotated warnings, 38 qualifiers, 4 false positives. Since then `CloseablePath` was rewritten (5 more unannotated warnings, 3 more qualifiers) and the new class `SuiteAnnotationSupport` has the inference crash. |
+| JUnit | `r6.1.3` | 2026-08-07 | 19 unannotated warnings, 38 qualifiers, 16 false positives. Since then `CloseablePath` was rewritten (5 more unannotated warnings, 3 more qualifiers) and the new class `SuiteAnnotationSupport` has the inference crash. |
 | Liquibase | `v5.0.4` | 2026-08-20 | The same warnings at the same lines, and the same annotations. |
 | maven-resolver | `maven-resolver-2.0.26` | 2026-11-22 | The same warnings and annotations. The four in `WagonTransporter.java` are at `:424`, `:433`, `:471` and `:482`. |
 | spring-boot-loader | `v4.2.0` | 2026-11-19 | The same warnings at the same lines, and the same annotations. |

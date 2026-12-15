@@ -3,20 +3,9 @@ WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
 WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-liquibase-standard/src/main/java/liquibase/resource/PathResource.java:68: warning: [method.invocation] call to toFile() not allowed on the given receiver.
-                if (parent != null && !parent.toFile().exists()) {
-                                                    ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-liquibase-standard/src/main/java/liquibase/resource/PathResource.java:69: warning: [method.invocation] call to toFile() not allowed on the given receiver.
-                    boolean mkdirs = parent.toFile().mkdirs();
-                                                  ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: liquibase-standard/src/main/java/liquibase/integration/commandline/Main.java uses or overrides a deprecated API that is marked for removal.
 Note: Recompile with -Xlint:removal for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 warnings

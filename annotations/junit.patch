@@ -1,3 +1,51 @@
+diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java
+index eef8ad9..0f8eb1f 100644
+--- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java
++++ b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java
+@@ -69,6 +69,7 @@ abstract class ExclusiveResourceCollector {
+ 		return annotations.isEmpty() ? NO_EXCLUSIVE_RESOURCES : new DefaultExclusiveResourceCollector(annotations);
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	private static class DefaultExclusiveResourceCollector extends ExclusiveResourceCollector {
+ 
+ 		private final List<ResourceLock> annotations;
+diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java
+index f4de0c5..f2bc7a6 100644
+--- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java
++++ b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java
+@@ -67,6 +67,7 @@ interface ResourceLockAware extends TestDescriptor {
+ 
+ 	Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> getResourceLocksProviderEvaluator();
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	static Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> enclosingInstanceTypesDependentResourceLocksProviderEvaluator(
+ 			Supplier<List<Class<?>>> enclosingInstanceTypesSupplier,
+ 			BiFunction<ResourceLocksProvider, List<Class<?>>, Set<ResourceLocksProvider.Lock>> evaluator) {
+diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java
+index 2b393d4..f3c1764 100644
+--- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java
++++ b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java
+@@ -128,6 +128,7 @@ abstract class AbstractOrderingVisitor implements TestDescriptor.Visitor {
+ 	/**
+ 	 * @param <WRAPPER> the wrapper type for the children to order
+ 	 */
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework, 2 warnings): style warnings about where @Nullable is written; no Path is involved
+ 	protected static class DescriptorWrapperOrderer<PARENT extends TestDescriptor, ORDERER, WRAPPER> {
+ 
+ 		private static final DescriptorWrapperOrderer<?, ?, ?> NOOP = new DescriptorWrapperOrderer<>(null, null,
+diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java
+index c603c80..84f9702 100644
+--- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java
++++ b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java
+@@ -165,6 +165,7 @@ public class JupiterEngineExecutionContext implements EngineExecutionContext {
+ 
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	public static class Builder {
+ 
+ 		private State originalState;
 diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
 index 37a686b..929ffcb 100644
 --- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
@@ -112,6 +160,18 @@ index ec82267..f648eb7 100644
 +		FileSystem newFileSystem(@MaybeToFileSupported Path path);
  	}
  }
+diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java
+index 504db86..2d633b4 100644
+--- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java
++++ b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java
+@@ -183,6 +183,7 @@ public final class CollectionUtils {
+ 		return tryConvertToStreamByReflection(object);
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.arguments.not.inferred") // false positive (Checker Framework): type argument inference fails; no Path is involved
+ 	private static Stream<?> tryConvertToStreamByReflection(Object object) {
+ 		return findIteratorMethod(object.getClass()) //
+ 				.map(method -> (Iterator<?>) invokeMethod(method, object)) //
 diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java
 index 8ee7e95..9c12d38 100644
 --- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/DefaultClasspathScanner.java
@@ -262,3 +322,111 @@ index a48f902..ca3074d 100644
  		return file.getFileName().toString().endsWith(CLASS_FILE_SUFFIX);
  	}
  
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java
+index 0d4251a..98655d2 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java
+@@ -86,6 +86,7 @@ final class DefaultDiscoveryIssue implements DiscoveryIssue {
+ 		return builder.toString();
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework, 2 warnings): style warnings about where @Nullable is written; no Path is involved
+ 	static class Builder implements DiscoveryIssue.Builder {
+ 
+ 		private final Severity severity;
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java
+index d5e9f3c..5034821 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java
+@@ -112,6 +112,7 @@ public final class ClasspathRootSelector implements DiscoverySelector {
+ 		}
+ 
+ 		@Override
++		@SuppressWarnings("pathtofile:type.arguments.not.inferred") // false positive: the URI's scheme is not tracked; the path is only converted back to a URI, and toFile() is not called on it
+ 		public Optional<ClasspathRootSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+ 			Path path = Path.of(URI.create(identifier.getValue()));
+ 			return getFirstElement(DiscoverySelectors.selectClasspathRoots(Set.of(path)));
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java
+index 48ca1e5..68c7ac7 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java
+@@ -33,6 +33,7 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
+  * @see DiscoverySelectors#selectModules(java.util.Set)
+  */
+ @API(status = STABLE, since = "1.1")
++@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ public final class ModuleSelector implements DiscoverySelector {
+ 
+ 	@Nullable
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java
+index a9bfe8b..5be663a 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java
+@@ -53,6 +53,7 @@ public interface UriSource extends TestSource {
+ 	 * @see org.junit.platform.engine.support.descriptor.FileSource
+ 	 * @see org.junit.platform.engine.support.descriptor.DirectorySource
+ 	 */
++	@SuppressWarnings("pathtofile:method.invocation") // false positive (2 warnings): the catch (RuntimeException) clause handles the exception
+ 	static UriSource from(URI uri) {
+ 		Preconditions.notNull(uri, "URI must not be null");
+ 
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java
+index 1641033..1037f2b 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java
+@@ -199,6 +199,7 @@ class EngineDiscoveryRequestResolution {
+ 		// @formatter:on
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	private class DefaultContext implements Context {
+ 
+ 		@Nullable
+diff --git a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java
+index d0c2460..bceacee 100644
+--- a/junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java
++++ b/junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java
+@@ -593,6 +593,7 @@ public final class WorkerThreadPoolHierarchicalTestExecutorService implements Hi
+ 			currentState.clearIfEmpty();
+ 		}
+ 
++		@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 		private static class State {
+ 
+ 			private int nextChildIndex = 0;
+diff --git a/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java b/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java
+index 001a3a7..81879e7 100644
+--- a/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java
++++ b/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java
+@@ -90,6 +90,7 @@ class LauncherConfigurationParameters implements ConfigurationParameters {
+ 				.toString();
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	static final class Builder {
+ 
+ 		private final Map<String, String> explicitParameters = new HashMap<>();
+diff --git a/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java b/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java
+index e9b9af6..f9cc587 100644
+--- a/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java
++++ b/junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java
+@@ -100,6 +100,7 @@ public class LauncherDiscoveryResult {
+ 		return retainedEngines;
+ 	}
+ 
++	@SuppressWarnings("pathtofile:type.anno.before.modifier") // false positive (Checker Framework): a style warning about where @Nullable is written; no Path is involved
+ 	static class EngineResultInfo {
+ 
+ 		static EngineResultInfo completed(TestDescriptor rootDescriptor,
+diff --git a/junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java b/junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java
+index 51f2d10..215b21c 100644
+--- a/junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java
++++ b/junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java
+@@ -26,6 +26,7 @@ final class SuiteAnnotationSupport {
+ 	// Should only ever contain the result of loading org.junit.jupiter.api.Disabled.
+ 	private static final Map<String, Optional<Class<? extends Annotation>>> cache = new ConcurrentHashMap<>(1);
+ 
++	@SuppressWarnings("pathtofile:type.argument.inference.crashed") // false positive (Checker Framework): type argument inference crashes; no Path is involved
+ 	static Optional<? extends Annotation> findAnnotationByName(@Nullable AnnotatedElement element,
+ 			String annotationTypeName) {
+ 		return annotationForName(annotationTypeName) //

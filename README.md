@@ -37,7 +37,9 @@ is if this directory is next to the two above. Set the environment variable
 
 This fetches the seven libraries at fixed commits (each library's default
 branch as of 2026-12-01), counts and type-checks each one, and rewrites
-`summary.csv` and every file in `results/`.
+`summary.csv` and every file in `results/`. On a 32-core machine it took 4
+minutes with the libraries already fetched and their classpaths resolved; the
+first run also fetches and resolves, which took roughly 7 minutes more.
 
 To run one library: `./setup.sh <subject>`, then `./run.sh count <subject>` and
 `./run.sh check <subject>`. The subject names are in `subjects.txt`.
@@ -76,7 +78,7 @@ These decide nothing. They can be read and rerun.
 |---|---|
 | `subjects.txt` | The seven libraries: repository, default branch, commit (the branch's last commit on or before 2026-12-01) |
 | `units.txt` | Which source directories of each library are checked, how the classpath is obtained, and the extra jars, annotation processors and javac options that a few libraries need |
-| `setup.sh` | Fetches each library at its commit, applies its annotations, and resolves its classpaths |
+| `setup.sh` | Fetches each library at its commit, applies its patch from `annotations/`, and resolves its classpaths |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
 | `ToFileSites.java` | The javac plugin that `run.sh count` uses to find `toFile()` call sites and the other counted sites |
@@ -85,7 +87,10 @@ These decide nothing. They can be read and rerun.
 ### 2. Results: output of the scripts
 
 Nothing in `summary.csv` or `results/` was written or edited by hand or by the
-AI assistant. `./run-all.sh` regenerates all of it.
+AI assistant. `./run-all.sh` regenerates all of it. The last three columns of
+`summary.csv` (true positives, false positives of the PathToFile Checker,
+false positives of the Checker Framework) count the comments in
+`annotations/`, which are judgments (see below).
 
 | Path | Contents |
 |---|---|
@@ -93,12 +98,10 @@ AI assistant. `./run-all.sh` regenerates all of it.
 | `results/<subject>/counts.tsv` | Java files, code lines, `toFile()` call sites, `Path` implementations, `FileSystem` subclasses, declarations of type `Path` |
 | `results/<subject>/sites.tsv` | Each site behind those counts, with file and line |
 | `results/<subject>/unannotated.log` | Checker output on the library at its commit |
-| `results/<subject>/annotated.log` | Checker output with the annotations applied |
+| `results/<subject>/annotated.log` | Checker output with `annotations/<subject>.patch` applied, run with `-AwarnUnneededSuppressions`. No warning means each remaining warning is suppressed and each suppression is needed; `run-all.sh` stops if there is one. |
 
-Counts and line numbers in `counts.tsv`, `sites.tsv` and `unannotated.log` are
-those of the checked commit. Line numbers in `annotated.log` are those of the
-annotated source; `ANALYSIS.md` gives the line at the checked commit for each
-warning.
+Counts, `sites.tsv` and `unannotated.log` use the line numbers of the checked
+commit; `annotated.log` those of the patched source.
 
 ### 3. Judgments made by the AI assistant
 
@@ -106,7 +109,7 @@ These are claims, not measurements.
 
 | Path | Contents | How to check it |
 |---|---|---|
-| `annotations/<subject>.patch` | The annotations added to each library, as diffs against the checked commit. `run-all.sh` does not generate or change them; `setup.sh` applies them as they are. | Read the diffs. Each added line differs from the original line only in annotations, imports and line breaks. |
+| `annotations/<subject>.patch` | Diffs against the checked commit with the annotations added to each library and a `@SuppressWarnings` for each warning that remains, commented `true positive`, `false positive` (of the PathToFile Checker) or `false positive (Checker Framework)`. No script generates or changes them; `setup.sh` applies them as they are, and `run-all.sh` counts the annotations and the three kinds of comment. | Read the diffs. Each added line is a suppression with its comment, or differs from the original line only in annotations, imports and line breaks. `ANALYSIS.md` gives the reason for each classification. |
 | `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `summary.csv`. Its reasons can be read against the library source in `subjects/`, and `repro/run.sh` reruns the reproductions. |
 
 ### Not kept

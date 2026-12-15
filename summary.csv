@@ -1,9 +1,9 @@
-subject,Java files,code lines,toFile call sites,Path implementations,FileSystem subclasses,declarations of type Path,style warnings,warnings without annotations,qualifiers written,class-level defaults,warnings with annotations
-junit,887,49581,7,0,0,158,12,12,41,0,5
-liquibase,1087,94514,8,0,0,43,0,4,16,0,2
-maven-resolver,619,46134,29,0,0,352,0,8,28,47,21
-fabric-loader,159,15036,14,0,0,155,9,7,18,0,4
-spring-boot-loader,79,6771,7,1,1,84,0,33,45,0,3
-hutool,1555,110061,12,0,0,168,0,14,6,0,7
-bundletool,389,41100,42,0,0,344,0,11,9,0,7
-total,4775,363197,119,1,1,1304,21,89,163,47,49
+subject,Java files,code lines,toFile call sites,Path implementations,FileSystem subclasses,declarations of type Path,warnings without annotations,qualifiers written,class-level defaults,true positives,false positives of the PathToFile Checker,false positives of the Checker Framework
+junit,887,49581,7,0,0,158,24,41,0,0,3,14
+liquibase,1087,94514,8,0,0,43,4,16,0,2,0,0
+maven-resolver,619,46134,29,0,0,352,8,26,47,18,2,1
+fabric-loader,159,15036,14,0,0,155,16,18,0,0,4,9
+spring-boot-loader,79,6771,7,1,1,84,33,44,0,0,3,0
+hutool,1555,110061,12,0,0,168,14,6,0,0,7,0
+bundletool,389,41100,42,0,0,344,11,9,0,0,4,3
+total,4775,363197,119,1,1,1304,110,160,47,20,23,27

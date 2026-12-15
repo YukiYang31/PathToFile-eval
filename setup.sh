@@ -3,8 +3,9 @@
 # units.txt.
 #
 # For each subject:
-#   1. fetches its pinned commit into subjects/<name> and applies annotations/<name>.patch, if
-#      the subject has one (both skipped if subjects/<name> already exists);
+#   1. fetches its pinned commit into subjects/<name> and applies annotations/<name>.patch (the
+#      annotations and warning suppressions), if the subject has one (both skipped if
+#      subjects/<name> already exists);
 #   2. checks that subjects/<name> is at the pinned commit;
 #   3. writes the compile classpath of each of its units to work/<name>/<unit>.cp (skipped if that
 #      file already exists).
@@ -56,14 +57,15 @@ is_wanted() {
 # (.../group/artifact/version/hash/file.jar), plus its file name without the version, so that
 # jars with different classifiers stay distinct.
 join_classpath() {
-  grep -v '^$' | sort -u | awk -F/ '{
+  grep -v '^$' | LC_ALL=C sort -u | awk -F/ '{
       v = ($0 ~ /\/files-2\.1\//) ? NF - 2 : NF - 1
       key = ""; for (i = 1; i < v; i++) key = key "/" $i
       name = $NF; gsub($v, "", name)
       print key "/" name "\t" $v "\t" $0
     }' \
-    | sort -t$'\t' -k1,1 -k2,2V | awk -F'\t' '{ last[$1] = $3 } END { for (k in last) print last[k] }' \
-    | sort | paste -sd: | tr -d '\n'
+    | LC_ALL=C sort -t$'\t' -k1,1 -k2,2V \
+    | awk -F'\t' '{ last[$1] = $3 } END { for (k in last) print last[k] }' \
+    | LC_ALL=C sort | paste -sd: | tr -d '\n'
 }
 
 grep -v '^#' subjects.txt | while IFS='|' read -r name repo branch commit gradle_java; do

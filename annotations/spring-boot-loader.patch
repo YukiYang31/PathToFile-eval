@@ -1,5 +1,17 @@
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java
+index 52645247..6d113514 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java
+@@ -93,6 +93,7 @@ public interface Archive extends AutoCloseable {
+ 		return create(target.getProtectionDomain());
+ 	}
+ 
++	@SuppressWarnings("pathtofile:method.invocation") // false positive: the URI's scheme is not tracked; the URI is the code source of the launcher class
+ 	static Archive create(ProtectionDomain protectionDomain) throws Exception {
+ 		CodeSource codeSource = protectionDomain.getCodeSource();
+ 		URI location = (codeSource != null) ? codeSource.getLocation().toURI() : null;
 diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
-index dd5b75c6..417b7c0a 100644
+index dd5b75c6..6c07ff06 100644
 --- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
 +++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java
 @@ -21,6 +21,7 @@ import java.util.HashMap;
@@ -19,11 +31,12 @@ index dd5b75c6..417b7c0a 100644
  		assertNotClosed();
  		return Collections.emptySet();
  	}
-@@ -162,7 +163,7 @@ class NestedFileSystem extends FileSystem {
+@@ -162,7 +163,8 @@ class NestedFileSystem extends FileSystem {
  	}
  
  	@Override
 -	public Path getPath(String first, String... more) {
++	@SuppressWarnings("pathtofile:return") // false positive: a NestedPath is never on the default file system, so no caller sees a wrong type
 +	public @PolyToFileSupported Path getPath(@PolyToFileSupported NestedFileSystem this, String first, String... more) {
  		assertNotClosed();
  		if (more.length != 0) {
@@ -152,7 +165,7 @@ index 8ac8d6be..0f0cd9a3 100644
  	}
  
 diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
-index 7a2d9cfd..3de84227 100644
+index 7a2d9cfd..ec88ea8c 100644
 --- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
 +++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java
 @@ -19,6 +19,8 @@ import java.nio.file.WatchKey;
@@ -169,11 +182,19 @@ index 7a2d9cfd..3de84227 100644
  	private volatile Boolean entryExists;
  
 -	NestedPath(NestedFileSystem fileSystem, String nestedEntryName) {
-+	@MaybeToFileSupported NestedPath(@MaybeToFileSupported NestedFileSystem fileSystem, String nestedEntryName) {
++	@MaybeToFileSupported NestedPath(NestedFileSystem fileSystem, String nestedEntryName) {
  		if (fileSystem == null) {
  			throw new IllegalArgumentException("'fileSystem' must not be null");
  		}
-@@ -68,7 +70,7 @@ final class NestedPath implements Path {
+@@ -53,6 +55,7 @@ final class NestedPath implements Path {
+ 	}
+ 
+ 	@Override
++	@SuppressWarnings("pathtofile:override.return") // false positive: a NestedPath is never on the default file system, so no caller sees a wrong type
+ 	public NestedFileSystem getFileSystem() {
+ 		return this.fileSystem;
+ 	}
+@@ -68,7 +71,7 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -182,7 +203,7 @@ index 7a2d9cfd..3de84227 100644
  		return this;
  	}
  
-@@ -83,7 +85,7 @@ final class NestedPath implements Path {
+@@ -83,7 +86,7 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -191,7 +212,7 @@ index 7a2d9cfd..3de84227 100644
  		if (index != 0) {
  			throw new IllegalArgumentException("Nested paths only have a single element");
  		}
-@@ -91,7 +93,7 @@ final class NestedPath implements Path {
+@@ -91,7 +94,7 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -200,7 +221,7 @@ index 7a2d9cfd..3de84227 100644
  		if (beginIndex != 0 || endIndex != 1) {
  			throw new IllegalArgumentException("Nested paths only have a single element");
  		}
-@@ -99,27 +101,27 @@ final class NestedPath implements Path {
+@@ -99,27 +102,27 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -233,7 +254,7 @@ index 7a2d9cfd..3de84227 100644
  		throw new UnsupportedOperationException("Unable to relativize nested path");
  	}
  
-@@ -138,12 +140,12 @@ final class NestedPath implements Path {
+@@ -138,12 +141,12 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -248,7 +269,7 @@ index 7a2d9cfd..3de84227 100644
  		return this;
  	}
  
-@@ -153,7 +155,7 @@ final class NestedPath implements Path {
+@@ -153,7 +156,7 @@ final class NestedPath implements Path {
  	}
  
  	@Override
@@ -257,7 +278,7 @@ index 7a2d9cfd..3de84227 100644
  		NestedPath otherNestedPath = cast(other);
  		return this.nestedEntryName.compareTo(otherNestedPath.nestedEntryName);
  	}
-@@ -206,7 +208,7 @@ final class NestedPath implements Path {
+@@ -206,7 +209,7 @@ final class NestedPath implements Path {
  		}
  	}
  

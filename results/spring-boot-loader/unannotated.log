@@ -1,10 +1,10 @@
 == unit loader
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java:102: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/launch/Archive.java:102: warning: [pathtofile:method.invocation] call to toFile() not allowed on the given receiver.
 		return create(Path.of(location).toFile());
 		                                      ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:147: warning: [override.return] Incompatible return type.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystem.java:147: warning: [pathtofile:override.return] Incompatible return type.
 	public Iterable<Path> getRootDirectories() {
 	               ^
   found   : @MaybeToFileSupported Iterable<@ToFileSupported Path>
@@ -13,7 +13,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported Iterable<@ToFileSupported Path> getRootDirectories(@MaybeToFileSupported NestedFileSystem this)
   cannot override method in @MaybeToFileSupported FileSystem
     @MaybeToFileSupported Iterable<@PolyToFileSupported Path> getRootDirectories(@PolyToFileSupported FileSystem this)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:93: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:93: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public SeekableByteChannel newByteChannel(Path path, Set<? extends OpenOption> options, FileAttribute<?>... attrs)
 	                                               ^
   found   : @ToFileSupported Path
@@ -22,7 +22,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported SeekableByteChannel newByteChannel(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported Set<? extends @MaybeToFileSupported OpenOption> p1, @MaybeToFileSupported FileAttribute<? extends @MaybeToFileSupported Object> @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported SeekableByteChannel newByteChannel(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Set<? extends @MaybeToFileSupported OpenOption> p1, @MaybeToFileSupported FileAttribute<? extends @MaybeToFileSupported Object> @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:100: warning: [override.return] Incompatible return type.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:100: warning: [pathtofile:override.return] Incompatible return type.
 	public DirectoryStream<Path> newDirectoryStream(Path dir, Filter<? super Path> filter) throws IOException {
 	                      ^
   found   : @MaybeToFileSupported DirectoryStream<@ToFileSupported Path>
@@ -31,7 +31,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported DirectoryStream<@ToFileSupported Path> newDirectoryStream(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported Filter<? extends @MaybeToFileSupported Object super @ToFileSupported Path> p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@MaybeToFileSupported FileSystemProvider this, @PolyToFileSupported Path p0, @MaybeToFileSupported Filter<? extends @MaybeToFileSupported Object super @PolyToFileSupported Path> p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:100: warning: [override.param] Incompatible parameter type for dir.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:100: warning: [pathtofile:override.param] Incompatible parameter type for dir.
 	public DirectoryStream<Path> newDirectoryStream(Path dir, Filter<? super Path> filter) throws IOException {
 	                                                     ^
   found   : @ToFileSupported Path
@@ -40,7 +40,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported DirectoryStream<@ToFileSupported Path> newDirectoryStream(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported Filter<? extends @MaybeToFileSupported Object super @ToFileSupported Path> p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported DirectoryStream<@PolyToFileSupported Path> newDirectoryStream(@MaybeToFileSupported FileSystemProvider this, @PolyToFileSupported Path p0, @MaybeToFileSupported Filter<? extends @MaybeToFileSupported Object super @PolyToFileSupported Path> p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:105: warning: [override.param] Incompatible parameter type for dir.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:105: warning: [pathtofile:override.param] Incompatible parameter type for dir.
 	public void createDirectory(Path dir, FileAttribute<?>... attrs) throws IOException {
 	                                 ^
   found   : @ToFileSupported Path
@@ -49,7 +49,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void createDirectory(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported FileAttribute<? extends @MaybeToFileSupported Object> @MaybeToFileSupported [] p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void createDirectory(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported FileAttribute<? extends @MaybeToFileSupported Object> @MaybeToFileSupported [] p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:110: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:110: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public void delete(Path path) throws IOException {
 	                        ^
   found   : @ToFileSupported Path
@@ -58,7 +58,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void delete(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void delete(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115: warning: [override.param] Incompatible parameter type for source.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115: warning: [pathtofile:override.param] Incompatible parameter type for source.
 	public void copy(Path source, Path target, CopyOption... options) throws IOException {
 	                      ^
   found   : @ToFileSupported Path
@@ -67,7 +67,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void copy(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void copy(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115: warning: [override.param] Incompatible parameter type for target.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:115: warning: [pathtofile:override.param] Incompatible parameter type for target.
 	public void copy(Path source, Path target, CopyOption... options) throws IOException {
 	                                   ^
   found   : @ToFileSupported Path
@@ -76,7 +76,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void copy(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void copy(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120: warning: [override.param] Incompatible parameter type for source.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120: warning: [pathtofile:override.param] Incompatible parameter type for source.
 	public void move(Path source, Path target, CopyOption... options) throws IOException {
 	                      ^
   found   : @ToFileSupported Path
@@ -85,7 +85,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void move(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void move(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120: warning: [override.param] Incompatible parameter type for target.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:120: warning: [pathtofile:override.param] Incompatible parameter type for target.
 	public void move(Path source, Path target, CopyOption... options) throws IOException {
 	                                   ^
   found   : @ToFileSupported Path
@@ -94,7 +94,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void move(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void move(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1, @MaybeToFileSupported CopyOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public boolean isSameFile(Path path, Path path2) throws IOException {
 	                               ^
   found   : @ToFileSupported Path
@@ -103,7 +103,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported boolean isSameFile(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported boolean isSameFile(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125: warning: [override.param] Incompatible parameter type for path2.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:125: warning: [pathtofile:override.param] Incompatible parameter type for path2.
 	public boolean isSameFile(Path path, Path path2) throws IOException {
 	                                          ^
   found   : @ToFileSupported Path
@@ -112,7 +112,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported boolean isSameFile(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @ToFileSupported Path p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported boolean isSameFile(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Path p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:130: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:130: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public boolean isHidden(Path path) throws IOException {
 	                             ^
   found   : @ToFileSupported Path
@@ -121,7 +121,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported boolean isHidden(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported boolean isHidden(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:135: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:135: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public FileStore getFileStore(Path path) throws IOException {
 	                                   ^
   found   : @ToFileSupported Path
@@ -130,7 +130,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported FileStore getFileStore(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported FileStore getFileStore(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:142: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:142: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public void checkAccess(Path path, AccessMode... modes) throws IOException {
 	                             ^
   found   : @ToFileSupported Path
@@ -139,7 +139,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void checkAccess(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported AccessMode @MaybeToFileSupported [] p1) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void checkAccess(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported AccessMode @MaybeToFileSupported [] p1) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:148: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:148: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public <V extends FileAttributeView> V getFileAttributeView(Path path, Class<V> type, LinkOption... options) {
 	                                                                 ^
   found   : @ToFileSupported Path
@@ -148,7 +148,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     <V extends @MaybeToFileSupported FileAttributeView> V extends @MaybeToFileSupported FileAttributeView getFileAttributeView(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported Class<V extends @MaybeToFileSupported FileAttributeView> p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2)
   cannot override method in @MaybeToFileSupported FileSystemProvider
     <V extends @MaybeToFileSupported FileAttributeView> V extends @MaybeToFileSupported FileAttributeView getFileAttributeView(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Class<V extends @MaybeToFileSupported FileAttributeView> p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:154: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:154: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public <A extends BasicFileAttributes> A readAttributes(Path path, Class<A> type, LinkOption... options)
 	                                                             ^
   found   : @ToFileSupported Path
@@ -157,7 +157,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     <A extends @MaybeToFileSupported BasicFileAttributes> A extends @MaybeToFileSupported BasicFileAttributes readAttributes(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported Class<A extends @MaybeToFileSupported BasicFileAttributes> p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     <A extends @MaybeToFileSupported BasicFileAttributes> A extends @MaybeToFileSupported BasicFileAttributes readAttributes(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported Class<A extends @MaybeToFileSupported BasicFileAttributes> p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:161: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:161: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public Map<String, Object> readAttributes(Path path, String attributes, LinkOption... options) throws IOException {
 	                                               ^
   found   : @ToFileSupported Path
@@ -166,7 +166,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported Map<@MaybeToFileSupported String, @MaybeToFileSupported Object> readAttributes(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported String p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     @MaybeToFileSupported Map<@MaybeToFileSupported String, @MaybeToFileSupported Object> readAttributes(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported String p1, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p2) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:171: warning: [override.param] Incompatible parameter type for path.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedFileSystemProvider.java:171: warning: [pathtofile:override.param] Incompatible parameter type for path.
 	public void setAttribute(Path path, String attribute, Object value, LinkOption... options) throws IOException {
 	                              ^
   found   : @ToFileSupported Path
@@ -175,7 +175,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     void setAttribute(@MaybeToFileSupported NestedFileSystemProvider this, @ToFileSupported Path p0, @MaybeToFileSupported String p1, @MaybeToFileSupported Object p2, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p3) throws @MaybeToFileSupported IOException
   cannot override method in @MaybeToFileSupported FileSystemProvider
     void setAttribute(@MaybeToFileSupported FileSystemProvider this, @MaybeToFileSupported Path p0, @MaybeToFileSupported String p1, @MaybeToFileSupported Object p2, @MaybeToFileSupported LinkOption @MaybeToFileSupported [] p3) throws @MaybeToFileSupported IOException
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:56: warning: [override.return] Incompatible return type.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:56: warning: [pathtofile:override.return] Incompatible return type.
 	public NestedFileSystem getFileSystem() {
 	       ^
   found   : @MaybeToFileSupported NestedFileSystem
@@ -184,22 +184,22 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported NestedFileSystem getFileSystem(@MaybeToFileSupported NestedPath this)
   cannot override method in @ToFileSupported Path
     @PolyToFileSupported FileSystem getFileSystem(@PolyToFileSupported Path this)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:72: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:72: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:90: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:90: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:98: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:98: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:102: warning: [override.param] Incompatible parameter type for other.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:102: warning: [pathtofile:override.param] Incompatible parameter type for other.
 	public boolean startsWith(Path other) {
 	                               ^
   found   : @ToFileSupported Path
@@ -208,7 +208,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported boolean startsWith(@MaybeToFileSupported NestedPath this, @ToFileSupported Path p0)
   cannot override method in @ToFileSupported Path
     @MaybeToFileSupported boolean startsWith(@MaybeToFileSupported Path this, @MaybeToFileSupported Path p0)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:107: warning: [override.param] Incompatible parameter type for other.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:107: warning: [pathtofile:override.param] Incompatible parameter type for other.
 	public boolean endsWith(Path other) {
 	                             ^
   found   : @ToFileSupported Path
@@ -217,12 +217,12 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported boolean endsWith(@MaybeToFileSupported NestedPath this, @ToFileSupported Path p0)
   cannot override method in @ToFileSupported Path
     @MaybeToFileSupported boolean endsWith(@MaybeToFileSupported Path this, @MaybeToFileSupported Path p0)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:113: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:113: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:117: warning: [override.param] Incompatible parameter type for other.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:117: warning: [pathtofile:override.param] Incompatible parameter type for other.
 	public Path resolve(Path other) {
 	                         ^
   found   : @ToFileSupported Path
@@ -231,7 +231,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @ToFileSupported Path resolve(@MaybeToFileSupported NestedPath this, @ToFileSupported Path p0)
   cannot override method in @ToFileSupported Path
     @PolyToFileSupported Path resolve(@PolyToFileSupported Path this, @PolyToFileSupported Path p0)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:122: warning: [override.param] Incompatible parameter type for other.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:122: warning: [pathtofile:override.param] Incompatible parameter type for other.
 	public Path relativize(Path other) {
 	                            ^
   found   : @ToFileSupported Path
@@ -240,17 +240,17 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @ToFileSupported Path relativize(@MaybeToFileSupported NestedPath this, @ToFileSupported Path p0)
   cannot override method in @ToFileSupported Path
     @PolyToFileSupported Path relativize(@PolyToFileSupported Path this, @PolyToFileSupported Path p0)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:142: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:142: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:147: warning: [return] incompatible types in return.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:147: warning: [pathtofile:return] incompatible types in return.
 		return this;
 		       ^
   type of expression: @MaybeToFileSupported NestedPath
   method return type: @ToFileSupported Path
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:156: warning: [override.param] Incompatible parameter type for other.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:156: warning: [pathtofile:override.param] Incompatible parameter type for other.
 	public int compareTo(Path other) {
 	                          ^
   found   : @ToFileSupported Path
@@ -259,7 +259,7 @@ loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file
     @MaybeToFileSupported int compareTo(@MaybeToFileSupported NestedPath this, @ToFileSupported Path p0)
   cannot override method in @ToFileSupported Path
     @MaybeToFileSupported int compareTo(@MaybeToFileSupported Path this, @MaybeToFileSupported Path p0)
-loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:31: warning: [tofile.implementation.inherited] This class inherits the implementation of Path.toFile() from Path, which throws UnsupportedOperationException unless getFileSystem() returns the default file system, but the constructors of this class return @ToFileSupported and the result of getFileSystem() is MaybeToFileSupported.  Override toFile(), annotate the result of getFileSystem() as @ToFileSupported, annotate both the receiver and the result of getFileSystem() as @PolyToFileSupported, or annotate the constructors @MaybeToFileSupported.
+loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/nio/file/NestedPath.java:31: warning: [pathtofile:tofile.implementation.inherited] This class inherits the implementation of Path.toFile() from Path, which throws UnsupportedOperationException unless getFileSystem() returns the default file system, but the constructors of this class return @ToFileSupported and the result of getFileSystem() is MaybeToFileSupported.  Override toFile(), annotate the result of getFileSystem() as @ToFileSupported, annotate both the receiver and the result of getFileSystem() as @PolyToFileSupported, or annotate the constructors @MaybeToFileSupported.
 final class NestedPath implements Path {
       ^
 Note: Some input files use or override a deprecated API.

@@ -3,22 +3,22 @@ WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
 WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-liquibase-standard/src/main/java/liquibase/resource/ClassLoaderResourceAccessor.java:151: warning: [argument] incompatible argument for parameter path of PathResource constructor.
+liquibase-standard/src/main/java/liquibase/resource/ClassLoaderResourceAccessor.java:151: warning: [pathtofile:argument] incompatible argument for parameter path of PathResource constructor.
                     returnList.add(new PathResource(path, Paths.get(uri)));
                                                                    ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:52: warning: [argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
+liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:52: warning: [pathtofile:argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
                 return new ZipResourceAccessor(rootPath, Arrays.copyOfRange(paths, 1, paths.length));
                                                ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:55: warning: [argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
+liquibase-standard/src/main/java/liquibase/resource/ZipPathHandler.java:55: warning: [pathtofile:argument] incompatible argument for parameter file of ZipResourceAccessor constructor.
                 return new ZipResourceAccessor(rootPath);
                                                ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java:78: warning: [return] incompatible types in return.
+liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java:78: warning: [pathtofile:return] incompatible types in return.
         return this.fileSystem.getPath("/");
                                       ^
   type of expression: @MaybeToFileSupported Path

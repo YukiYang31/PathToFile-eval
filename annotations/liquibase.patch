@@ -93,7 +93,7 @@ index ff0cdc4..8e2674e 100644
      }
  
 diff --git a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java b/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
-index 1ea1cce..0e7d43c 100644
+index 1ea1cce..b1a59e9 100644
 --- a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
 +++ b/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
 @@ -11,12 +11,13 @@ import java.util.ArrayList;
@@ -112,6 +112,14 @@ index 1ea1cce..0e7d43c 100644
          super(logicalPath, path.normalize().toUri());
          this.path = path.normalize();
      }
+@@ -60,6 +61,7 @@ public class PathResource extends AbstractResource {
+     }
+ 
+     @Override
++    @SuppressWarnings("pathtofile:method.invocation") // true positive (2 warnings): path is in a zip file system if ZipResourceAccessor created this resource
+     public OutputStream openOutputStream(OpenOptions openOptions) throws IOException {
+         if (!exists()) {
+             if (openOptions.isCreateIfNeeded()) {
 diff --git a/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java b/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java
 index 5995d9a..23b99f0 100644
 --- a/liquibase-standard/src/main/java/liquibase/resource/ZipResourceAccessor.java

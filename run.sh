@@ -7,7 +7,8 @@
 #                                results/<subject>/sites.tsv    each site that was counted
 #   ./run.sh check <subject>   runs the checker on each unit of the subject.  Writes
 #                                results/<subject>/unannotated.log   on the subject at its commit
-#                                results/<subject>/annotated.log     with the annotations of
+#                                results/<subject>/annotated.log     with the annotations and
+#                                                                    suppressions of
 #                                                                    annotations/<subject>.patch,
 #                                                                    if the subject has any
 #
@@ -52,7 +53,8 @@ list_sources() {
   done
   for d in "${source_dirs[@]}"; do
     [ "${d:0:1}" = '!' ] || find "$1/$d" -name '*.java' ! -name 'module-info.java'
-  done | sort | { if [ ${#excluded[@]} -gt 0 ]; then grep -vxF "${excluded[@]}"; else cat; fi; } > "$3"
+  done | LC_ALL=C sort \
+    | { if [ ${#excluded[@]} -gt 0 ]; then grep -vxF "${excluded[@]}"; else cat; fi; } > "$3"
 }
 
 # Prints the source directories, under directory $1, of every unit of the subject except unit $2,
@@ -72,22 +74,29 @@ unit_classpath() {
   done
 }
 
-# Runs the checker on every unit, reading the source tree $1, and writes the output to $2.
+# Runs the checker on every unit, reading the source tree $1, and writes the output to $2.  Further
+# arguments are passed to javac.
 #   -Awarns     report checker errors as warnings, so that one run reports everything
 #   -proc:only  type-check but write no class files
+#   -ArequirePrefixInWarningSuppressions
+#               a @SuppressWarnings suppresses checker warnings only if it names the checker, as
+#               in "pathtofile:method.invocation"
+#   -AwarnRedundantAnnotations
+#               warn at an annotation that is the same as the default at its location
 # The classpath is passed in the argument file, not on the command line: CheckerMain ignores a
 # command-line -cp if an argument file merely contains the text "-cp" or "-classpath", which a
 # source file name such as maven-resolver-transport-classpath/... does.
 run_checker() {
-  local start unit dirs procs opts sources args cp sourcepath
+  local tree=$1 log=$2 start unit dirs procs opts sources args cp sourcepath
+  shift 2
   start=$(date +%s)
-  : > "$2"
+  : > "$log"
   while IFS='|' read -r _ unit dirs _ _ _ procs opts; do
     sources=$EVAL/work/$subject/$unit.sources
     args=$EVAL/work/$subject/$unit.args
     cp="$(unit_classpath "$unit"):$CF/checker/dist/checker-qual.jar"
-    list_sources "$1" "$dirs" "$sources"
-    sourcepath=$(other_units "$1" "$unit")
+    list_sources "$tree" "$dirs" "$sources"
+    sourcepath=$(other_units "$tree" "$unit")
     {
       echo "-cp"
       echo "$cp"
@@ -97,18 +106,27 @@ run_checker() {
       fi
       cat "$sources"
     } > "$args"
-    echo "== unit $unit" >> "$2"
+    echo "== unit $unit" >> "$log"
     # The processor path is given explicitly because CheckerMain derives it only from a
     # command-line classpath; extra processors such as Lombok are found on it.
     # shellcheck disable=SC2086  # $opts holds several options
     "$CF/checker/bin/javac" "${common[@]}" $opts -proc:only -processorpath "$cp" \
       -processor "${procs:+$procs,}org.checkerframework.checker.pathtofile.PathToFileChecker" \
-      -Awarns "@$args" < /dev/null 2>&1 | sed "s#$1/##" >> "$2"
+      -Awarns -ArequirePrefixInWarningSuppressions -AwarnRedundantAnnotations "$@" \
+      "@$args" < /dev/null 2>&1 | sed "s#$tree/##" >> "$log"
   done < <(grep "^$subject|" units.txt)
-  echo "$(basename "$2"): $(($(date +%s) - start)) s," \
-    "$(grep -cE '(^| )error: ' "$2") compile errors," \
-    "$(grep -cE 'warning: \[' "$2") checker warnings"
-  grep -E 'warning: \[' "$2"
+  # A checker crash is reported as an error without a file name, followed by the file the checker
+  # was checking and the line it last visited.  The checker does not finish checking that file.
+  # A crash of type argument inference is a warning instead (type.argument.inference.crashed),
+  # after which the checker goes on.
+  echo "$(basename "$log"): $(($(date +%s) - start)) s," \
+    "$(grep -cE '\.java:[0-9]+: error: ' "$log") compile errors," \
+    "$(grep -c 'The Checker Framework crashed' "$log") checker crashes," \
+    "$(grep -cE 'warning: \[' "$log") checker warnings"
+  awk '/^  Compilation unit: / { file = $3 }
+       /^  Last visited tree at line / { print file ":" $6 ": checker crashed" }' "$log"
+  # grep fails when the log has no warning, which is not a failure of the run.
+  grep -E 'warning: \[' "$log" || true
 }
 
 case $mode in
@@ -136,7 +154,7 @@ case $mode in
         "@$sources" < /dev/null >> "$log" 2>&1
     done < <(grep "^$subject|" units.txt)
     grep -cE '(^| )error: ' "$log" | sed 's/^/compile errors: /'
-    grep '^TOFILESITE' "$log" | cut -f2- | sed "s#$pinned/##" | sort -u > "$out/sites.tsv"
+    grep '^TOFILESITE' "$log" | cut -f2- | sed "s#$pinned/##" | LC_ALL=C sort -u > "$out/sites.tsv"
     {
       # Code lines are non-blank, non-comment lines, of exactly the files that are checked.
       xargs scc --no-cocomo --no-complexity -f csv < "$EVAL/work/$subject/checked-files.txt" \
@@ -162,7 +180,9 @@ case $mode in
           "Delete that directory and rerun setup.sh." >&2
         exit 1
       fi
-      run_checker "$root" "$out/annotated.log"
+      # A @SuppressWarnings that suppresses nothing is reported, so a run without path warnings
+      # means that each suppression matches a warning.
+      run_checker "$root" "$out/annotated.log" -AwarnUnneededSuppressions
     fi
     ;;
   *) echo "unknown mode: $mode" >&2; exit 2 ;;

@@ -1,70 +1,70 @@
 == unit all
-hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java:86: warning: [return] incompatible types in return.
+hutool-core/src/main/java/cn/hutool/core/compress/ZipCopyVisitor.java:86: warning: [pathtofile:return] incompatible types in return.
 		return fileSystem.getPath(source.relativize(file).toString());
 		                         ^
   type of expression: @MaybeToFileSupported Path
   method return type: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java:23: warning: [return] incompatible types in return.
+hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java:23: warning: [pathtofile:return] incompatible types in return.
 				return Paths.get((URI)value);
 				                ^
   type of expression: @MaybeToFileSupported Path
   method return type: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java:27: warning: [return] incompatible types in return.
+hutool-core/src/main/java/cn/hutool/core/convert/impl/PathConverter.java:27: warning: [pathtofile:return] incompatible types in return.
 				return Paths.get(((URL)value).toURI());
 				                ^
   type of expression: @MaybeToFileSupported Path
   method return type: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/IoUtil.java:1149: warning: [argument] incompatible argument for parameter closeable of NioUtil.close.
+hutool-core/src/main/java/cn/hutool/core/io/IoUtil.java:1149: warning: [pathtofile:argument] incompatible argument for parameter closeable of NioUtil.close.
 			close((AutoCloseable) obj);
 			      ^
   found   : @MaybeToFileSupported AutoCloseable
   required: @ToFileSupported AutoCloseable
-hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java:82: warning: [return] incompatible types in return.
+hutool-core/src/main/java/cn/hutool/core/io/file/FileSystemUtil.java:82: warning: [pathtofile:return] incompatible types in return.
 		return fileSystem.getPath(StrUtil.SLASH);
 		                         ^
   type of expression: @MaybeToFileSupported Path
   method return type: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:117: warning: [argument] incompatible argument for parameter path of WatchMonitor.create.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:117: warning: [pathtofile:argument] incompatible argument for parameter path of WatchMonitor.create.
 		return create(Paths.get(uri), maxDepth, events);
 		                       ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:199: warning: [argument] incompatible argument for parameter path of WatchMonitor.createAll.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:199: warning: [pathtofile:argument] incompatible argument for parameter path of WatchMonitor.createAll.
 		return createAll(Paths.get(uri), watcher);
 		                          ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:211: warning: [argument] incompatible argument for parameter path of WatchMonitor.createAll.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:211: warning: [pathtofile:argument] incompatible argument for parameter path of WatchMonitor.createAll.
 			return createAll(Paths.get(url.toURI()), watcher);
 			                          ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:63: warning: [argument] incompatible argument for parameter path of WatchUtil.create.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:63: warning: [pathtofile:argument] incompatible argument for parameter path of WatchUtil.create.
 		return create(Paths.get(uri), maxDepth, events);
 		                       ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:179: warning: [argument] incompatible argument for parameter path of WatchUtil.createAll.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:179: warning: [pathtofile:argument] incompatible argument for parameter path of WatchUtil.createAll.
 		return createAll(Paths.get(uri), maxDepth, watcher);
 		                          ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:301: warning: [argument] incompatible argument for parameter path of WatchUtil.createModify.
+hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:301: warning: [pathtofile:argument] incompatible argument for parameter path of WatchUtil.createModify.
 		return createModify(Paths.get(uri), maxDepth, watcher);
 		                             ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java:574: warning: [return] incompatible types in return.
+hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java:574: warning: [pathtofile:return] incompatible types in return.
 		return result;
 		       ^
   type of expression: T[ extends @MaybeToFileSupported Object super @MaybeToFileSupported Void]
   method return type: T[ extends @MaybeToFileSupported Object super @ToFileSupported Void]
-hutool-db/src/main/java/cn/hutool/db/DbUtil.java:115: warning: [argument] incompatible argument for parameter closeable of NioUtil.close.
+hutool-db/src/main/java/cn/hutool/db/DbUtil.java:115: warning: [pathtofile:argument] incompatible argument for parameter closeable of NioUtil.close.
 					IoUtil.close((AutoCloseable) obj);
 					             ^
   found   : @MaybeToFileSupported AutoCloseable
   required: @ToFileSupported AutoCloseable
-hutool-db/src/main/java/cn/hutool/db/ds/DataSourceWrapper.java:117: warning: [argument] incompatible argument for parameter closeable of NioUtil.close.
+hutool-db/src/main/java/cn/hutool/db/ds/DataSourceWrapper.java:117: warning: [pathtofile:argument] incompatible argument for parameter closeable of NioUtil.close.
 			IoUtil.close((AutoCloseable) this.ds);
 			             ^
   found   : @MaybeToFileSupported AutoCloseable

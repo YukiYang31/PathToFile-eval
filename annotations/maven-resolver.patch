@@ -1,5 +1,5 @@
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java b/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
-index 22bc0bb..2f37a5c 100644
+index 22bc0bb..172cf30 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/RepositoryEvent.java
 @@ -28,6 +28,8 @@ import org.eclipse.aether.metadata.Metadata;
@@ -19,6 +19,14 @@ index 22bc0bb..2f37a5c 100644
  public final class RepositoryEvent {
  
      /**
+@@ -248,6 +251,7 @@ public final class RepositoryEvent {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java
 index 2fe8955..21d3f1c 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/AbstractArtifact.java
@@ -59,7 +67,7 @@ index d512104..006499b 100644
  
      /**
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
-index 6f52a27..2910dff 100644
+index 6f52a27..6acba8f 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/artifact/DefaultArtifact.java
 @@ -25,11 +25,14 @@ import java.util.HashMap;
@@ -77,6 +85,14 @@ index 6f52a27..2910dff 100644
  public final class DefaultArtifact extends AbstractArtifact {
      private static final Pattern COORDINATE_PATTERN =
              Pattern.compile("([^: ]+):([^: ]+)(:([^: ]*)(:([^: ]+))?)?:([^: ]+)");
+@@ -334,6 +337,7 @@ public final class DefaultArtifact extends AbstractArtifact {
+     }
+ 
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java
 index c195462..c04db61 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/AbstractMetadata.java
@@ -96,7 +112,7 @@ index c195462..c04db61 100644
  
      /**
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
-index 5eeed67..511e71a 100644
+index 5eeed67..0f8c8db 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/DefaultMetadata.java
 @@ -23,11 +23,14 @@ import java.nio.file.Path;
@@ -114,8 +130,16 @@ index 5eeed67..511e71a 100644
  public final class DefaultMetadata extends AbstractMetadata {
  
      private final String groupId;
+@@ -229,6 +232,7 @@ public final class DefaultMetadata extends AbstractMetadata {
+ 
+     @Deprecated
+     @Override
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
-index 54c96a1..88f0fb0 100644
+index 54c96a1..470da01 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/MergeableMetadata.java
 @@ -22,10 +22,13 @@ import java.io.File;
@@ -132,6 +156,14 @@ index 54c96a1..88f0fb0 100644
  public interface MergeableMetadata extends Metadata {
  
      /**
+@@ -49,6 +52,7 @@ public interface MergeableMetadata extends Metadata {
+      * @throws RepositoryException If the metadata could not be merged.
+      * @since 2.0.0
+      */
++    @SuppressWarnings("pathtofile:method.invocation") // true positive (2 warnings): DefaultInstaller and DefaultDeployer pass paths in the local repository, which may be on a file system other than the default one
+     default void merge(Path current, Path result) throws RepositoryException {
+         merge(current.toFile(), result.toFile());
+     }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java b/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java
 index fa9f84d..9990463 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/metadata/Metadata.java
@@ -154,7 +186,7 @@ index fa9f84d..9990463 100644
  
      /**
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
-index 02869c1..6eb58aa 100644
+index 02869c1..bf5c9f2 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalArtifactResult.java
 @@ -22,12 +22,15 @@ import java.io.File;
@@ -173,8 +205,16 @@ index 02869c1..6eb58aa 100644
  public final class LocalArtifactResult {
  
      private final LocalArtifactRequest request;
+@@ -65,6 +68,7 @@ public final class LocalArtifactResult {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
-index 7faf9fc..1f13760 100644
+index 7faf9fc..8b9d0e9 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalMetadataResult.java
 @@ -20,6 +20,7 @@ package org.eclipse.aether.repository;
@@ -194,7 +234,15 @@ index 7faf9fc..1f13760 100644
  
      private boolean stale;
  
-@@ -71,7 +72,7 @@ public final class LocalMetadataResult {
+@@ -61,6 +62,7 @@ public final class LocalMetadataResult {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
+@@ -71,7 +73,7 @@ public final class LocalMetadataResult {
       * @return The file to the requested metadata or {@code null}.
       * @since 2.0.0
       */
@@ -203,7 +251,7 @@ index 7faf9fc..1f13760 100644
          return path;
      }
  
-@@ -94,7 +95,7 @@ public final class LocalMetadataResult {
+@@ -94,7 +96,7 @@ public final class LocalMetadataResult {
       * @return This result for chaining, never {@code null}.
       * @since 2.0.0
       */
@@ -213,7 +261,7 @@ index 7faf9fc..1f13760 100644
          return this;
      }
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
-index d4d4c6f..72892a6 100644
+index d4d4c6f..746a934 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/repository/LocalRepository.java
 @@ -23,6 +23,7 @@ import java.net.URI;
@@ -251,7 +299,15 @@ index d4d4c6f..72892a6 100644
          this.basePath = basePath;
          this.type = (type != null) ? type : "";
          this.hashCode = Objects.hash(this.basePath, this.type);
-@@ -139,7 +140,7 @@ public final class LocalRepository implements ArtifactRepository {
+@@ -129,6 +130,7 @@ public final class LocalRepository implements ArtifactRepository {
+      * @deprecated Use {@link #getBasePath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: basePath may be on a file system other than the default one
+     public File getBasedir() {
+         return basePath != null ? basePath.toFile() : null;
+     }
+@@ -139,7 +141,7 @@ public final class LocalRepository implements ArtifactRepository {
       * @return The base directory or {@code null} if none.
       * @since 2.0.0
       */
@@ -309,7 +365,7 @@ index 6d23deb..fdf9da8 100644
      }
  
 diff --git a/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java b/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
-index 866b99e..5c3396d 100644
+index 866b99e..875d09d 100644
 --- a/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
 +++ b/maven-resolver-api/src/main/java/org/eclipse/aether/transfer/TransferResource.java
 @@ -24,10 +24,13 @@ import java.time.Clock;
@@ -326,6 +382,14 @@ index 866b99e..5c3396d 100644
  public final class TransferResource {
  
      private static Clock clock = Clock.systemUTC();
+@@ -189,6 +192,7 @@ public final class TransferResource {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java b/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java
 index a123a21..70ac1df 100644
 --- a/maven-resolver-connector-basic/src/main/java/org/eclipse/aether/connector/basic/BasicRepositoryConnector.java
@@ -425,8 +489,20 @@ index 7ab4dc6..e11cb23 100644
  final class ChecksumValidator {
  
      interface ChecksumFetcher {
+diff --git a/maven-resolver-generator-sigstore/src/main/java/org/eclipse/aether/generator/sigstore/SigstoreSignatureArtifactGenerator.java b/maven-resolver-generator-sigstore/src/main/java/org/eclipse/aether/generator/sigstore/SigstoreSignatureArtifactGenerator.java
+index 0e9b231..95b77e3 100644
+--- a/maven-resolver-generator-sigstore/src/main/java/org/eclipse/aether/generator/sigstore/SigstoreSignatureArtifactGenerator.java
++++ b/maven-resolver-generator-sigstore/src/main/java/org/eclipse/aether/generator/sigstore/SigstoreSignatureArtifactGenerator.java
+@@ -75,6 +75,7 @@ final class SigstoreSignatureArtifactGenerator implements ArtifactGenerator {
+     }
+ 
+     @Override
++    @SuppressWarnings("pathtofile:argument") // true positive: KeylessSigner.signFile calls toFile() on the artifact's path, which may be on a file system other than the default one
+     public synchronized Collection<? extends Artifact> generate(Collection<? extends Artifact> generatedArtifacts) {
+         if (closed.get()) {
+             throw new IllegalStateException("generator " + generatorId() + " is closed");
 diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
-index 2fa4635..9fc3ab3 100644
+index 2fa4635..551c74a 100644
 --- a/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
 +++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/impl/UpdateCheck.java
 @@ -23,6 +23,8 @@ import java.nio.file.Path;
@@ -446,6 +522,14 @@ index 2fa4635..9fc3ab3 100644
  public final class UpdateCheck<T, E extends RepositoryException> {
  
      private long localLastUpdated;
+@@ -112,6 +115,7 @@ public final class UpdateCheck<T, E extends RepositoryException> {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java
 index acecfbb..e2b7df4 100644
 --- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/DefaultArtifactResolver.java
@@ -563,7 +647,7 @@ index aed94a7..b2fe94b 100644
  
      private static final Logger LOGGER = LoggerFactory.getLogger(DefaultUpdateCheckManager.class);
 diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
-index ca801e7..f2e44cb 100644
+index ca801e7..b8db62e 100644
 --- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
 +++ b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/EnhancedLocalRepositoryManager.java
 @@ -28,6 +28,7 @@ import java.util.HashSet;
@@ -590,24 +674,6 @@ index ca801e7..f2e44cb 100644
  class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
  
      private static final Logger LOGGER = LoggerFactory.getLogger(EnhancedLocalRepositoryManager.class);
-@@ -138,7 +141,7 @@ class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
-     private final ConcurrentHashMap<Path, Properties> trackingFileCache = new ConcurrentHashMap<>();
- 
-     EnhancedLocalRepositoryManager(
--            Path basedir,
-+            @MaybeToFileSupported Path basedir,
-             LocalPathComposer localPathComposer,
-             RepositoryKeyFunction trackingRepositoryKeyFunction,
-             String trackingFilename,
-@@ -242,7 +245,7 @@ class EnhancedLocalRepositoryManager extends SimpleLocalRepositoryManager {
-         return result;
-     }
- 
--    private Path getPrefixDirectory(String prefix) {
-+    private @MaybeToFileSupported Path getPrefixDirectory(String prefix) {
-         Path basePath = getRepository().getBasePath();
-         return prefix == null || prefix.isEmpty() ? basePath : basePath.resolve(prefix);
-     }
 diff --git a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java b/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java
 index 8335b7c..6a74fec 100644
 --- a/maven-resolver-impl/src/main/java/org/eclipse/aether/internal/impl/LegacyTrackingFileManager.java
@@ -899,7 +965,7 @@ index dee0856..1592810 100644
  
      private boolean existenceCheck;
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
-index 80fe7ef..175d0ca 100644
+index 80fe7ef..2223579 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
 +++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactTransfer.java
 @@ -23,12 +23,15 @@ import java.nio.file.Path;
@@ -918,6 +984,14 @@ index 80fe7ef..175d0ca 100644
  public abstract class ArtifactTransfer extends Transfer {
  
      private Artifact artifact;
+@@ -70,6 +73,7 @@ public abstract class ArtifactTransfer extends Transfer {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java
 index 496dff9..94bb1e8 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/ArtifactUpload.java
@@ -957,7 +1031,7 @@ index 87a97a9..617b7eb 100644
  
      private String checksumPolicy = "";
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
-index c9976eb..277c9b7 100644
+index c9976eb..0b247ea 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
 +++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataTransfer.java
 @@ -23,12 +23,15 @@ import java.nio.file.Path;
@@ -976,6 +1050,14 @@ index c9976eb..277c9b7 100644
  public abstract class MetadataTransfer extends Transfer {
  
      private Metadata metadata;
+@@ -70,6 +73,7 @@ public abstract class MetadataTransfer extends Transfer {
+      * @deprecated Use {@link #getPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java
 index ebaaaac..acf5095 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/MetadataUpload.java
@@ -1016,7 +1098,7 @@ index 8e311cd..0df92c6 100644
      private ChecksumAlgorithmHelper() {
          // nop
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
-index 19b3d79..c5d342a 100644
+index 19b3d79..eae0baf 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
 +++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/GetTask.java
 @@ -31,12 +31,15 @@ import java.nio.file.StandardOpenOption;
@@ -1035,8 +1117,16 @@ index 19b3d79..c5d342a 100644
  public final class GetTask extends TransportTask {
  
      private Path dataPath;
+@@ -108,6 +111,7 @@ public final class GetTask extends TransportTask {
+      * @deprecated Use {@link #getDataPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: dataPath may be on a file system other than the default one
+     public File getDataFile() {
+         return dataPath != null ? dataPath.toFile() : null;
+     }
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
-index 549f5a9..3eb8a0e 100644
+index 549f5a9..726803d 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
 +++ b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/PutTask.java
 @@ -27,12 +27,15 @@ import java.net.URI;
@@ -1055,6 +1145,14 @@ index 549f5a9..3eb8a0e 100644
  public final class PutTask extends TransportTask {
  
      private Path dataPath;
+@@ -85,6 +88,7 @@ public final class PutTask extends TransportTask {
+      * @deprecated Use {@link #getDataPath()} instead.
+      */
+     @Deprecated
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: dataPath may be on a file system other than the default one
+     public File getDataFile() {
+         return dataPath != null ? dataPath.toFile() : null;
+     }
 diff --git a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java b/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java
 index e9dcb3e..f0e0fb4 100644
 --- a/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/io/ChecksumProcessor.java
@@ -1163,6 +1261,38 @@ index 1dbc4fd..e62325f 100644
          String path = task.getLocation().getPath();
          if (path == null) {
              throw new IllegalArgumentException("illegal resource path: null");
+diff --git a/maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java b/maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java
+index c8b6cb7..ee69223 100644
+--- a/maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java
++++ b/maven-resolver-transport-wagon/src/main/java/org/eclipse/aether/transport/wagon/WagonTransporter.java
+@@ -435,6 +435,7 @@ final class WagonTransporter implements Transporter {
+         public void run(Wagon wagon) throws IOException, WagonException {
+             final String src = task.getLocation().toString();
+             final Path dataPath = task.getDataPath();
++            @SuppressWarnings("pathtofile:method.invocation") // true positive: the data path may be on a file system other than the default one
+             final File file = dataPath != null ? dataPath.toFile() : null;
+             if (file == null && wagon instanceof StreamingWagon) {
+                 try (OutputStream dst = task.newOutputStream()) {
+@@ -444,6 +445,7 @@ final class WagonTransporter implements Transporter {
+                 // if file == null -> $TMP used, otherwise we place tmp file next to file
+                 try (PathProcessor.TempFile tempFile =
+                         file == null ? pathProcessor.newTempFile() : pathProcessor.newTempFile(file.toPath())) {
++                    @SuppressWarnings("pathtofile:method.invocation") // false positive: the temporary file is made by Files.createTempFile or next to a File, so it is on the default file system
+                     File dst = tempFile.getPath().toFile();
+                     LastModifiedListener lastModified = new LastModifiedListener();
+                     wagon.addTransferListener(lastModified);
+@@ -491,9 +493,11 @@ final class WagonTransporter implements Transporter {
+         }
+ 
+         @Override
++        @SuppressWarnings("pathtofile:method.invocation") // false positive: the temporary file is made by Files.createTempFile, so it is on the default file system
+         public void run(Wagon wagon) throws WagonException, IOException {
+             final String dst = task.getLocation().toString();
+             final Path dataPath = task.getDataPath();
++            @SuppressWarnings("pathtofile:method.invocation") // true positive: the data path may be on a file system other than the default one
+             final File file = dataPath != null ? dataPath.toFile() : null;
+             if (file == null && wagon instanceof StreamingWagon) {
+                 try (InputStream src = task.newInputStream()) {
 diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java
 index 410a8a1..cd840cb 100644
 --- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/DirectoryUtils.java
@@ -1214,7 +1344,7 @@ index b904336..cc016fa 100644
  
      private final Artifact delegate;
 diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
-index b5dd919..cec3246 100644
+index b5dd919..5d4876a 100644
 --- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
 +++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/artifact/SubArtifact.java
 @@ -27,11 +27,14 @@ import org.eclipse.aether.artifact.AbstractArtifact;
@@ -1232,8 +1362,16 @@ index b5dd919..cec3246 100644
  public final class SubArtifact extends AbstractArtifact {
  
      private final Artifact mainArtifact;
+@@ -190,6 +193,7 @@ public final class SubArtifact extends AbstractArtifact {
+ 
+     @Deprecated
+     @Override
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path may be on a file system other than the default one
+     public File getFile() {
+         return path != null ? path.toFile() : null;
+     }
 diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
-index 27e905d..904204a 100644
+index 27e905d..b1b5079 100644
 --- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
 +++ b/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/visitor/NodeListGenerator.java
 @@ -31,6 +31,8 @@ import org.eclipse.aether.graph.DependencyNode;
@@ -1253,6 +1391,14 @@ index 27e905d..904204a 100644
  public final class NodeListGenerator implements Consumer<DependencyNode> {
  
      private final ArrayList<DependencyNode> nodes;
+@@ -157,6 +160,7 @@ public final class NodeListGenerator implements Consumer<DependencyNode> {
+                 .collect(toList());
+     }
+ 
++    @SuppressWarnings("pathtofile:type.arguments.not.inferred") // false positive (Checker Framework): type argument inference does not resolve the polymorphic qualifier of the method reference Path::toAbsolutePath
+     static String getClassPath(List<DependencyNode> nodes) {
+         return getPaths(nodes).stream()
+                 .map(Path::toAbsolutePath)
 diff --git a/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java b/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java
 index cdc5b71..1c0bb1c 100644
 --- a/maven-resolver-util/src/main/java/org/eclipse/aether/util/repository/ChainedLocalRepositoryManager.java

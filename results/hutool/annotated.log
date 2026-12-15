@@ -1,41 +1,5 @@
 == unit all
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:117: warning: [argument] incompatible argument for parameter path of WatchMonitor.create.
-		return create(Paths.get(uri), maxDepth, events);
-		                       ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:199: warning: [argument] incompatible argument for parameter path of WatchMonitor.createAll.
-		return createAll(Paths.get(uri), watcher);
-		                          ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java:211: warning: [argument] incompatible argument for parameter path of WatchMonitor.createAll.
-			return createAll(Paths.get(url.toURI()), watcher);
-			                          ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:63: warning: [argument] incompatible argument for parameter path of WatchUtil.create.
-		return create(Paths.get(uri), maxDepth, events);
-		                       ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:179: warning: [argument] incompatible argument for parameter path of WatchUtil.createAll.
-		return createAll(Paths.get(uri), maxDepth, watcher);
-		                          ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java:301: warning: [argument] incompatible argument for parameter path of WatchUtil.createModify.
-		return createModify(Paths.get(uri), maxDepth, watcher);
-		                             ^
-  found   : @MaybeToFileSupported Path
-  required: @ToFileSupported Path
-hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java:574: warning: [return] incompatible types in return.
-		return result;
-		       ^
-  type of expression: T[ extends @MaybeToFileSupported Object super @MaybeToFileSupported Void]
-  method return type: T[ extends @MaybeToFileSupported Object super @ToFileSupported Void]
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-7 warnings

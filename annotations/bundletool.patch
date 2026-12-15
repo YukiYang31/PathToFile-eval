@@ -19,6 +19,30 @@ index 478b17c..f682dc5 100644
            resourceReader.listResourceFilesInFolder(
                ArchivedResourcesHelper.ARCHIVED_CLASSES_DEX_PATH_PREFIX);
        ImmutableList<Version> availableVersions =
+diff --git a/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java b/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java
+index 64dca46..57dd5ff 100644
+--- a/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java
++++ b/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java
+@@ -334,6 +334,7 @@ public class ApkMatcher {
+     checkCompatibleWithApkTargeting(moduleSplit.getApkTargeting());
+   }
+ 
++  @SuppressWarnings("pathtofile:type.argument.inference.crashed") // false positive (Checker Framework): type argument inference crashes; no Path is involved
+   private void checkCompatibleWithApkTargeting(ApkTargeting apkTargeting) {
+     apkMatchers.forEach(matcher -> checkCompatibleWithApkTargetingHelper(matcher, apkTargeting));
+   }
+diff --git a/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java b/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java
+index bb45215..98b2229 100644
+--- a/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java
++++ b/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java
+@@ -136,6 +136,7 @@ public class VariantMatcher {
+     checkCompatibleWithVariantTargeting(variant.getTargeting());
+   }
+ 
++  @SuppressWarnings("pathtofile:type.argument.inference.crashed") // false positive (Checker Framework): type argument inference crashes; no Path is involved
+   public void checkCompatibleWithVariantTargeting(VariantTargeting targeting) {
+     variantMatchers.stream()
+         .forEach(matcher -> checkCompatibleWithVariantTargetingHelper(matcher, targeting));
 diff --git a/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java b/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java
 index 17ed3a1..e197d90 100644
 --- a/src/main/java/com/android/tools/build/bundletool/io/ResourceReader.java
@@ -64,7 +88,7 @@ index 17ed3a1..e197d90 100644
      }
    }
 diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
-index 4d4114b..67f698a 100644
+index 4d4114b..8a72e0b 100644
 --- a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
 +++ b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
 @@ -41,6 +41,7 @@ import java.util.NoSuchElementException;
@@ -75,7 +99,15 @@ index 4d4114b..67f698a 100644
  
  /** Helper to locate various tools in the SDK dir. */
  public final class SdkToolsLocator {
-@@ -137,7 +138,7 @@ public final class SdkToolsLocator {
+@@ -72,6 +73,7 @@ public final class SdkToolsLocator {
+    * @throws CommandExecutionException if aapt2 was not in or cannot be extracted from the
+    *     executable.
+    */
++  @SuppressWarnings({"pathtofile:assignment", "pathtofile:argument"}) // false positive (2 warnings): the URI's scheme is not tracked; the branch is taken only when the URL's protocol is not jar
+   public Optional<Path> extractAapt2(Path tempDir) {
+     String osDir = getOsSpecificJarDirectory();
+     // Attempt at locating the directory in question inside the jar.
+@@ -137,7 +139,7 @@ public final class SdkToolsLocator {
      // aapt2 is not statically built, so some other libraries are also included, sometimes in
      // subdirectories, hence we look down 3 directories down just in case to extract everything.
      try (FileSystem fs = FileSystems.newFileSystem(directoryUrl.toURI(), ImmutableMap.of());
@@ -84,3 +116,31 @@ index 4d4114b..67f698a 100644
        for (Path path : paths.collect(toImmutableList())) {
          String pathStr = path.toString();
          try (InputStream is = sanitize(getClass().getResourceAsStream(pathStr))) {
+@@ -203,6 +205,7 @@ public final class SdkToolsLocator {
+   }
+ 
+   /** Tries to locate adb utility under "platform-tools". */
++  @SuppressWarnings("pathtofile:assignment") // false positive: fileSystem is the default file system except in tests, which inject another one
+   private Optional<Path> locateAdbInSdkDir(SystemEnvironmentProvider systemEnvironmentProvider) {
+     Optional<String> sdkDir = systemEnvironmentProvider.getVariable(ANDROID_HOME_VARIABLE);
+     if (!sdkDir.isPresent()) {
+@@ -230,6 +233,7 @@ public final class SdkToolsLocator {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:assignment") // false positive: fileSystem is the default file system except in tests, which inject another one
+   private Optional<Path> locateBinaryOnSystemPath(
+       String binaryGlob, SystemEnvironmentProvider systemEnvironmentProvider) {
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java
+index cd9f54c..42263a5 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java
+@@ -53,6 +53,7 @@ public final class FileUtils {
+   }
+ 
+   /** Gets distinct parents for given paths. */
++  @SuppressWarnings("pathtofile:type.arguments.not.inferred") // false positive (Checker Framework): type argument inference does not resolve the polymorphic qualifier of the method reference Path::getParent
+   public static ImmutableList<Path> getDistinctParentPaths(Collection<Path> paths) {
+     return paths.stream().map(Path::getParent).distinct().collect(toImmutableList());
+   }

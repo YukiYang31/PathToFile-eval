@@ -86,3 +86,71 @@ index 502bf09..0b6d6cb 100755
  		return fileSystem.getPath(StrUtil.SLASH);
  	}
  }
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java b/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java
+index 08e9e7d..c0567b3 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java
+@@ -113,6 +113,7 @@ public class WatchMonitor extends WatchServer {
+ 	 * @param maxDepth 当监听目录时，监听目录的最大深度，当设置值为1（或小于1）时，表示不递归监听子目录
+ 	 * @return 监听对象
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor create(URI uri, int maxDepth, WatchEvent.Kind<?>... events) {
+ 		return create(Paths.get(uri), maxDepth, events);
+ 	}
+@@ -195,6 +196,7 @@ public class WatchMonitor extends WatchServer {
+ 	 * @param watcher {@link Watcher}
+ 	 * @return WatchMonitor
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor createAll(URI uri, Watcher watcher) {
+ 		return createAll(Paths.get(uri), watcher);
+ 	}
+@@ -206,6 +208,7 @@ public class WatchMonitor extends WatchServer {
+ 	 * @param watcher {@link Watcher}
+ 	 * @return WatchMonitor
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor createAll(URL url, Watcher watcher) {
+ 		try {
+ 			return createAll(Paths.get(url.toURI()), watcher);
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java
+index b74b8b6..f703697 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchUtil.java
+@@ -59,6 +59,7 @@ public class WatchUtil {
+ 	 * @param maxDepth 当监听目录时，监听目录的最大深度，当设置值为1（或小于1）时，表示不递归监听子目录
+ 	 * @return 监听对象
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor create(URI uri, int maxDepth, WatchEvent.Kind<?>... events) {
+ 		return create(Paths.get(uri), maxDepth, events);
+ 	}
+@@ -175,6 +176,7 @@ public class WatchUtil {
+ 	 * @param watcher {@link Watcher}
+ 	 * @return {@link WatchMonitor}
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor createAll(URI uri, int maxDepth, Watcher watcher) {
+ 		return createAll(Paths.get(uri), maxDepth, watcher);
+ 	}
+@@ -297,6 +299,7 @@ public class WatchUtil {
+ 	 * @return {@link WatchMonitor}
+ 	 * @since 4.5.2
+ 	 */
++	@SuppressWarnings("pathtofile:argument") // false positive: the URI's scheme is not tracked; the path is only registered with the default file system's WatchService, and toFile() is not called on it
+ 	public static WatchMonitor createModify(URI uri, int maxDepth, Watcher watcher) {
+ 		return createModify(Paths.get(uri), maxDepth, watcher);
+ 	}
+diff --git a/hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java b/hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java
+index d50b3f2..d5634f8 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/util/ObjectUtil.java
+@@ -562,6 +562,7 @@ public class ObjectUtil {
+ 	 * @param obj 被克隆对象
+ 	 * @return 克隆后的对象
+ 	 */
++	@SuppressWarnings("pathtofile:return") // false positive: the type parameter T has nothing to do with paths
+ 	public static <T> T clone(T obj) {
+ 		T result = ArrayUtil.clone(obj);
+ 		if (null == result) {

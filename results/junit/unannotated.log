@@ -1,5 +1,5 @@
 == unit platform+jupiter
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java:189: warning: [type.arguments.not.inferred] Could not infer type arguments for Spliterators.spliteratorUnknownSize
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionUtils.java:189: warning: [pathtofile:type.arguments.not.inferred] Could not infer type arguments for Spliterators.spliteratorUnknownSize
 				.map(iterator -> spliteratorUnknownSize(iterator, ORDERED)) //
 				                                       ^
   unsatisfiable constraint: @MaybeToFileSupported Object <: capture#01 extends @MaybeToFileSupported Object
@@ -8,22 +8,22 @@ junit-platform-commons/src/main/java/org/junit/platform/commons/util/CollectionU
   inference type: java.util.Spliterator<T> <: @MaybeToFileSupported Spliterator<capture#01 extends @MaybeToFileSupported Object>
   inference type: java.util.Spliterator<T> -> @MaybeToFileSupported Spliterator<capture#01 extends @MaybeToFileSupported Object>
   From: Constraint between method call type and target type for method call:spliteratorUnknownSize(iterator, ORDERED)
-junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java:173: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.java:173: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 		private State newState = null;
 		              ^
-junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java:76: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ResourceLockAware.java:76: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 			private List<Class<?>> enclosingInstanceTypes;
 			                       ^
-junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java:77: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java:77: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 		private List<ResourceLocksProvider> providers;
 		                                    ^
-junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java:142: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
+junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java:142: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
 		private final ORDERER orderer;
 		                      ^
-junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java:144: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
+junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/discovery/AbstractOrderingVisitor.java:144: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
 		private final OrderingAction<PARENT, WRAPPER> orderingAction;
 		                                              ^
-junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java:117: warning: [type.arguments.not.inferred] Could not infer type arguments for Set.of
+junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ClasspathRootSelector.java:117: warning: [pathtofile:type.arguments.not.inferred] Could not infer type arguments for Set.of
 			return getFirstElement(DiscoverySelectors.selectClasspathRoots(Set.of(path)));
 			                                                                     ^
   unsatisfiable constraint: @MaybeToFileSupported Path <: @ToFileSupported Path
@@ -32,73 +32,73 @@ junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/Classpat
   inference type: java.util.Set<E> <: @MaybeToFileSupported Set<@ToFileSupported Path>
   inference type: java.util.Set<E> -> @MaybeToFileSupported Set<@ToFileSupported Path>
   From: Constraint between method call type and target type for method call:Set.of(path)
-junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java:39: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
+junit-platform-engine/src/main/java/org/junit/platform/engine/discovery/ModuleSelector.java:39: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
 	private final Module module;
 	                     ^
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:50: warning: [argument] incompatible argument for parameter path of FileSystemProvider.newFileSystem.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:50: warning: [pathtofile:argument] incompatible argument for parameter path of FileSystemProvider.newFileSystem.
 			var fileSystem = fileSystemProvider.newFileSystem(Path.of(uri));
 			                                                         ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:52: warning: [argument] incompatible argument for parameter path of CloseablePath constructor.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:52: warning: [pathtofile:argument] incompatible argument for parameter path of CloseablePath constructor.
 			return new CloseablePath(root, fileSystem);
 			                         ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:52: warning: [argument] incompatible argument for parameter delegate of CloseablePath constructor.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:52: warning: [pathtofile:argument] incompatible argument for parameter delegate of CloseablePath constructor.
 			return new CloseablePath(root, fileSystem);
 			                               ^
   found   : @MaybeToFileSupported FileSystem
   required: @ToFileSupported Closeable
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:54: warning: [argument] incompatible argument for parameter path of CloseablePath constructor.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:54: warning: [pathtofile:argument] incompatible argument for parameter path of CloseablePath constructor.
 		return new CloseablePath(Path.of(uri), NULL_CLOSEABLE);
 		                                ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:59: warning: [argument] incompatible argument for parameter path of FileSystemProvider.newFileSystem.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:59: warning: [pathtofile:argument] incompatible argument for parameter path of FileSystemProvider.newFileSystem.
 		var fileSystem = fileSystemProvider.newFileSystem(Path.of(jarUri.nestedUri));
 		                                                         ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:60: warning: [argument] incompatible argument for parameter path of CloseablePath constructor.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:60: warning: [pathtofile:argument] incompatible argument for parameter path of CloseablePath constructor.
 		return new CloseablePath(fileSystem.getPath(jarUri.entry), fileSystem);
 		                                           ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:60: warning: [argument] incompatible argument for parameter delegate of CloseablePath constructor.
+junit-platform-commons/src/main/java/org/junit/platform/commons/util/CloseablePath.java:60: warning: [pathtofile:argument] incompatible argument for parameter delegate of CloseablePath constructor.
 		return new CloseablePath(fileSystem.getPath(jarUri.entry), fileSystem);
 		                                                           ^
   found   : @MaybeToFileSupported FileSystem
   required: @ToFileSupported Closeable
-junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java:101: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherConfigurationParameters.java:101: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 		private ConfigurationParameters parentConfigurationParameters;
 		                                ^
-junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java:95: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java:95: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 		private TestSource source;
 		                   ^
-junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java:98: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
+junit-platform-engine/src/main/java/org/junit/platform/engine/DefaultDiscoveryIssue.java:98: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [public]
 		public Throwable cause;
 		                 ^
-junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java:63: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java:63: warning: [pathtofile:method.invocation] call to toFile() not allowed on the given receiver.
 				return FileSource.from(path.toFile(), FilePosition.fromQuery(uri.getQuery()).orElse(null));
 				                                  ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java:66: warning: [method.invocation] call to toFile() not allowed on the given receiver.
+junit-platform-engine/src/main/java/org/junit/platform/engine/support/descriptor/UriSource.java:66: warning: [pathtofile:method.invocation] call to toFile() not allowed on the given receiver.
 				return DirectorySource.from(path.toFile());
 				                                       ^
   found   : @MaybeToFileSupported Path
   required: @ToFileSupported Path
-junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java:205: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
+junit-platform-engine/src/main/java/org/junit/platform/engine/support/discovery/EngineDiscoveryRequestResolution.java:205: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
 		private final TestDescriptor parent;
 		                             ^
-junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java:601: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
+junit-platform-engine/src/main/java/org/junit/platform/engine/support/hierarchical/WorkerThreadPoolHierarchicalTestExecutorService.java:601: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private]
 			private List<WorkQueue.Entry> submittedChildren;
 			                              ^
-junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java:118: warning: [type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
+junit-platform-launcher/src/main/java/org/junit/platform/launcher/core/LauncherDiscoveryResult.java:118: warning: [pathtofile:type.anno.before.modifier] write type annotation @Nullable immediately before type, after modifiers [private, final]
 		private final Throwable cause;
 		                        ^
-junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java:32: warning: [type.argument.inference.crashed] Type argument inference crashed for Optional.flatMap
+junit-platform-suite-engine/src/main/java/org/junit/platform/suite/engine/SuiteAnnotationSupport.java:32: warning: [pathtofile:type.argument.inference.crashed] Type argument inference crashed for Optional.flatMap
 				.flatMap(annotationClass -> findAnnotation(element, annotationClass));
 				        ^
   error: An exception occurred:  False bound for: Constraint: ? extends @MaybeToFileSupported Annotation <= use of A from findAnnotation(element, annotationClass) Result: FALSE
