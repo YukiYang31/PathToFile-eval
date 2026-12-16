@@ -1,3 +1,38 @@
+diff --git a/src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java b/src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java
+index cdfd016..f4ecbb9 100644
+--- a/src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java
++++ b/src/main/java/com/android/tools/build/bundletool/androidtools/Aapt2Command.java
+@@ -20,6 +20,7 @@ import com.android.tools.build.bundletool.androidtools.CommandExecutor.CommandOp
+ import com.google.auto.value.AutoValue;
+ import com.google.common.collect.ImmutableList;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.time.Duration;
+ import java.util.Optional;
+ 
+@@ -31,11 +32,11 @@ public interface Aapt2Command {
+   void optimizeToSparseResourceTables(Path originalApk, Path outputApk);
+ 
+   /** Dumps the badging information of an .apk/.apex file, returning a String per line of out. */
+-  default ImmutableList<String> dumpBadging(Path apkPath) {
++  default ImmutableList<String> dumpBadging(@MaybeToFileSupported Path apkPath) {
+     throw new UnsupportedOperationException("Not implemented");
+   }
+ 
+-  static Aapt2Command createFromExecutablePath(Path aapt2Path) {
++  static Aapt2Command createFromExecutablePath(@MaybeToFileSupported Path aapt2Path) {
+     return new Aapt2Command() {
+       private final Duration timeoutMillis = Duration.ofMinutes(5);
+ 
+@@ -88,7 +89,7 @@ public interface Aapt2Command {
+       }
+ 
+       @Override
+-      public ImmutableList<String> dumpBadging(Path apkPath) {
++      public ImmutableList<String> dumpBadging(@MaybeToFileSupported Path apkPath) {
+         return new DefaultCommandExecutor()
+             .executeAndCapture(
+                 ImmutableList.of(aapt2Path.toString(), "dump", "badging", apkPath.toString()),
 diff --git a/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java b/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java
 index 478b17c..f682dc5 100644
 --- a/src/main/java/com/android/tools/build/bundletool/archive/ArchivedResourcesHelper.java
@@ -19,6 +54,870 @@ index 478b17c..f682dc5 100644
            resourceReader.listResourceFilesInFolder(
                ArchivedResourcesHelper.ARCHIVED_CLASSES_DEX_PATH_PREFIX);
        ImmutableList<Version> availableVersions =
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java
+index 680288c..53b9b25 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/AddTransparencyCommand.java
+@@ -51,6 +51,7 @@ import java.io.UncheckedIOException;
+ import java.nio.charset.Charset;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.security.cert.X509Certificate;
+ import java.security.interfaces.RSAPrivateKey;
+ import java.security.interfaces.RSAPublicKey;
+@@ -124,7 +125,7 @@ public abstract class AddTransparencyCommand {
+ 
+   public abstract Mode getMode();
+ 
+-  public abstract Path getBundlePath();
++  public abstract @MaybeToFileSupported Path getBundlePath();
+ 
+   public abstract Path getOutputPath();
+ 
+@@ -153,7 +154,7 @@ public abstract class AddTransparencyCommand {
+     public abstract Builder setMode(Mode mode);
+ 
+     /** Sets the path to the input bundle. Must have the extension ".aab". */
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     /**
+      * Sets the path to the output file. If the output file already exists, it can not be
+@@ -249,6 +250,7 @@ public abstract class AddTransparencyCommand {
+     return addTransparencyCommandBuilder.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   public void execute() {
+     validateCommonInputs();
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java
+index 49a9c9a..4772a0d 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildApksCommand.java
+@@ -103,6 +103,7 @@ import java.io.UncheckedIOException;
+ import java.nio.ByteOrder;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Collection;
+ import java.util.Map.Entry;
+ import java.util.Optional;
+@@ -236,7 +237,7 @@ public abstract class BuildApksCommand {
+   // Number embedded at the beginning of a zip file to indicate its file format.
+   private static final int ZIP_MAGIC = 0x04034b50;
+ 
+-  public abstract Path getBundlePath();
++  public abstract @MaybeToFileSupported Path getBundlePath();
+ 
+   public abstract Path getOutputFile();
+ 
+@@ -313,9 +314,9 @@ public abstract class BuildApksCommand {
+ 
+   public abstract boolean getInjectMinSdk();
+ 
+-  public abstract ImmutableSet<Path> getRuntimeEnabledSdkBundlePaths();
++  public abstract ImmutableSet<@MaybeToFileSupported Path> getRuntimeEnabledSdkBundlePaths();
+ 
+-  public abstract ImmutableSet<Path> getRuntimeEnabledSdkArchivePaths();
++  public abstract ImmutableSet<@MaybeToFileSupported Path> getRuntimeEnabledSdkArchivePaths();
+ 
+   public abstract Optional<LocalDeploymentRuntimeEnabledSdkConfig>
+       getLocalDeploymentRuntimeEnabledSdkConfig();
+@@ -357,7 +358,7 @@ public abstract class BuildApksCommand {
+   public abstract static class Builder {
+ 
+     /** Sets the path to the bundle. Must have the extension ".aab". */
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     /** Sets the output format. */
+     public abstract Builder setOutputFormat(OutputFormat outputFormat);
+@@ -578,7 +579,7 @@ public abstract class BuildApksCommand {
+      *
+      * <p>Can not be set together with {@link #setRuntimeEnabledSdkArchivePaths(ImmutableSet)}.
+      */
+-    public abstract Builder setRuntimeEnabledSdkBundlePaths(ImmutableSet<Path> sdkBundlePaths);
++    public abstract Builder setRuntimeEnabledSdkBundlePaths(ImmutableSet<@MaybeToFileSupported Path> sdkBundlePaths);
+ 
+     /**
+      * Provides paths to {@link SdkAsar}s for the runtime-enabled SDKs that the {@link AppBundle}
+@@ -586,7 +587,7 @@ public abstract class BuildApksCommand {
+      *
+      * <p>Can not be set together with {@link #setRuntimeEnabledSdkBundlePaths(ImmutableSet)}.
+      */
+-    public abstract Builder setRuntimeEnabledSdkArchivePaths(ImmutableSet<Path> sdkArchivePaths);
++    public abstract Builder setRuntimeEnabledSdkArchivePaths(ImmutableSet<@MaybeToFileSupported Path> sdkArchivePaths);
+ 
+     /**
+      * Options for overriding parts of runtime-enabled SDK dependency configuration of the app for
+@@ -805,6 +806,7 @@ public abstract class BuildApksCommand {
+     return fromFlags(flags, System.out, DEFAULT_PROVIDER, adbServer);
+   }
+ 
++  @SuppressWarnings("pathtofile:methodref.param") // false positive (2 warnings): an ImmutableSet<Path> is passed as an ImmutableSet<@MaybeToFileSupported Path>, which invariant generics do not allow
+   static BuildApksCommand fromFlags(
+       ParsedFlags flags,
+       PrintStream out,
+@@ -942,6 +944,7 @@ public abstract class BuildApksCommand {
+     return buildApksCommand.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   public Path execute() {
+     validateInput();
+ 
+@@ -1070,12 +1073,13 @@ public abstract class BuildApksCommand {
+         .collect(toImmutableMap(Entry::getKey, entry -> entry.getValue().getModule()));
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK archive paths with the public Builder.setRuntimeEnabledSdkArchivePaths, whose documentation does not restrict them to the default file system
+   private ImmutableMap<String, SdkAsar> getValidatedSdkAsarsByPackageName(
+       Closer closer, TempDirectory tempDir) throws IOException {
+     ImmutableListMultimap.Builder<String, SdkAsar> sdkArchivesPerPackageNameBuilder =
+         ImmutableListMultimap.builder();
+ 
+-    ImmutableList<Path> sdkArchivePaths = getRuntimeEnabledSdkArchivePaths().asList();
++    ImmutableList<@MaybeToFileSupported Path> sdkArchivePaths = getRuntimeEnabledSdkArchivePaths().asList();
+     for (int index = 0; index < sdkArchivePaths.size(); index++) {
+       ZipFile sdkArchiveZip = closer.register(new ZipFile(sdkArchivePaths.get(index).toFile()));
+ 
+@@ -1171,12 +1175,13 @@ public abstract class BuildApksCommand {
+             });
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK bundle paths with the public Builder.setRuntimeEnabledSdkBundlePaths, whose documentation does not restrict them to the default file system
+   private ImmutableMap<String, SdkBundle> getValidatedSdkBundlesByPackageName(
+       Closer closer, TempDirectory tempDir) throws IOException {
+     SdkBundleValidator sdkBundleValidator = SdkBundleValidator.create();
+     ImmutableListMultimap.Builder<String, SdkBundle> sdkBundlesPerPackageNameBuilder =
+         ImmutableListMultimap.builder();
+-    ImmutableList<Path> sdkBundlePaths = getRuntimeEnabledSdkBundlePaths().asList();
++    ImmutableList<@MaybeToFileSupported Path> sdkBundlePaths = getRuntimeEnabledSdkBundlePaths().asList();
+     for (int index = 0; index < sdkBundlePaths.size(); index++) {
+       Path sdkBundlePath = sdkBundlePaths.get(index);
+       ZipFile sdkBundleZip = closer.register(new ZipFile(sdkBundlePath.toFile()));
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java
+index c55e3c3..4a3bf89 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildBundleCommand.java
+@@ -56,6 +56,7 @@ import java.io.Reader;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.logging.Logger;
+ import java.util.zip.ZipException;
+@@ -81,7 +82,7 @@ public abstract class BuildBundleCommand {
+ 
+   public abstract boolean getOverwriteOutput();
+ 
+-  public abstract ImmutableList<Path> getModulesPaths();
++  public abstract ImmutableList<@MaybeToFileSupported Path> getModulesPaths();
+ 
+   /** Returns the bundle configuration. */
+   public abstract Optional<BundleConfig> getBundleConfig();
+@@ -106,7 +107,7 @@ public abstract class BuildBundleCommand {
+     /** Sets whether to write over the previous file if it already exists. */
+     public abstract Builder setOverwriteOutput(boolean overwriteOutput);
+ 
+-    public abstract Builder setModulesPaths(ImmutableList<Path> modulesPaths);
++    public abstract Builder setModulesPaths(ImmutableList<@MaybeToFileSupported Path> modulesPaths);
+ 
+     /**
+      * Sets the Bundle configuration.
+@@ -139,12 +140,13 @@ public abstract class BuildBundleCommand {
+      * @param fileName name of the file to be added to the metadata directory
+      * @param file path to file containing the data
+      */
+-    public Builder addMetadataFile(String metadataDirectory, String fileName, Path file) {
++    public Builder addMetadataFile(String metadataDirectory, String fileName, @MaybeToFileSupported Path file) {
+       addMetadataFileInternal(ZipPath.create(metadataDirectory).resolve(fileName), file);
+       return this;
+     }
+ 
+-    void addMetadataFileInternal(ZipPath metadataPath, Path file) {
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: file is a parameter of the public addMetadataFile(String, String, Path), whose documentation does not restrict it to the default file system
++    void addMetadataFileInternal(ZipPath metadataPath, @MaybeToFileSupported Path file) {
+       if (!Files.exists(file)) {
+         throw InvalidCommandException.builder()
+             .withInternalMessage("Metadata file '%s' does not exist.", file)
+@@ -162,7 +164,7 @@ public abstract class BuildBundleCommand {
+      * @param file plain text file that contains one Java class name per line using format
+      *     "com/example/MyClass.class"
+      */
+-    public Builder setMainDexListFile(Path file) {
++    public Builder setMainDexListFile(@MaybeToFileSupported Path file) {
+       return addMetadataFile(
+           BundleMetadata.BUNDLETOOL_NAMESPACE, BundleMetadata.MAIN_DEX_LIST_FILE_NAME, file);
+     }
+@@ -177,6 +179,7 @@ public abstract class BuildBundleCommand {
+     public abstract BuildBundleCommand build();
+   }
+ 
++  @SuppressWarnings("pathtofile:argument") // false positive: an ImmutableList<Path> is passed as an ImmutableList<@MaybeToFileSupported Path>, which invariant generics do not allow
+   public static BuildBundleCommand fromFlags(ParsedFlags flags) {
+     BuildBundleCommand.Builder builder =
+         builder()
+@@ -198,6 +201,7 @@ public abstract class BuildBundleCommand {
+     return builder.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the module paths with the public Builder.setModulesPaths, whose documentation does not restrict them to the default file system
+   public void execute() {
+     validateInput();
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java
+index 5d2a5d2..b7273ed 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksCommand.java
+@@ -51,6 +51,7 @@ import java.io.IOException;
+ import java.io.PrintStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.concurrent.Executors;
+ import java.util.zip.ZipException;
+@@ -94,9 +95,9 @@ public abstract class BuildSdkApksCommand {
+   private static final SystemEnvironmentProvider DEFAULT_PROVIDER =
+       new DefaultSystemEnvironmentProvider();
+ 
+-  abstract Optional<Path> getSdkBundlePath();
++  abstract Optional<@MaybeToFileSupported Path> getSdkBundlePath();
+ 
+-  abstract Optional<Path> getSdkArchivePath();
++  abstract Optional<@MaybeToFileSupported Path> getSdkArchivePath();
+ 
+   abstract int getVersionCode();
+ 
+@@ -143,10 +144,10 @@ public abstract class BuildSdkApksCommand {
+   @AutoValue.Builder
+   public abstract static class Builder {
+     /** Sets the path to the input SDK bundle. Must have the extension ".asb". */
+-    public abstract Builder setSdkBundlePath(Path sdkBundlePath);
++    public abstract Builder setSdkBundlePath(@MaybeToFileSupported Path sdkBundlePath);
+ 
+     /** Sets the path to the input SDK archive. Must have the extension ".asar". */
+-    public abstract Builder setSdkArchivePath(Path sdkArchivePath);
++    public abstract Builder setSdkArchivePath(@MaybeToFileSupported Path sdkArchivePath);
+ 
+     /** Sets the SDK version code */
+     public abstract Builder setVersionCode(int versionCode);
+@@ -307,6 +308,7 @@ public abstract class BuildSdkApksCommand {
+     return getOutputFile();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK bundle path with the public Builder.setSdkBundlePath(Path), whose documentation does not restrict it to the default file system
+   private void executeForSdkBundle() {
+     try (ZipFile bundleZip = new ZipFile(getSdkBundlePath().get().toFile());
+         TempDirectory tempDir = new TempDirectory(getClass().getSimpleName())) {
+@@ -335,6 +337,7 @@ public abstract class BuildSdkApksCommand {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK archive path with the public Builder.setSdkArchivePath(Path), whose documentation does not restrict it to the default file system
+   private void executeForSdkArchive() {
+     try (ZipFile sdkAsarZip = new ZipFile(getSdkArchivePath().get().toFile());
+         TempDirectory tempDir = new TempDirectory(getClass().getSimpleName())) {
+@@ -406,12 +409,12 @@ public abstract class BuildSdkApksCommand {
+     return MoreExecutors.listeningDecorator(Executors.newFixedThreadPool(maxThreads));
+   }
+ 
+-  private static void validateSdkBundlePath(Path sdkBundlePath) {
++  private static void validateSdkBundlePath(@MaybeToFileSupported Path sdkBundlePath) {
+     FilePreconditions.checkFileExistsAndReadable(sdkBundlePath);
+     FilePreconditions.checkFileHasExtension("ASB file", sdkBundlePath, ".asb");
+   }
+ 
+-  private static void validateSdkArchivePath(Path sdkArchivePath) {
++  private static void validateSdkArchivePath(@MaybeToFileSupported Path sdkArchivePath) {
+     FilePreconditions.checkFileExistsAndReadable(sdkArchivePath);
+     FilePreconditions.checkFileHasExtension("ASAR file", sdkArchivePath, ".asar");
+   }
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java
+index 34e42dd..a12320e 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkApksForAppCommand.java
+@@ -66,6 +66,7 @@ import java.io.Reader;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Objects;
+ import java.util.Optional;
+ import java.util.concurrent.Executors;
+@@ -108,9 +109,9 @@ public abstract class BuildSdkApksForAppCommand {
+   private static final SystemEnvironmentProvider DEFAULT_PROVIDER =
+       new DefaultSystemEnvironmentProvider();
+ 
+-  public abstract Optional<Path> getSdkBundlePath();
++  public abstract Optional<@MaybeToFileSupported Path> getSdkBundlePath();
+ 
+-  public abstract Optional<Path> getSdkArchivePath();
++  public abstract Optional<@MaybeToFileSupported Path> getSdkArchivePath();
+ 
+   public abstract SdkSplitPropertiesInheritedFromApp getInheritedAppProperties();
+ 
+@@ -147,10 +148,10 @@ public abstract class BuildSdkApksForAppCommand {
+   public abstract static class Builder {
+ 
+     /** Sets the path to the SDK bundle file. Must have the extension ".asb". */
+-    public abstract Builder setSdkBundlePath(Path sdkBundlePath);
++    public abstract Builder setSdkBundlePath(@MaybeToFileSupported Path sdkBundlePath);
+ 
+     /** Sets the path to the SDK archive file. Must have the extension ".asar". */
+-    public abstract Builder setSdkArchivePath(Path sdkArchivePath);
++    public abstract Builder setSdkArchivePath(@MaybeToFileSupported Path sdkArchivePath);
+ 
+     /** Sets the config containing app properties that the SDK split should inherit. */
+     public abstract Builder setInheritedAppProperties(
+@@ -409,6 +410,7 @@ public abstract class BuildSdkApksForAppCommand {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK bundle path with the public Builder.setSdkBundlePath(Path), whose documentation does not restrict it to the default file system
+   private void executeForSdkBundle() {
+     try (TempDirectory tempDir = new TempDirectory(getClass().getSimpleName());
+         ZipFile sdkBundleZip = new ZipFile(getSdkBundlePath().get().toFile())) {
+@@ -437,6 +439,7 @@ public abstract class BuildSdkApksForAppCommand {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK archive path with the public Builder.setSdkArchivePath(Path), whose documentation does not restrict it to the default file system
+   private void executeForSdkArchive() {
+     try (TempDirectory tempDir = new TempDirectory(getClass().getSimpleName());
+         ZipFile asarZip = new ZipFile(getSdkArchivePath().get().toFile())) {
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java
+index 1656866..2c5a0ee 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkAsarCommand.java
+@@ -34,6 +34,7 @@ import com.google.auto.value.AutoValue;
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.security.cert.X509Certificate;
+ import java.util.Optional;
+ import java.util.zip.ZipException;
+@@ -54,7 +55,7 @@ public abstract class BuildSdkAsarCommand {
+   /** Only used as a placeholder in parsing of SDK Bundles, not represented in output. */
+   private static final int PLACEHOLDER_VERSION_CODE = 1;
+ 
+-  abstract Path getSdkBundlePath();
++  abstract @MaybeToFileSupported Path getSdkBundlePath();
+ 
+   abstract Optional<X509Certificate> getApkSigningCertificate();
+ 
+@@ -71,7 +72,7 @@ public abstract class BuildSdkAsarCommand {
+   @AutoValue.Builder
+   public abstract static class Builder {
+     /** Sets the path to the input SDK bundle. Must have the extension ".asb". */
+-    public abstract Builder setSdkBundlePath(Path sdkBundlePath);
++    public abstract Builder setSdkBundlePath(@MaybeToFileSupported Path sdkBundlePath);
+ 
+     /** Sets the APK signing certificate */
+     public abstract Builder setApkSigningCertificate(X509Certificate certificate);
+@@ -108,6 +109,7 @@ public abstract class BuildSdkAsarCommand {
+     return sdkAsarCommandBuilder.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the SDK bundle path with the public Builder.setSdkBundlePath(Path), whose documentation does not restrict it to the default file system
+   public Path execute() {
+     validateInput();
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java
+index 2d43eaa..f86489e 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/BuildSdkBundleCommand.java
+@@ -62,6 +62,7 @@ import java.io.Reader;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.logging.Logger;
+ import java.util.zip.ZipException;
+@@ -89,13 +90,13 @@ public abstract class BuildSdkBundleCommand {
+ 
+   public abstract boolean getOverwriteOutput();
+ 
+-  public abstract ImmutableList<Path> getModulesPaths();
++  public abstract ImmutableList<@MaybeToFileSupported Path> getModulesPaths();
+ 
+   public abstract Optional<SdkBundleConfig> getSdkBundleConfig();
+ 
+   public abstract SdkModulesConfig getSdkModulesConfig();
+ 
+-  public abstract Optional<Path> getSdkInterfaceDescriptors();
++  public abstract Optional<@MaybeToFileSupported Path> getSdkInterfaceDescriptors();
+ 
+   public abstract BundleMetadata getBundleMetadata();
+ 
+@@ -112,7 +113,7 @@ public abstract class BuildSdkBundleCommand {
+     /** Sets whether to write over the previous file if it already exists. */
+     public abstract Builder setOverwriteOutput(boolean overwriteOutput);
+ 
+-    public abstract Builder setModulesPaths(ImmutableList<Path> modulesPaths);
++    public abstract Builder setModulesPaths(ImmutableList<@MaybeToFileSupported Path> modulesPaths);
+ 
+     /**
+      * Sets the SDK Bundle configuration.
+@@ -134,7 +135,7 @@ public abstract class BuildSdkBundleCommand {
+       return setSdkModulesConfig(parseSdkModulesConfigJson(sdkModulesConfigFile));
+     }
+ 
+-    public abstract Builder setSdkInterfaceDescriptors(Path sdkInterfaceDescriptors);
++    public abstract Builder setSdkInterfaceDescriptors(@MaybeToFileSupported Path sdkInterfaceDescriptors);
+ 
+     abstract BundleMetadata.Builder bundleMetadataBuilder();
+ 
+@@ -151,12 +152,13 @@ public abstract class BuildSdkBundleCommand {
+      * @param fileName name of the file to be added to the metadata directory
+      * @param file path to file containing the data
+      */
+-    public Builder addMetadataFile(String metadataDirectory, String fileName, Path file) {
++    public Builder addMetadataFile(String metadataDirectory, String fileName, @MaybeToFileSupported Path file) {
+       addMetadataFileInternal(ZipPath.create(metadataDirectory).resolve(fileName), file);
+       return this;
+     }
+ 
+-    void addMetadataFileInternal(ZipPath metadataPath, Path file) {
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: file is a parameter of the public addMetadataFile(String, String, Path), whose documentation does not restrict it to the default file system
++    void addMetadataFileInternal(ZipPath metadataPath, @MaybeToFileSupported Path file) {
+       if (!Files.exists(file)) {
+         throw InvalidCommandException.builder()
+             .withInternalMessage("Metadata file '%s' does not exist.", file)
+@@ -168,6 +170,7 @@ public abstract class BuildSdkBundleCommand {
+     public abstract BuildSdkBundleCommand build();
+   }
+ 
++  @SuppressWarnings("pathtofile:argument") // false positive: an ImmutableList<Path> is passed as an ImmutableList<@MaybeToFileSupported Path>, which invariant generics do not allow
+   public static BuildSdkBundleCommand fromFlags(ParsedFlags flags) {
+     BuildSdkBundleCommand.Builder builder =
+         builder()
+@@ -188,6 +191,7 @@ public abstract class BuildSdkBundleCommand {
+     return builder.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive (2 warnings): a client sets the module paths and the SDK interface descriptors with the public Builder.setModulesPaths and Builder.setSdkInterfaceDescriptors(Path), whose documentation does not restrict them to the default file system
+   public void execute() {
+     validateInput();
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java
+index bc77399..e04f1fd 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/CheckTransparencyCommand.java
+@@ -40,6 +40,7 @@ import com.google.common.base.Ascii;
+ import com.google.common.base.Preconditions;
+ import java.io.PrintStream;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.security.cert.X509Certificate;
+ import java.util.Optional;
+ 
+@@ -94,7 +95,7 @@ public abstract class CheckTransparencyCommand {
+ 
+   public abstract Optional<AdbServer> getAdbServer();
+ 
+-  public abstract Optional<Path> getBundlePath();
++  public abstract Optional<@MaybeToFileSupported Path> getBundlePath();
+ 
+   public abstract Optional<Path> getApkZipPath();
+ 
+@@ -121,7 +122,7 @@ public abstract class CheckTransparencyCommand {
+     public abstract Builder setPackageName(String packageName);
+ 
+     /** Sets the path to the input bundle. Must have the extension ".aab". */
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     /** Sets the path to the .zip archive of device-specific APK files. */
+     public abstract Builder setApkZipPath(Path apkZipPath);
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java
+index e6e3718..2957a8c 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/DumpCommand.java
+@@ -30,6 +30,7 @@ import com.google.auto.value.AutoValue;
+ import com.google.common.collect.ImmutableMap;
+ import java.io.PrintStream;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Arrays;
+ import java.util.Optional;
+ import java.util.function.Predicate;
+@@ -51,7 +52,7 @@ public abstract class DumpCommand {
+   private static final Pattern RESOURCE_NAME_PATTERN =
+       Pattern.compile("(?<type>[^/]+)/(?<name>[^/]+)");
+ 
+-  public abstract Path getBundlePath();
++  public abstract @MaybeToFileSupported Path getBundlePath();
+ 
+   public abstract PrintStream getOutputStream();
+ 
+@@ -75,7 +76,7 @@ public abstract class DumpCommand {
+   @AutoValue.Builder
+   public abstract static class Builder {
+     /** Sets the path to the bundle. */
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     /** Sets the output stream where the dump should be printed. */
+     public abstract Builder setOutputStream(PrintStream outputStream);
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java b/src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java
+index 4c96e56..846e248 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/DumpManager.java
+@@ -35,6 +35,7 @@ import java.io.OutputStream;
+ import java.io.PrintStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.function.Predicate;
+ import java.util.zip.ZipFile;
+@@ -42,9 +43,9 @@ import java.util.zip.ZipFile;
+ final class DumpManager {
+ 
+   private final PrintStream printStream;
+-  private final Path bundlePath;
++  private final @MaybeToFileSupported Path bundlePath;
+ 
+-  DumpManager(OutputStream outputStream, Path bundlePath) {
++  DumpManager(OutputStream outputStream, @MaybeToFileSupported Path bundlePath) {
+     this.printStream = new PrintStream(outputStream);
+     this.bundlePath = bundlePath;
+   }
+@@ -61,6 +62,7 @@ final class DumpManager {
+     DumpManagerUtils.printManifest(manifestProto, xPathExpression, printStream);
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public DumpCommand.Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   void printResources(Predicate<ResourceTableEntry> resourcePredicate, boolean printValues) {
+     ImmutableList<ResourceTable> resourceTables;
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+@@ -77,6 +79,7 @@ final class DumpManager {
+     DumpManagerUtils.printResources(resourcePredicate, printValues, resourceTables, printStream);
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public DumpCommand.Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   void printBundleConfig() {
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+       BundleConfig bundleConfig =
+@@ -88,6 +91,7 @@ final class DumpManager {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public DumpCommand.Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   void printRuntimeEnabledSdkConfig() {
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+       AppBundle appBundle = AppBundle.buildFromZip(zipFile);
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java b/src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java
+index 81351ea..43bdf47 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/DumpManagerUtils.java
+@@ -42,6 +42,7 @@ import java.io.InputStream;
+ import java.io.PrintStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.function.Predicate;
+ import java.util.zip.ZipEntry;
+@@ -139,8 +140,9 @@ public final class DumpManagerUtils {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: bundlePath is a parameter of this public method, which has no documentation that restricts it to the default file system
+   public static <T> T extractAndParseFromSdkBundle(
+-      Path bundlePath, ZipPath filePath, ProtoParser<T> protoParser) {
++      @MaybeToFileSupported Path bundlePath, ZipPath filePath, ProtoParser<T> protoParser) {
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+       ZipEntry modulesFile = zipFile.getEntry("modules.resm");
+       ZipInputStream zipInputStream = new ZipInputStream(zipFile.getInputStream(modulesFile));
+@@ -155,8 +157,9 @@ public final class DumpManagerUtils {
+     }
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: bundlePath is a parameter of this public method, which has no documentation that restricts it to the default file system
+   public static <T> T extractAndParseFromAppBundle(
+-      Path bundlePath, ZipPath filePath, ProtoParser<T> protoParser) {
++      @MaybeToFileSupported Path bundlePath, ZipPath filePath, ProtoParser<T> protoParser) {
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+       return extractAndParse(zipFile, filePath, protoParser);
+     } catch (ZipException e) {
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java
+index d71750f..a4f6f43 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleCommand.java
+@@ -29,6 +29,7 @@ import com.google.auto.value.AutoValue;
+ import com.google.common.collect.ImmutableMap;
+ import java.io.PrintStream;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Arrays;
+ import java.util.Optional;
+ import java.util.function.Predicate;
+@@ -49,7 +50,7 @@ public abstract class DumpSdkBundleCommand {
+   private static final Pattern RESOURCE_NAME_PATTERN =
+       Pattern.compile("(?<type>[^/]+)/(?<name>[^/]+)");
+ 
+-  public abstract Path getBundlePath();
++  public abstract @MaybeToFileSupported Path getBundlePath();
+ 
+   public abstract PrintStream getOutputStream();
+ 
+@@ -71,7 +72,7 @@ public abstract class DumpSdkBundleCommand {
+   @AutoValue.Builder
+   public abstract static class Builder {
+     /** Sets the path to the bundle. */
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     /** Sets the output stream where the dump should be printed. */
+     public abstract Builder setOutputStream(PrintStream outputStream);
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java b/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java
+index c0f5534..1024696 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleManager.java
+@@ -32,6 +32,7 @@ import java.io.OutputStream;
+ import java.io.PrintStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.function.Predicate;
+ import java.util.zip.ZipEntry;
+@@ -41,9 +42,9 @@ import java.util.zip.ZipInputStream;
+ final class DumpSdkBundleManager {
+ 
+   private final PrintStream printStream;
+-  private final Path bundlePath;
++  private final @MaybeToFileSupported Path bundlePath;
+ 
+-  DumpSdkBundleManager(OutputStream outputStream, Path bundlePath) {
++  DumpSdkBundleManager(OutputStream outputStream, @MaybeToFileSupported Path bundlePath) {
+     this.printStream = new PrintStream(outputStream);
+     this.bundlePath = bundlePath;
+   }
+@@ -61,6 +62,7 @@ final class DumpSdkBundleManager {
+     DumpManagerUtils.printManifest(manifestProto, xPathExpression, printStream);
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public DumpSdkBundleCommand.Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   void printResources(Predicate<ResourceTableEntry> resourcePredicate, boolean printValues) {
+     ImmutableList<ResourceTable> resourceTables;
+     try (ZipFile zipFile = new ZipFile(bundlePath.toFile())) {
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java
+index d7e45e0..437cb9c 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java
+@@ -65,6 +65,7 @@ import java.io.PrintStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.logging.Logger;
+ import java.util.stream.Stream;
+@@ -89,7 +90,7 @@ public abstract class ExtractApksCommand {
+   private static final Flag<Boolean> INSTANT_FLAG = Flag.booleanFlag("instant");
+   private static final Flag<Boolean> INCLUDE_METADATA_FLAG = Flag.booleanFlag("include-metadata");
+ 
+-  public abstract Path getApksArchivePath();
++  public abstract @MaybeToFileSupported Path getApksArchivePath();
+ 
+   public abstract DeviceSpec getDeviceSpec();
+ 
+@@ -115,7 +116,7 @@ public abstract class ExtractApksCommand {
+   /** Builder for the {@link ExtractApksCommand}. */
+   @AutoValue.Builder
+   public abstract static class Builder {
+-    public abstract Builder setApksArchivePath(Path apksArchivePath);
++    public abstract Builder setApksArchivePath(@MaybeToFileSupported Path apksArchivePath);
+ 
+     public abstract Builder setDeviceSpec(DeviceSpec deviceSpec);
+ 
+@@ -196,12 +197,12 @@ public abstract class ExtractApksCommand {
+     return command.build();
+   }
+ 
+-  public ImmutableList<Path> execute() {
++  public ImmutableList<@MaybeToFileSupported Path> execute() {
+     return execute(System.out);
+   }
+ 
+   @VisibleForTesting
+-  ImmutableList<Path> execute(PrintStream output) {
++  ImmutableList<@MaybeToFileSupported Path> execute(PrintStream output) {
+     validateInput();
+ 
+     BuildApksResult toc = ResultUtils.readTableOfContents(getApksArchivePath());
+@@ -284,7 +285,8 @@ public abstract class ExtractApksCommand {
+     }
+   }
+ 
+-  private ImmutableList<Path> extractMatchedApksFromApksArchive(
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the archive path with the public Builder.setApksArchivePath(Path), whose documentation does not restrict it to the default file system
++  private ImmutableList<@MaybeToFileSupported Path> extractMatchedApksFromApksArchive(
+       ImmutableList<GeneratedApk> generatedApks, BuildApksResult toc) {
+     Path outputDirectoryPath =
+         getOutputDirectory().orElseGet(ExtractApksCommand::createTempDirectory);
+@@ -298,7 +300,7 @@ public abstract class ExtractApksCommand {
+               }
+             });
+ 
+-    ImmutableList.Builder<Path> builder = ImmutableList.builder();
++    ImmutableList.Builder<@MaybeToFileSupported Path> builder = ImmutableList.builder();
+     try (ZipFile apksArchive = new ZipFile(getApksArchivePath().toFile())) {
+       for (GeneratedApk matchedApk : generatedApks) {
+         ZipEntry entry = apksArchive.getEntry(matchedApk.getPath().toString());
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java
+index 506f941..37a99dd 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/InstallApksCommand.java
+@@ -55,6 +55,7 @@ import com.google.protobuf.StringValue;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.time.Duration;
+ import java.util.Optional;
+ 
+@@ -212,10 +213,10 @@ public abstract class InstallApksCommand {
+             deviceSpec.toBuilder().setCountrySet(StringValue.of(getCountrySet().get())).build();
+       }
+ 
+-      final ImmutableList<Path> apksToInstall =
++      final ImmutableList<@MaybeToFileSupported Path> apksToInstall =
+           getApksToInstall(toc, deviceSpec, tempDirectory.getPath());
+-      final ImmutableList<Path> filesToPush =
+-          ImmutableList.<Path>builder()
++      final ImmutableList<@MaybeToFileSupported Path> filesToPush =
++          ImmutableList.<@MaybeToFileSupported Path>builder()
+               .addAll(getApksToPushToStorage(toc, deviceSpec, tempDirectory.getPath()))
+               .addAll(getAdditionalLocalTestingFiles().orElse(ImmutableList.of()))
+               .build();
+@@ -269,7 +270,7 @@ public abstract class InstallApksCommand {
+   }
+ 
+   /** Extracts the apks that will be installed. */
+-  private ImmutableList<Path> getApksToInstall(
++  private ImmutableList<@MaybeToFileSupported Path> getApksToInstall(
+       BuildApksResult toc, DeviceSpec deviceSpec, Path output) {
+     ExtractApksCommand.Builder extractApksCommand =
+         ExtractApksCommand.builder()
+@@ -303,7 +304,7 @@ public abstract class InstallApksCommand {
+    *   <li>All language splits.
+    * </ul>
+    */
+-  private ImmutableList<Path> getApksToPushToStorage(
++  private ImmutableList<@MaybeToFileSupported Path> getApksToPushToStorage(
+       BuildApksResult toc, DeviceSpec deviceSpec, Path output) {
+     if (!toc.getLocalTestingInfo().getEnabled()) {
+       return ImmutableList.of();
+@@ -340,7 +341,7 @@ public abstract class InstallApksCommand {
+         .collect(toImmutableList());
+   }
+ 
+-  private void pushFiles(ImmutableList<Path> files, BuildApksResult toc, AdbRunner adbRunner) {
++  private void pushFiles(ImmutableList<@MaybeToFileSupported Path> files, BuildApksResult toc, AdbRunner adbRunner) {
+     String packageName = toc.getPackageName();
+     if (packageName.isEmpty()) {
+       throw CommandExecutionException.builder()
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java
+index 38a6ad3..9803aa9 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java
+@@ -70,6 +70,7 @@ import java.io.OutputStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.time.Duration;
+ import java.util.Collections;
+ import java.util.Locale;
+@@ -426,7 +427,7 @@ public abstract class InstallMultiApksCommand {
+               .setDeviceSpec(deviceSpec)
+               .setOutputDirectory(output);
+ 
+-      ImmutableList<Path> extractedPaths =
++      ImmutableList<@MaybeToFileSupported Path> extractedPaths =
+           fixExtension(
+               extractApksCommand.build().execute(),
+               installedPackage.map(InstalledPackageInfo::isApex).orElse(false));
+@@ -448,12 +449,12 @@ public abstract class InstallMultiApksCommand {
+     }
+   }
+ 
+-  private static ImmutableList<Path> fixExtension(
+-      ImmutableList<Path> extractedPaths, boolean isApex) throws IOException {
++  private static ImmutableList<@MaybeToFileSupported Path> fixExtension(
++      ImmutableList<@MaybeToFileSupported Path> extractedPaths, boolean isApex) throws IOException {
+     if (!isApex) {
+       return extractedPaths;
+     }
+-    ImmutableList.Builder<Path> newPaths = ImmutableList.builder();
++    ImmutableList.Builder<@MaybeToFileSupported Path> newPaths = ImmutableList.builder();
+     for (Path path : extractedPaths) {
+       Path withApexExtension =
+           path.resolveSibling(
+@@ -674,12 +675,13 @@ public abstract class InstallMultiApksCommand {
+   @AutoValue
+   abstract static class PackagePathVersion {
+ 
+-    public static PackagePathVersion create(Path path, String packageName, long versionCode) {
++    @SuppressWarnings("pathtofile:argument") // false positive: the constructor belongs to the class that AutoValue generates, which is read from the released jar and has no annotations
++    public static PackagePathVersion create(@MaybeToFileSupported Path path, String packageName, long versionCode) {
+       return new AutoValue_InstallMultiApksCommand_PackagePathVersion(
+           path, packageName, versionCode);
+     }
+ 
+-    public abstract Path getPath();
++    public abstract @MaybeToFileSupported Path getPath();
+ 
+     public abstract String getPackageName();
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java b/src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java
+index c75b7cd..3cb9748 100644
+--- a/src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java
++++ b/src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java
+@@ -32,6 +32,7 @@ import com.google.auto.value.AutoValue;
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Map.Entry;
+ import java.util.zip.ZipFile;
+ 
+@@ -42,7 +43,7 @@ public abstract class ValidateBundleCommand {
+   public static final String COMMAND_NAME = "validate";
+   private static final Flag<Path> BUNDLE_FLAG = Flag.path("bundle");
+ 
+-  public abstract Path getBundlePath();
++  public abstract @MaybeToFileSupported Path getBundlePath();
+ 
+   public abstract boolean getPrintOutput();
+ 
+@@ -53,7 +54,7 @@ public abstract class ValidateBundleCommand {
+   /** Builder for {@link ValidateBundleCommand}. */
+   @AutoValue.Builder
+   public abstract static class Builder {
+-    public abstract Builder setBundlePath(Path bundlePath);
++    public abstract Builder setBundlePath(@MaybeToFileSupported Path bundlePath);
+ 
+     public abstract Builder setPrintOutput(boolean printOutput);
+ 
+@@ -69,6 +70,7 @@ public abstract class ValidateBundleCommand {
+     return builder.build();
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   public void execute() throws CommandExecutionException {
+     validateInput();
+ 
 diff --git a/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java b/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java
 index 64dca46..57dd5ff 100644
 --- a/src/main/java/com/android/tools/build/bundletool/device/ApkMatcher.java
@@ -31,6 +930,93 @@ index 64dca46..57dd5ff 100644
    private void checkCompatibleWithApkTargeting(ApkTargeting apkTargeting) {
      apkMatchers.forEach(matcher -> checkCompatibleWithApkTargetingHelper(matcher, apkTargeting));
    }
+diff --git a/src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java b/src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java
+index 0f16a47..167dda6 100644
+--- a/src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java
++++ b/src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java
+@@ -45,6 +45,7 @@ import java.io.File;
+ import java.io.IOException;
+ import java.io.PrintStream;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.nio.file.Paths;
+ import java.time.Clock;
+ import java.time.Duration;
+@@ -174,7 +175,8 @@ public class DdmlibDevice extends Device {
+   }
+ 
+   @Override
+-  public void installApks(ImmutableList<Path> apks, InstallOptions installOptions) {
++  @SuppressWarnings("pathtofile:type.arguments.not.inferred") // true positive: apks is a parameter of this public method, which has no documentation that restricts the paths to the default file system; the method reference Path::toFile is applied to each of them
++  public void installApks(ImmutableList<@MaybeToFileSupported Path> apks, InstallOptions installOptions) {
+     ImmutableList<File> apkFiles = apks.stream().map(Path::toFile).collect(toImmutableList());
+     ImmutableList.Builder<String> extraArgs = ImmutableList.builder();
+     if (installOptions.getAllowDowngrade()) {
+@@ -212,7 +214,7 @@ public class DdmlibDevice extends Device {
+   }
+ 
+   @Override
+-  public void push(ImmutableList<Path> files, PushOptions pushOptions) {
++  public void push(ImmutableList<@MaybeToFileSupported Path> files, PushOptions pushOptions) {
+     String splitsPath = pushOptions.getDestinationPath();
+     checkArgument(!splitsPath.isEmpty(), "Splits path cannot be empty.");
+ 
+@@ -261,7 +263,7 @@ public class DdmlibDevice extends Device {
+   }
+ 
+   private void pushFiles(
+-      RemoteCommandExecutor executor, String splitsPath, ImmutableList<Path> files)
++      RemoteCommandExecutor executor, String splitsPath, ImmutableList<@MaybeToFileSupported Path> files)
+       throws IOException,
+           SyncException,
+           TimeoutException,
+@@ -283,7 +285,8 @@ public class DdmlibDevice extends Device {
+     }
+   }
+ 
+-  private void pushFilesToLocation(String splitsPath, ImmutableList<Path> files)
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: files is the parameter of the public push(ImmutableList<Path>, PushOptions), which has no documentation that restricts the paths to the default file system
++  private void pushFilesToLocation(String splitsPath, ImmutableList<@MaybeToFileSupported Path> files)
+       throws IOException, SyncException, TimeoutException, AdbCommandRejectedException {
+     for (Path path : files) {
+       device.pushFile(
+@@ -295,7 +298,8 @@ public class DdmlibDevice extends Device {
+   }
+ 
+   @Override
+-  public Path syncPackageToDevice(Path localFilePath)
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: localFilePath is a parameter of this public method, which has no documentation that restricts it to the default file system
++  public Path syncPackageToDevice(@MaybeToFileSupported Path localFilePath)
+       throws TimeoutException, AdbCommandRejectedException, SyncException, IOException {
+     return Paths.get(device.syncPackageToDevice(localFilePath.toFile().getAbsolutePath()));
+   }
+diff --git a/src/main/java/com/android/tools/build/bundletool/device/Device.java b/src/main/java/com/android/tools/build/bundletool/device/Device.java
+index 06e0248..3c8e6cf 100644
+--- a/src/main/java/com/android/tools/build/bundletool/device/Device.java
++++ b/src/main/java/com/android/tools/build/bundletool/device/Device.java
+@@ -28,6 +28,7 @@ import com.google.common.collect.ImmutableList;
+ import com.google.errorprone.annotations.Immutable;
+ import java.io.IOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.time.Duration;
+ import java.util.Optional;
+ import java.util.concurrent.TimeUnit;
+@@ -62,11 +63,11 @@ public abstract class Device {
+       throws TimeoutException, AdbCommandRejectedException, ShellCommandUnresponsiveException,
+           IOException;
+ 
+-  public abstract void installApks(ImmutableList<Path> apks, InstallOptions installOptions);
++  public abstract void installApks(ImmutableList<@MaybeToFileSupported Path> apks, InstallOptions installOptions);
+ 
+-  public abstract void push(ImmutableList<Path> files, PushOptions installOptions);
++  public abstract void push(ImmutableList<@MaybeToFileSupported Path> files, PushOptions installOptions);
+ 
+-  public abstract Path syncPackageToDevice(Path localFilePath)
++  public abstract Path syncPackageToDevice(@MaybeToFileSupported Path localFilePath)
+       throws TimeoutException, AdbCommandRejectedException, SyncException, IOException;
+ 
+   public abstract void removeRemotePath(
 diff --git a/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java b/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java
 index bb45215..98b2229 100644
 --- a/src/main/java/com/android/tools/build/bundletool/device/VariantMatcher.java
@@ -87,8 +1073,148 @@ index 17ed3a1..e197d90 100644
        return stream.collect(toImmutableList());
      }
    }
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java b/src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java
+index 1195a02..3d50a81 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/SdkAsar.java
+@@ -36,6 +36,7 @@ import java.io.File;
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+@@ -49,7 +50,8 @@ public abstract class SdkAsar {
+ 
+   public static final String SDK_METADATA_FILE_NAME = "SdkMetadata.pb";
+ 
+-  public static SdkAsar buildFromZip(ZipFile asar, ZipFile modulesFile, Path modulesFilePath) {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: modulesFilePath is a parameter of this public method, which has no documentation that restricts it to the default file system
++  public static SdkAsar buildFromZip(ZipFile asar, ZipFile modulesFile, @MaybeToFileSupported Path modulesFilePath) {
+     SdkModulesConfig sdkModulesConfig = readSdkModulesConfig(modulesFile);
+     BundleModule sdkModule =
+         Iterables.getOnlyElement(
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java
+index 8709bcb..84fd796 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/ApkSizeUtils.java
+@@ -26,6 +26,7 @@ import com.google.common.collect.ImmutableMap;
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+ 
+@@ -37,7 +38,7 @@ public class ApkSizeUtils {
+    * provided.
+    */
+   public static ImmutableMap<String, Long> getVariantCompressedSizeByApkPaths(
+-      ImmutableList<Variant> variants, Path apksArchive) {
++      ImmutableList<Variant> variants, @MaybeToFileSupported Path apksArchive) {
+     ImmutableList<String> apkPaths =
+         variants.stream()
+             .flatMap(variant -> variant.getApkSetList().stream())
+@@ -48,8 +49,9 @@ public class ApkSizeUtils {
+     return getCompressedSizeByApkPaths(apkPaths, apksArchive);
+   }
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: apksArchive is a parameter of this public method, which has no documentation that restricts it to the default file system
+   public static ImmutableMap<String, Long> getCompressedSizeByApkPaths(
+-      ImmutableList<String> apkPaths, Path apksArchive) {
++      ImmutableList<String> apkPaths, @MaybeToFileSupported Path apksArchive) {
+     ImmutableMap.Builder<String, Long> sizeByApkPath = ImmutableMap.builder();
+     try (ZipFile apksZip = new ZipFile(apksArchive.toFile())) {
+       for (String apkPath : apkPaths) {
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java b/src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java
+index 19bf72b..f258420 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/BundleParser.java
+@@ -43,6 +43,7 @@ import java.io.InputStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.nio.file.Paths;
+ import java.util.Collection;
+ import java.util.Enumeration;
+@@ -296,7 +297,8 @@ public class BundleParser {
+    *   <li>Returns the {@code ZipFile} that has been written to the {@code Path}.
+    * </ol>
+    */
+-  public static ZipFile getModulesZip(ZipFile bundleZip, Path modulesPath) throws IOException {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: modulesPath is a parameter of this public method, whose documentation does not restrict it to the default file system
++  public static ZipFile getModulesZip(ZipFile bundleZip, @MaybeToFileSupported Path modulesPath) throws IOException {
+     ZipEntry modulesEntry = bundleZip.getEntry(SDK_MODULES_FILE_NAME);
+     try (InputStream modulesInputStream = bundleZip.getInputStream(modulesEntry)) {
+       Files.copy(modulesInputStream, modulesPath);
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/GZipUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/GZipUtils.java
+index aeec345..90aa64b 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/GZipUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/GZipUtils.java
+@@ -32,7 +32,8 @@ import javax.annotation.WillNotClose;
+ public final class GZipUtils {
+ 
+   /** Calculates the GZip compressed size in bytes of the target {@code file}. */
+-  public static long calculateGzipCompressedSize(Path file) throws IOException {
++  @SuppressWarnings("pathtofile:argument") // false positive: Guava's MoreFiles.asByteSource is not annotated; its bytecode does not call toFile()
++  public static long calculateGzipCompressedSize(@org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path file) throws IOException {
+     return calculateGzipCompressedSize(MoreFiles.asByteSource(file));
+   }
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java
+index eeef871..5c32293 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/ResultUtils.java
+@@ -39,6 +39,7 @@ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.List;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+@@ -46,7 +47,7 @@ import java.util.zip.ZipFile;
+ /** Utility class for result objects returned by bundletool commands. */
+ public final class ResultUtils {
+ 
+-  public static BuildApksResult readTableOfContents(Path apksPath) {
++  public static BuildApksResult readTableOfContents(@MaybeToFileSupported Path apksPath) {
+     try {
+       ensureSingleToc(apksPath);
+       BuildApksResult result =
+@@ -60,7 +61,8 @@ public final class ResultUtils {
+     }
+   }
+ 
+-  private static BuildApksResult readTableOfContentFromApksArchive(Path apksArchivePath)
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: apksArchivePath is the parameter of the public readTableOfContents(Path), which has no documentation that restricts it to the default file system
++  private static BuildApksResult readTableOfContentFromApksArchive(@MaybeToFileSupported Path apksArchivePath)
+       throws IOException {
+     try (ZipFile apksArchive = new ZipFile(apksArchivePath.toFile())) {
+       boolean tocJsonExists = apksArchive.getEntry(TABLE_OF_CONTENTS_JSON_FILE) != null;
+@@ -72,7 +74,7 @@ public final class ResultUtils {
+     }
+   }
+ 
+-  private static BuildApksResult readTableOfContentFromApksDirectory(Path apksDirectoryPath)
++  private static BuildApksResult readTableOfContentFromApksDirectory(@MaybeToFileSupported Path apksDirectoryPath)
+       throws IOException {
+     boolean tocJsonExists = Files.exists(apksDirectoryPath.resolve(TABLE_OF_CONTENTS_JSON_FILE));
+     byte[] tocBytes =
+@@ -108,7 +110,8 @@ public final class ResultUtils {
+   }
+ 
+   /* Ensures that an apks folder or zip has only one toc. */
+-  private static void ensureSingleToc(Path file) throws IOException {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: file is the parameter of the public readTableOfContents(Path), which has no documentation that restricts it to the default file system
++  private static void ensureSingleToc(@MaybeToFileSupported Path file) throws IOException {
+     if (Files.isDirectory(file)) {
+       if (Files.exists(file.resolve(TABLE_OF_CONTENTS_FILE))
+           && Files.exists(file.resolve(TABLE_OF_CONTENTS_JSON_FILE))) {
 diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
-index 4d4114b..8a72e0b 100644
+index 4d4114b..c67aa54 100644
 --- a/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
 +++ b/src/main/java/com/android/tools/build/bundletool/model/utils/SdkToolsLocator.java
 @@ -41,6 +41,7 @@ import java.util.NoSuchElementException;
@@ -99,15 +1225,50 @@ index 4d4114b..8a72e0b 100644
  
  /** Helper to locate various tools in the SDK dir. */
  public final class SdkToolsLocator {
-@@ -72,6 +73,7 @@ public final class SdkToolsLocator {
+@@ -50,7 +51,7 @@ public final class SdkToolsLocator {
+ 
+   private static final String ADB_PATH_GLOB = "glob:**/{adb,adb.exe}";
+   private static final String ADB_SDK_GLOB = "glob:**/platform-tools/{adb,adb.exe}";
+-  private static final BiPredicate<Path, BasicFileAttributes> AAPT2_MATCHER =
++  private static final BiPredicate<@MaybeToFileSupported Path, BasicFileAttributes> AAPT2_MATCHER =
+       (file, attrs) -> file.getFileName().toString().matches("aapt2(\\.exe)?");
+ 
+   private final FileSystem fileSystem;
+@@ -72,7 +73,8 @@ public final class SdkToolsLocator {
     * @throws CommandExecutionException if aapt2 was not in or cannot be extracted from the
     *     executable.
     */
-+  @SuppressWarnings({"pathtofile:assignment", "pathtofile:argument"}) // false positive (2 warnings): the URI's scheme is not tracked; the branch is taken only when the URL's protocol is not jar
-   public Optional<Path> extractAapt2(Path tempDir) {
+-  public Optional<Path> extractAapt2(Path tempDir) {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: tempDir is a parameter of this public method, which has no documentation that restricts it to the default file system; aapt2 is found in a directory that is resolved against it
++  public Optional<@MaybeToFileSupported Path> extractAapt2(@MaybeToFileSupported Path tempDir) {
      String osDir = getOsSpecificJarDirectory();
      // Attempt at locating the directory in question inside the jar.
-@@ -137,7 +139,7 @@ public final class SdkToolsLocator {
+     URL osDirUrl = SdkToolsLocator.class.getResource(osDir);
+@@ -87,14 +89,15 @@ public final class SdkToolsLocator {
+       // Extract aapt2 from the jar.
+       if ("jar".equals(osDirUrl.getProtocol())) {
+         extractFilesFromJar(outputDir, osDirUrl, osDir);
+-        try (Stream<Path> aapt2Binaries = Files.find(outputDir, /* maxDepth= */ 3, AAPT2_MATCHER)) {
++        try (Stream<@MaybeToFileSupported Path> aapt2Binaries = Files.find(outputDir, /* maxDepth= */ 3, AAPT2_MATCHER)) {
+           aapt2 = aapt2Binaries.collect(onlyElement());
+         }
+ 
+       } else {
+         // If we are not in a jar, this might be a test.
+         // Try to locate the aapt2 inside the directory.
+-        try (Stream<Path> aapt2Binaries =
++        try (@SuppressWarnings("pathtofile:assignment") // false positive: the URI's scheme is not tracked; the branch is taken only when the URL's protocol is not jar
++            Stream<Path> aapt2Binaries =
+             Files.find(Paths.get(osDirUrl.toURI()), /* maxDepth= */ 3, AAPT2_MATCHER)) {
+           Optional<Path> aapt2Path = aapt2Binaries.findFirst();
+           if (!aapt2Path.isPresent()) {
+@@ -132,12 +135,12 @@ public final class SdkToolsLocator {
+     return Optional.of(aapt2);
+   }
+ 
+-  private void extractFilesFromJar(Path outputDir, URL directoryUrl, String startDir)
++  private void extractFilesFromJar(@MaybeToFileSupported Path outputDir, URL directoryUrl, String startDir)
+       throws IOException, URISyntaxException {
      // aapt2 is not statically built, so some other libraries are also included, sometimes in
      // subdirectories, hence we look down 3 directories down just in case to extract everything.
      try (FileSystem fs = FileSystems.newFileSystem(directoryUrl.toURI(), ImmutableMap.of());
@@ -116,7 +1277,7 @@ index 4d4114b..8a72e0b 100644
        for (Path path : paths.collect(toImmutableList())) {
          String pathStr = path.toString();
          try (InputStream is = sanitize(getClass().getResourceAsStream(pathStr))) {
-@@ -203,6 +205,7 @@ public final class SdkToolsLocator {
+@@ -203,6 +206,7 @@ public final class SdkToolsLocator {
    }
  
    /** Tries to locate adb utility under "platform-tools". */
@@ -124,7 +1285,7 @@ index 4d4114b..8a72e0b 100644
    private Optional<Path> locateAdbInSdkDir(SystemEnvironmentProvider systemEnvironmentProvider) {
      Optional<String> sdkDir = systemEnvironmentProvider.getVariable(ANDROID_HOME_VARIABLE);
      if (!sdkDir.isPresent()) {
-@@ -230,6 +233,7 @@ public final class SdkToolsLocator {
+@@ -230,6 +234,7 @@ public final class SdkToolsLocator {
      }
    }
  
@@ -132,6 +1293,87 @@ index 4d4114b..8a72e0b 100644
    private Optional<Path> locateBinaryOnSystemPath(
        String binaryGlob, SystemEnvironmentProvider systemEnvironmentProvider) {
  
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java
+index 72255e0..d67f1c0 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/ZipUtils.java
+@@ -28,6 +28,7 @@ import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.stream.Stream;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+@@ -58,7 +59,8 @@ public final class ZipUtils {
+     return zipFile.stream().filter(not(ZipEntry::isDirectory));
+   }
+ 
+-  public static ZipFile openZipFile(Path path) {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this public method, which has no documentation that restricts it to the default file system
++  public static ZipFile openZipFile(@MaybeToFileSupported Path path) {
+     checkFileExistsAndReadable(path);
+     try {
+       return new ZipFile(path.toFile());
+diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java b/src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java
+index cba7343..816d92d 100644
+--- a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java
++++ b/src/main/java/com/android/tools/build/bundletool/model/utils/files/FilePreconditions.java
+@@ -21,24 +21,25 @@ import static com.google.common.base.Preconditions.checkArgument;
+ import com.android.tools.build.bundletool.model.ZipPath;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /** Common assertions about files/directories with standardized error messages. */
+ public final class FilePreconditions {
+ 
+   /** Checks whether the given path doesn't denote an existing file. */
+-  public static void checkFileDoesNotExist(Path path) {
++  public static void checkFileDoesNotExist(@MaybeToFileSupported Path path) {
+     checkArgument(!Files.exists(path), "File '%s' already exists.", path);
+   }
+ 
+   /** Checks whether the given path denotes a readable file. */
+-  public static void checkFileExistsAndReadable(Path path) {
++  public static void checkFileExistsAndReadable(@MaybeToFileSupported Path path) {
+     checkArgument(Files.exists(path), "File '%s' was not found.", path);
+     checkArgument(Files.isReadable(path), "File '%s' is not readable.", path);
+     checkArgument(!Files.isDirectory(path), "File '%s' is a directory.", path);
+   }
+ 
+   /** Checks whether the given path denotes an executable file. */
+-  public static void checkFileExistsAndExecutable(Path path) {
++  public static void checkFileExistsAndExecutable(@MaybeToFileSupported Path path) {
+     checkArgument(Files.exists(path), "File '%s' was not found.", path);
+     checkArgument(Files.isExecutable(path), "File '%s' is not executable.", path);
+   }
+@@ -59,7 +60,7 @@ public final class FilePreconditions {
+    * @param fileDescription description of the file to be used in an error message (eg. "Zip file",
+    *     "APK")
+    */
+-  public static void checkFileHasExtension(String fileDescription, Path path, String extension) {
++  public static void checkFileHasExtension(String fileDescription, @MaybeToFileSupported Path path, String extension) {
+     checkFileHasExtension(fileDescription, path.getFileName().toString(), extension);
+   }
+ 
+@@ -74,13 +75,14 @@ public final class FilePreconditions {
+   }
+ 
+   /** Checks whether the given path denotes an existing directory. */
+-  public static void checkDirectoryExists(Path path) {
++  public static void checkDirectoryExists(@MaybeToFileSupported Path path) {
+     checkArgument(Files.exists(path), "Directory '%s' was not found.", path);
+     checkArgument(Files.isDirectory(path), "'%s' is not a directory.", path);
+   }
+ 
+   /** Checks whether the given path denotes an existing empty directory. */
+-  public static void checkDirectoryExistsAndEmpty(Path path) {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this public method, whose documentation does not restrict it to the default file system
++  public static void checkDirectoryExistsAndEmpty(@MaybeToFileSupported Path path) {
+     checkDirectoryExists(path);
+     checkArgument(path.toFile().list().length == 0, "Directory '%s' is not empty.", path);
+   }
 diff --git a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java b/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java
 index cd9f54c..42263a5 100644
 --- a/src/main/java/com/android/tools/build/bundletool/model/utils/files/FileUtils.java
@@ -144,3 +1386,121 @@ index cd9f54c..42263a5 100644
    public static ImmutableList<Path> getDistinctParentPaths(Collection<Path> paths) {
      return paths.stream().map(Path::getParent).distinct().collect(toImmutableList());
    }
+diff --git a/src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java b/src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java
+index 20c5786..1af3f50 100644
+--- a/src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java
++++ b/src/main/java/com/android/tools/build/bundletool/size/ApkBreakdownGenerator.java
+@@ -35,6 +35,7 @@ import com.google.common.io.ByteSource;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.AbstractMap;
+ import java.util.Map;
+ import java.util.stream.Collectors;
+@@ -54,7 +55,8 @@ public final class ApkBreakdownGenerator {
+     this.compressedSizeCalculator = compressedSizeCalculator;
+   }
+ 
+-  public Breakdown calculateBreakdown(Path apkPath) throws IOException {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: apkPath is a parameter of this public method, which has no documentation that restricts it to the default file system
++  public Breakdown calculateBreakdown(@MaybeToFileSupported Path apkPath) throws IOException {
+     try (ZipFile apk = new ZipFile(apkPath.toFile())) {
+       ImmutableMap<String, Long> downloadSizeByEntry = calculateDownloadSizePerEntry(apk);
+ 
+@@ -96,7 +98,7 @@ public final class ApkBreakdownGenerator {
+     }
+   }
+ 
+-  private static Sizes calculateActualTotals(Path apkPath) throws IOException {
++  private static Sizes calculateActualTotals(@MaybeToFileSupported Path apkPath) throws IOException {
+     return sizes(Files.size(apkPath), GZipUtils.calculateGzipCompressedSize(apkPath));
+   }
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java b/src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java
+index 70ea389..6927b57 100644
+--- a/src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java
++++ b/src/main/java/com/android/tools/build/bundletool/transparency/ApkModeTransparencyChecker.java
+@@ -36,6 +36,7 @@ import java.util.zip.ZipFile;
+ /** Executes {@link CheckTransparencyCommand} in APK mode. */
+ public final class ApkModeTransparencyChecker {
+ 
++  @SuppressWarnings("pathtofile:argument") // false positive: an ImmutableList<Path> is passed as an ImmutableList<@MaybeToFileSupported Path>, which invariant generics do not allow
+   public static TransparencyCheckResult checkTransparency(CheckTransparencyCommand command) {
+     try (TempDirectory tempDir = new TempDirectory("apk-transparency-checker")) {
+       return ApkTransparencyCheckUtils.checkTransparency(
+diff --git a/src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java b/src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java
+index a535574..a47754a 100644
+--- a/src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java
++++ b/src/main/java/com/android/tools/build/bundletool/transparency/ApkSignatureVerifier.java
+@@ -24,6 +24,7 @@ import com.google.auto.value.AutoValue;
+ import com.google.common.collect.ImmutableList;
+ import java.io.IOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.security.NoSuchAlgorithmException;
+ import java.security.cert.X509Certificate;
+ import java.util.Optional;
+@@ -32,7 +33,8 @@ import java.util.Optional;
+ final class ApkSignatureVerifier {
+ 
+   /** Verifies signature of each APK and returns the public certificate of the app signing key. */
+-  static Result verify(ImmutableList<Path> deviceSpecificApks) {
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: deviceSpecificApks is the parameter of the public ApkTransparencyCheckUtils.checkTransparency(ImmutableList<Path>), which has no documentation that restricts the paths to the default file system
++  static Result verify(ImmutableList<@MaybeToFileSupported Path> deviceSpecificApks) {
+     checkArgument(
+         !deviceSpecificApks.isEmpty(), "Expected non-empty list of device-specific APKs.");
+ 
+diff --git a/src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java b/src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java
+index 316fa48..9c88986 100644
+--- a/src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java
++++ b/src/main/java/com/android/tools/build/bundletool/transparency/ApkTransparencyCheckUtils.java
+@@ -30,6 +30,7 @@ import com.google.common.hash.Hashing;
+ import java.io.IOException;
+ import java.io.UncheckedIOException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Optional;
+ import java.util.zip.ZipEntry;
+ import java.util.zip.ZipFile;
+@@ -41,8 +42,8 @@ public final class ApkTransparencyCheckUtils {
+   private static final String TRANSPARENCY_FILE_ZIP_ENTRY_NAME =
+       "META-INF/" + BundleMetadata.TRANSPARENCY_SIGNED_FILE_NAME;
+ 
+-  public static TransparencyCheckResult checkTransparency(ImmutableList<Path> deviceSpecificApks) {
+-    Optional<Path> baseApkPath = getBaseApkPath(deviceSpecificApks);
++  public static TransparencyCheckResult checkTransparency(ImmutableList<@MaybeToFileSupported Path> deviceSpecificApks) {
++    Optional<@MaybeToFileSupported Path> baseApkPath = getBaseApkPath(deviceSpecificApks);
+     if (!baseApkPath.isPresent()) {
+       throw InvalidCommandException.builder()
+           .withInternalMessage(
+@@ -106,7 +107,7 @@ public final class ApkTransparencyCheckUtils {
+     }
+   }
+ 
+-  private static Optional<Path> getBaseApkPath(ImmutableList<Path> apkPaths) {
++  private static Optional<@MaybeToFileSupported Path> getBaseApkPath(ImmutableList<@MaybeToFileSupported Path> apkPaths) {
+     // If only 1 APK is present, it is assumed to be a universal or standalone APK.
+     if (apkPaths.size() == 1) {
+       return apkPaths.get(0).getFileName().toString().endsWith(".apk")
+@@ -119,7 +120,7 @@ public final class ApkTransparencyCheckUtils {
+   }
+ 
+   private static ImmutableSet<String> getModifiedFiles(
+-      CodeTransparency codeTransparencyMetadata, ImmutableList<Path> allApkPaths) {
++      CodeTransparency codeTransparencyMetadata, ImmutableList<@MaybeToFileSupported Path> allApkPaths) {
+     ImmutableSet.Builder<String> pathsToModifiedFilesBuilder = ImmutableSet.builder();
+     for (Path apkPath : allApkPaths) {
+       try (ZipFile apkFile = ZipUtils.openZipFile(apkPath)) {
+diff --git a/src/main/java/com/android/tools/build/bundletool/transparency/BundleModeTransparencyChecker.java b/src/main/java/com/android/tools/build/bundletool/transparency/BundleModeTransparencyChecker.java
+index 9c103e3..a4fd9b6 100644
+--- a/src/main/java/com/android/tools/build/bundletool/transparency/BundleModeTransparencyChecker.java
++++ b/src/main/java/com/android/tools/build/bundletool/transparency/BundleModeTransparencyChecker.java
+@@ -26,6 +26,7 @@ import java.util.zip.ZipFile;
+ /** Executes {@link CheckTransparencyCommand} in BUNDLE mode. */
+ public final class BundleModeTransparencyChecker {
+ 
++  @SuppressWarnings("pathtofile:method.invocation") // true positive: a client sets the bundle path with the public CheckTransparencyCommand.Builder.setBundlePath(Path), whose documentation does not restrict it to the default file system
+   public static TransparencyCheckResult checkTransparency(CheckTransparencyCommand command) {
+     try (ZipFile bundleZip = new ZipFile(command.getBundlePath().get().toFile())) {
+       AppBundle inputBundle = AppBundle.buildFromZip(bundleZip);

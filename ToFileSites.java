@@ -1,6 +1,7 @@
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.ExpressionTree;
+import com.sun.source.tree.MemberReferenceTree;
 import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.MethodTree;
@@ -35,7 +36,8 @@ import javax.lang.model.util.Types;
  * for every:
  *
  * <ul>
- *   <li>{@code CALL}: call of {@code java.nio.file.Path.toFile()} or an override of it
+ *   <li>{@code CALL}: call of {@code java.nio.file.Path.toFile()} or an override of it, or method
+ *       reference to it (such as {@code Path::toFile})
  *   <li>{@code IMPL}: declaration of a class that implements {@code java.nio.file.Path}, with whether
  *       it inherits {@code toFile()}, overrides it with {@code throw new ...}, or overrides it
  *       otherwise
@@ -126,6 +128,20 @@ public class ToFileSites extends AbstractProcessor implements TaskListener {
         }
       }
       return super.visitMethodInvocation(tree, p);
+    }
+
+    @Override
+    public Void visitMemberReference(MemberReferenceTree tree, Void p) {
+      Element element = trees.getElement(getCurrentPath());
+      if (element instanceof ExecutableElement) {
+        ExecutableElement method = (ExecutableElement) element;
+        if (method.getSimpleName().contentEquals("toFile")
+            && method.getParameters().isEmpty()
+            && isSubtype(method.getEnclosingElement().asType(), pathType)) {
+          report("CALL", tree, tree.toString());
+        }
+      }
+      return super.visitMemberReference(tree, p);
     }
 
     @Override

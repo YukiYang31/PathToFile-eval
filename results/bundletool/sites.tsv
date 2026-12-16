@@ -23,6 +23,7 @@ CALL	src/main/java/com/android/tools/build/bundletool/commands/DumpSdkBundleMana
 CALL	src/main/java/com/android/tools/build/bundletool/commands/ExtractApksCommand.java:302	getApksArchivePath()
 CALL	src/main/java/com/android/tools/build/bundletool/commands/InstallMultiApksCommand.java:483	zipPath
 CALL	src/main/java/com/android/tools/build/bundletool/commands/ValidateBundleCommand.java:75	getBundlePath()
+CALL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:178	Path::toFile
 CALL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:290	path
 CALL	src/main/java/com/android/tools/build/bundletool/device/DdmlibDevice.java:300	localFilePath
 CALL	src/main/java/com/android/tools/build/bundletool/io/ApkSigner.java:86	apkPath

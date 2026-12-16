@@ -1,6 +1,7 @@
 subjects/
 work/
 repro/*/lib/
+repro/*/extra/
 repro/*/classes/
 repro/*/out.log
 repro/*/mvn.log

@@ -923,6 +923,62 @@ index 0cff3c4..49aa5bd 100644
  public class BasedirNameMapper implements NameMapper {
      /**
       * The location of the directory toi use for locks. If relative path, it is resolved from the local repository root.
+diff --git a/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcClient.java b/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcClient.java
+index 9b48170..7d173ba 100644
+--- a/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcClient.java
++++ b/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcClient.java
+@@ -88,8 +88,8 @@ public class IpcClient {
+      */
+     protected volatile boolean closed;
+ 
+-    protected final Path lockPath;
+-    protected final Path logPath;
++    protected final @org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path lockPath;
++    protected final @org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path logPath;
+     protected final Path syncPath;
+     protected final boolean noFork;
+ 
+@@ -109,7 +109,10 @@ public class IpcClient {
+      */
+     protected volatile String bootstrapToken;
+ 
+-    IpcClient(Path lockPath, Path logPath, Path syncPath) {
++    IpcClient(
++            @org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path lockPath,
++            @org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path logPath,
++            Path syncPath) {
+         this.lockPath = lockPath;
+         this.logPath = logPath;
+         this.syncPath = syncPath;
+@@ -146,6 +149,7 @@ public class IpcClient {
+         return output;
+     }
+ 
++    @SuppressWarnings("pathtofile:method.invocation") // true positive (6 warnings): lockPath and logPath are resolved against the parameter of the public constructor IpcNamedLockFactory(Path), which has no documentation that restricts it to the default file system
+     SocketChannel createClient() throws IOException {
+         SocketFamily family =
+                 SocketFamily.valueOf(System.getProperty(IpcServer.SYSTEM_PROP_FAMILY, IpcServer.DEFAULT_FAMILY));
+diff --git a/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcNamedLockFactory.java b/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcNamedLockFactory.java
+index af8acc1..8700934 100644
+--- a/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcNamedLockFactory.java
++++ b/maven-resolver-named-locks-ipc/src/main/java/org/eclipse/aether/named/ipc/IpcNamedLockFactory.java
+@@ -31,6 +31,7 @@ import org.eclipse.aether.named.NamedLock;
+ import org.eclipse.aether.named.NamedLockKey;
+ import org.eclipse.aether.named.support.NamedLockFactorySupport;
+ import org.eclipse.aether.named.support.NamedLockSupport;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.eclipse.aether.util.StringDigestUtil;
+ 
+ import static java.util.Objects.requireNonNull;
+@@ -52,7 +53,7 @@ public class IpcNamedLockFactory extends NamedLockFactorySupport {
+         this(Paths.get(System.getProperty("user.home")).resolve(".ipc-sync"));
+     }
+ 
+-    public IpcNamedLockFactory(Path ipcHome) {
++    public IpcNamedLockFactory(@MaybeToFileSupported Path ipcHome) {
+         requireNonNull(ipcHome);
+         Path repository = ipcHome.resolve("repository");
+         Path logPath = ipcHome.resolve("log");
 diff --git a/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java b/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java
 index 04e4161..39da1ee 100644
 --- a/maven-resolver-named-locks/src/main/java/org/eclipse/aether/named/providers/FileLockNamedLockFactory.java

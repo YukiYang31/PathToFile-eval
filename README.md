@@ -48,8 +48,15 @@ To run one library: `./setup.sh <subject>`, then `./run.sh count <subject>` and
 ./repro/run.sh
 ```
 
-This runs the latest released jars of Liquibase and maven-resolver and prints
-each `UnsupportedOperationException` that `ANALYSIS.md` reports as reproduced.
+This runs the latest released jars of Liquibase, maven-resolver,
+spring-boot-loader, Hutool and bundletool and prints each
+`UnsupportedOperationException` that `ANALYSIS.md` reports as reproduced (62
+of the 70 true positives), with the line that called `toFile()`. To run one
+library: `./repro/run.sh <subject>`. It needs the network: besides the jars
+from Maven Central, it downloads the 32 MB `bundletool-all-1.18.3.jar` from
+GitHub, and the maven-resolver case that uses Sigstore downloads the public
+Sigstore trust root into `~/.sigstore-java`. It takes about 10 seconds once
+the jars are there.
 
 ### Other requirements
 
@@ -59,6 +66,7 @@ each `UnsupportedOperationException` that `ANALYSIS.md` reports as reproduced.
 | JDK 17, in `JAVA17_HOME` | 17 | bundletool's Gradle wrapper, which does not run on JDK 25 |
 | git | 2.52 | fetching the libraries |
 | Maven | 3.9.9 | resolving compile classpaths and the jars of the reproductions |
+| curl | 8 | the one jar of the reproductions that is not on Maven Central |
 | [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
 
 JUnit, fabric-loader, spring-boot-loader and bundletool resolve their
@@ -81,8 +89,8 @@ These decide nothing. They can be read and rerun.
 | `setup.sh` | Fetches each library at its commit, applies its patch from `annotations/`, and resolves its classpaths |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
-| `ToFileSites.java` | The javac plugin that `run.sh count` uses to find `toFile()` call sites and the other counted sites |
-| `repro/run.sh`, `repro/<subject>/Repro.java`, `repro/<subject>/pom.xml` | Programs that run the latest released jars and make the reported `toFile()` calls throw |
+| `ToFileSites.java` | The javac plugin that `run.sh count` uses to find `toFile()` call sites (calls and method references) and the other counted sites |
+| `repro/run.sh`, `repro/<subject>/Repro.java`, `repro/<subject>/pom.xml`, `repro/bundletool/extra-urls.txt` | Programs that run the latest released jars and make the reported `toFile()` calls throw |
 
 ### 2. Results: output of the scripts
 
@@ -115,5 +123,5 @@ These are claims, not measurements.
 ### Not kept
 
 `subjects/` (the fetched libraries), `work/` (classpaths and file lists) and
-`repro/<subject>/lib`, `classes`, `out.log` and `mvn.log` (downloaded jars,
-compiled reproductions and their output) are created by the scripts.
+`repro/<subject>/lib`, `extra`, `classes`, `out.log` and `mvn.log` (downloaded
+jars, compiled reproductions and their output) are created by the scripts.

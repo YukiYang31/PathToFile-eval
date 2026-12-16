@@ -1,0 +1,13 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>pathtofile.repro</groupId>
+  <artifactId>bundletool-repro</artifactId>
+  <version>1</version>
+  <!-- Only used to fetch the released jars: mvn dependency:copy-dependencies -->
+  <repositories>
+    <repository><id>google</id><url>https://maven.google.com</url></repository>
+  </repositories>
+  <dependencies>
+    <dependency><groupId>com.android.tools.build</groupId><artifactId>bundletool</artifactId><version>1.18.3</version></dependency>
+  </dependencies>
+</project>

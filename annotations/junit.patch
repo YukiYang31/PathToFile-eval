@@ -1,3 +1,285 @@
+diff --git a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/DefaultDeletionResult.java b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/DefaultDeletionResult.java
+index 16e6717..940f380 100644
+--- a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/DefaultDeletionResult.java
++++ b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/DefaultDeletionResult.java
+@@ -18,14 +18,15 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Optional;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.junit.jupiter.api.io.TempDirDeletionStrategy.DeletionException;
+ import org.junit.jupiter.api.io.TempDirDeletionStrategy.DeletionFailure;
+ import org.junit.jupiter.api.io.TempDirDeletionStrategy.DeletionResult;
+ import org.junit.platform.commons.util.Preconditions;
+ 
+-record DefaultDeletionResult(Path rootDir, List<DeletionFailure> failures) implements DeletionResult {
++record DefaultDeletionResult(@MaybeToFileSupported Path rootDir, List<DeletionFailure> failures) implements DeletionResult {
+ 
+-	DefaultDeletionResult(Path rootDir, List<DeletionFailure> failures) {
++	DefaultDeletionResult(@MaybeToFileSupported Path rootDir, List<DeletionFailure> failures) {
+ 		this.rootDir = rootDir;
+ 		this.failures = List.copyOf(failures);
+ 	}
+@@ -51,7 +52,7 @@ record DefaultDeletionResult(Path rootDir, List<DeletionFailure> failures) imple
+ 		return Optional.of(exception);
+ 	}
+ 
+-	private static Path relativizeSafely(Path rootDir, Path path) {
++	private static @MaybeToFileSupported Path relativizeSafely(@MaybeToFileSupported Path rootDir, @MaybeToFileSupported Path path) {
+ 		try {
+ 			return rootDir.relativize(path);
+ 		}
+@@ -62,15 +63,15 @@ record DefaultDeletionResult(Path rootDir, List<DeletionFailure> failures) imple
+ 
+ 	static final class Builder implements DeletionResult.Builder {
+ 
+-		private final Path rootDir;
++		private final @MaybeToFileSupported Path rootDir;
+ 		private final List<DeletionFailure> failures = new ArrayList<>();
+ 
+-		Builder(Path rootDir) {
++		Builder(@MaybeToFileSupported Path rootDir) {
+ 			this.rootDir = rootDir;
+ 		}
+ 
+ 		@Override
+-		public Builder addFailure(Path path, Exception cause) {
++		public Builder addFailure(@MaybeToFileSupported Path path, Exception cause) {
+ 			Preconditions.notNull(path, "path must not be null");
+ 			Preconditions.notNull(cause, "cause must not be null");
+ 			failures.add(new DefaultDeletionFailure(path, cause));
+@@ -84,6 +85,6 @@ record DefaultDeletionResult(Path rootDir, List<DeletionFailure> failures) imple
+ 
+ 	}
+ 
+-	record DefaultDeletionFailure(Path path, Exception cause) implements DeletionFailure {
++	record DefaultDeletionFailure(@MaybeToFileSupported Path path, Exception cause) implements DeletionFailure {
+ 	}
+ }
+diff --git a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirDeletionStrategy.java b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirDeletionStrategy.java
+index 77ed615..962944a 100644
+--- a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirDeletionStrategy.java
++++ b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirDeletionStrategy.java
+@@ -40,6 +40,7 @@ import java.util.Set;
+ import java.util.function.BiConsumer;
+ 
+ import org.apiguardian.api.API;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.jspecify.annotations.Nullable;
+ import org.junit.jupiter.api.extension.AnnotatedElementContext;
+ import org.junit.jupiter.api.extension.ExtensionContext;
+@@ -86,7 +87,7 @@ public interface TempDirDeletionStrategy {
+ 	 * was successful; never {@code null}
+ 	 * @throws IOException in case of general failures
+ 	 */
+-	DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext)
++	DeletionResult delete(@MaybeToFileSupported Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext)
+ 			throws IOException;
+ 
+ 	/**
+@@ -112,7 +113,7 @@ public interface TempDirDeletionStrategy {
+ 		}
+ 
+ 		@Override
+-		public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext,
++		public DeletionResult delete(@MaybeToFileSupported Path tempDir, AnnotatedElementContext elementContext,
+ 				ExtensionContext extensionContext) throws IOException {
+ 
+ 			var result = delegate.delete(tempDir, elementContext, extensionContext);
+@@ -175,14 +176,14 @@ public interface TempDirDeletionStrategy {
+ 		}
+ 
+ 		@Override
+-		public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext,
++		public DeletionResult delete(@MaybeToFileSupported Path tempDir, AnnotatedElementContext elementContext,
+ 				ExtensionContext extensionContext) throws IOException {
+ 
+ 			return delete(tempDir, Files::delete);
+ 		}
+ 
+ 		// package-private for testing
+-		DeletionResult delete(Path tempDir, FileOperations fileOperations) throws IOException {
++		DeletionResult delete(@MaybeToFileSupported Path tempDir, FileOperations fileOperations) throws IOException {
+ 			var result = DeletionResult.builder(tempDir);
+ 			delete(tempDir, fileOperations, (path, cause) -> {
+ 				result.addFailure(path, cause);
+@@ -191,16 +192,16 @@ public interface TempDirDeletionStrategy {
+ 			return result.build();
+ 		}
+ 
+-		private void delete(Path tempDir, FileOperations fileOperations, BiConsumer<Path, Exception> failureHandler)
++		private void delete(@MaybeToFileSupported Path tempDir, FileOperations fileOperations, BiConsumer<@MaybeToFileSupported Path, Exception> failureHandler)
+ 				throws IOException {
+-			Set<Path> retriedPaths = new HashSet<>();
++			Set<@MaybeToFileSupported Path> retriedPaths = new HashSet<>();
+ 			Path rootRealPath = tempDir.toRealPath();
+ 
+ 			tryToResetPermissions(tempDir);
+-			Files.walkFileTree(tempDir, new SimpleFileVisitor<>() {
++			Files.walkFileTree(tempDir, new SimpleFileVisitor<@MaybeToFileSupported Path>() {
+ 
+ 				@Override
+-				public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
++				public FileVisitResult preVisitDirectory(@MaybeToFileSupported Path dir, BasicFileAttributes attrs) throws IOException {
+ 					logger.trace(() -> "preVisitDirectory: " + dir);
+ 					if (isLinkWithTargetOutsideTempDir(dir)) {
+ 						warnAboutLinkWithTargetOutsideTempDir("link", dir);
+@@ -214,7 +215,7 @@ public interface TempDirDeletionStrategy {
+ 				}
+ 
+ 				@Override
+-				public FileVisitResult visitFileFailed(Path file, IOException exc) {
++				public FileVisitResult visitFileFailed(@MaybeToFileSupported Path file, IOException exc) {
+ 					logger.trace(exc, () -> "visitFileFailed: " + file);
+ 					if (exc instanceof NoSuchFileException && !Files.exists(file, LinkOption.NOFOLLOW_LINKS)) {
+ 						return CONTINUE;
+@@ -225,7 +226,7 @@ public interface TempDirDeletionStrategy {
+ 				}
+ 
+ 				@Override
+-				public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
++				public FileVisitResult visitFile(@MaybeToFileSupported Path file, BasicFileAttributes attributes) throws IOException {
+ 					logger.trace(() -> "visitFile: " + file);
+ 					if (Files.isSymbolicLink(file) && isLinkWithTargetOutsideTempDir(file)) {
+ 						warnAboutLinkWithTargetOutsideTempDir("symbolic link", file);
+@@ -235,13 +236,13 @@ public interface TempDirDeletionStrategy {
+ 				}
+ 
+ 				@Override
+-				public FileVisitResult postVisitDirectory(Path dir, @Nullable IOException exc) {
++				public FileVisitResult postVisitDirectory(@MaybeToFileSupported Path dir, @Nullable IOException exc) {
+ 					logger.trace(exc, () -> "postVisitDirectory: " + dir);
+ 					delete(dir, fileOperations);
+ 					return CONTINUE;
+ 				}
+ 
+-				private boolean isLinkWithTargetOutsideTempDir(Path path) {
++				private boolean isLinkWithTargetOutsideTempDir(@MaybeToFileSupported Path path) {
+ 					// While `Files.walkFileTree` does not follow symbolic links, it may follow other links
+ 					// such as "junctions" on Windows
+ 					try {
+@@ -254,7 +255,7 @@ public interface TempDirDeletionStrategy {
+ 					}
+ 				}
+ 
+-				private void warnAboutLinkWithTargetOutsideTempDir(String linkType, Path file) throws IOException {
++				private void warnAboutLinkWithTargetOutsideTempDir(String linkType, @MaybeToFileSupported Path file) throws IOException {
+ 					Path realPath = file.toRealPath();
+ 					logger.warn(() -> """
+ 							Deleting %s from location inside of temp dir (%s) \
+@@ -262,7 +263,7 @@ public interface TempDirDeletionStrategy {
+ 						linkType, file, realPath));
+ 				}
+ 
+-				private void delete(Path path, FileOperations fileOperations) {
++				private void delete(@MaybeToFileSupported Path path, FileOperations fileOperations) {
+ 					try {
+ 						deleteWithLogging(path, fileOperations);
+ 					}
+@@ -278,7 +279,7 @@ public interface TempDirDeletionStrategy {
+ 					}
+ 				}
+ 
+-				private void resetPermissionsAndTryToDeleteAgain(Path path, IOException exception) {
++				private void resetPermissionsAndTryToDeleteAgain(@MaybeToFileSupported Path path, IOException exception) {
+ 					boolean notYetRetried = retriedPaths.add(path);
+ 					if (notYetRetried) {
+ 						try {
+@@ -302,7 +303,7 @@ public interface TempDirDeletionStrategy {
+ 			});
+ 		}
+ 
+-		private void deleteWithLogging(Path file, FileOperations fileOperations) throws IOException {
++		private void deleteWithLogging(@MaybeToFileSupported Path file, FileOperations fileOperations) throws IOException {
+ 			logger.trace(() -> "Attempting to delete " + file);
+ 			try {
+ 				fileOperations.delete(file);
+@@ -314,8 +315,8 @@ public interface TempDirDeletionStrategy {
+ 			}
+ 		}
+ 
+-		@SuppressWarnings("ResultOfMethodCallIgnored")
+-		private static void tryToResetPermissions(Path path) {
++		@SuppressWarnings({"ResultOfMethodCallIgnored", "pathtofile:method.invocation"}) // false positive: the catch (UnsupportedOperationException) clause handles the exception
++		private static void tryToResetPermissions(@MaybeToFileSupported Path path) {
+ 			File file;
+ 			try {
+ 				file = path.toFile();
+@@ -341,7 +342,7 @@ public interface TempDirDeletionStrategy {
+ 		}
+ 
+ 		@SuppressWarnings("EmptyCatch")
+-		private static void tryToDeleteOnExit(Path path) {
++		private static void tryToDeleteOnExit(@MaybeToFileSupported Path path) {
+ 			try {
+ 				if (FileSystems.getDefault().equals(path.getFileSystem())) {
+ 					path.toFile().deleteOnExit();
+@@ -354,7 +355,7 @@ public interface TempDirDeletionStrategy {
+ 		// For testing only
+ 		interface FileOperations {
+ 
+-			void delete(Path path) throws IOException;
++			void delete(@MaybeToFileSupported Path path) throws IOException;
+ 
+ 		}
+ 	}
+@@ -371,7 +372,7 @@ public interface TempDirDeletionStrategy {
+ 		 * @param rootDir the root temporary directory; never {@code null}
+ 		 * @return a new {@code Builder}; never {@code null}
+ 		 */
+-		static Builder builder(Path rootDir) {
++		static Builder builder(@MaybeToFileSupported Path rootDir) {
+ 			return new DefaultDeletionResult.Builder(Preconditions.notNull(rootDir, "rootDir must not be null"));
+ 		}
+ 
+@@ -380,7 +381,7 @@ public interface TempDirDeletionStrategy {
+ 		 *
+ 		 * @return the root directory; never {@code null}
+ 		 */
+-		Path rootDir();
++		@MaybeToFileSupported Path rootDir();
+ 
+ 		/**
+ 		 * Return the list of failures that occurred during deletion.
+@@ -422,7 +423,7 @@ public interface TempDirDeletionStrategy {
+ 			 * @param cause the exception that caused the failure; never {@code null}
+ 			 * @return this builder; never {@code null}
+ 			 */
+-			Builder addFailure(Path path, Exception cause);
++			Builder addFailure(@MaybeToFileSupported Path path, Exception cause);
+ 
+ 			/**
+ 			 * Build the {@link DeletionResult}.
+@@ -446,7 +447,7 @@ public interface TempDirDeletionStrategy {
+ 		 *
+ 		 * @return the path; never {@code null}
+ 		 */
+-		Path path();
++		@MaybeToFileSupported Path path();
+ 
+ 		/**
+ 		 * Return the exception that caused the failure.
+diff --git a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirFactory.java b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirFactory.java
+index fa0ab54..d55a6ea 100644
+--- a/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirFactory.java
++++ b/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDirFactory.java
+@@ -18,6 +18,7 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ 
+ import org.apiguardian.api.API;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.junit.jupiter.api.extension.AnnotatedElementContext;
+ import org.junit.jupiter.api.extension.ExtensionContext;
+ 
+@@ -61,7 +62,7 @@ public interface TempDirFactory extends Closeable {
+ 	 * @return the path to the newly created temporary directory; never {@code null}
+ 	 * @throws Exception in case of failures
+ 	 */
+-	Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext)
++	@MaybeToFileSupported Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext)
+ 			throws Exception;
+ 
+ 	/**
 diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java
 index eef8ad9..0f8eb1f 100644
 --- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/descriptor/ExclusiveResourceCollector.java
@@ -46,6 +328,53 @@ index c603c80..84f9702 100644
  	public static class Builder {
  
  		private State originalState;
+diff --git a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/extension/TempDirectory.java b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/extension/TempDirectory.java
+index 4fe1b1f..c4b0466 100644
+--- a/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/extension/TempDirectory.java
++++ b/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/extension/TempDirectory.java
+@@ -32,6 +32,7 @@ import java.nio.file.Path;
+ import java.util.function.Predicate;
+ import java.util.function.Supplier;
+ 
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import org.jspecify.annotations.Nullable;
+ import org.junit.jupiter.api.extension.AnnotatedElementContext;
+ import org.junit.jupiter.api.extension.BeforeAllCallback;
+@@ -219,6 +220,7 @@ class TempDirectory implements BeforeAllCallback, BeforeEachCallback, ParameterR
+ 		return getPathOrFile(elementType, elementContext, factory, cleanup, extensionContext);
+ 	}
+ 
++	@SuppressWarnings("pathtofile:method.invocation") // false positive: the constructor of CloseablePath throws an exception if elementType is File and the directory is not on the default file system
+ 	private static Object getPathOrFile(Class<?> elementType, AnnotatedElementContext elementContext,
+ 			TempDirFactory factory, Cleanup cleanup, ExtensionContext extensionContext) {
+ 
+@@ -254,7 +256,7 @@ class TempDirectory implements BeforeAllCallback, BeforeEachCallback, ParameterR
+ 	@SuppressWarnings("deprecation")
+ 	static class CloseablePath implements ExtensionContext.Store.CloseableResource, AutoCloseable {
+ 
+-		private final @Nullable Path dir;
++		private final @Nullable @MaybeToFileSupported Path dir;
+ 		private final TempDirFactory factory;
+ 		private final Cleanup cleanup;
+ 		private final AnnotatedElementContext elementContext;
+@@ -281,7 +283,7 @@ class TempDirectory implements BeforeAllCallback, BeforeEachCallback, ParameterR
+ 			}
+ 		}
+ 
+-		Path get() {
++		@MaybeToFileSupported Path get() {
+ 			return requireNonNull(this.dir);
+ 		}
+ 
+@@ -336,7 +338,7 @@ class TempDirectory implements BeforeAllCallback, BeforeEachCallback, ParameterR
+ 
+ 		private static final Logger logger = LoggerFactory.getLogger(Cleanup.class);
+ 
+-		void run(Path dir, AnnotatedElementContext elementContext, ExtensionContext extensionContext)
++		void run(@MaybeToFileSupported Path dir, AnnotatedElementContext elementContext, ExtensionContext extensionContext)
+ 				throws IOException {
+ 			if (cleanupMode == NEVER || (cleanupMode == ON_SUCCESS && selfOrChildFailed(extensionContext))) {
+ 				logger.info(() -> "Skipping cleanup of temp dir %s for %s due to CleanupMode.%s.".formatted(dir,
 diff --git a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java b/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java
 index 37a686b..929ffcb 100644
 --- a/junit-platform-commons/src/main/java/org/junit/platform/commons/util/ClasspathFileVisitor.java

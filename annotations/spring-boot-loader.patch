@@ -287,3 +287,112 @@ index 7a2d9cfd..ec88ea8c 100644
  		if (path instanceof NestedPath nestedPath) {
  			return nestedPath;
  		}
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java
+index 63fe5ae0..c7f01dba 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/FileDataBlock.java
+@@ -14,6 +14,7 @@ import java.nio.channels.FileChannel;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.StandardOpenOption;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.function.Supplier;
+ 
+ import org.springframework.boot.loader.log.DebugLogger;
+@@ -36,7 +37,7 @@ class FileDataBlock implements CloseableDataBlock {
+ 
+ 	private final long size;
+ 
+-	FileDataBlock(Path path) throws IOException {
++	FileDataBlock(@MaybeToFileSupported Path path) throws IOException {
+ 		this.fileAccess = new FileAccess(path);
+ 		this.offset = 0;
+ 		this.size = Files.size(path);
+@@ -146,7 +147,7 @@ class FileDataBlock implements CloseableDataBlock {
+ 
+ 		static final int BUFFER_SIZE = 1024 * 10;
+ 
+-		private final Path path;
++		private final @MaybeToFileSupported Path path;
+ 
+ 		private int referenceCount;
+ 
+@@ -164,7 +165,7 @@ class FileDataBlock implements CloseableDataBlock {
+ 
+ 		private final Object lock = new Object();
+ 
+-		FileAccess(Path path) {
++		FileAccess(@MaybeToFileSupported Path path) {
+ 			if (!Files.isRegularFile(path)) {
+ 				throw new IllegalArgumentException(path + " must be a regular file");
+ 			}
+@@ -207,6 +208,7 @@ class FileDataBlock implements CloseableDataBlock {
+ 			}
+ 		}
+ 
++		@SuppressWarnings("pathtofile:method.invocation") // true positive: path is the parameter of the public ZipContent.open(Path), whose documentation does not restrict it to the default file system; the call is reached when the reading thread is interrupted
+ 		private void fillBufferUsingRandomAccessFile(long position) throws IOException {
+ 			if (this.randomAccessFile == null) {
+ 				this.randomAccessFile = new RandomAccessFile(this.path.toFile(), "r");
+@@ -289,18 +291,18 @@ class FileDataBlock implements CloseableDataBlock {
+ 		Tracker NONE = new Tracker() {
+ 
+ 			@Override
+-			public void openedFileChannel(Path path) {
++			public void openedFileChannel(@MaybeToFileSupported Path path) {
+ 			}
+ 
+ 			@Override
+-			public void closedFileChannel(Path path) {
++			public void closedFileChannel(@MaybeToFileSupported Path path) {
+ 			}
+ 
+ 		};
+ 
+-		void openedFileChannel(Path path);
++		void openedFileChannel(@MaybeToFileSupported Path path);
+ 
+-		void closedFileChannel(Path path);
++		void closedFileChannel(@MaybeToFileSupported Path path);
+ 
+ 	}
+ 
+diff --git a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java
+index a0af8071..d193b07d 100644
+--- a/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java
++++ b/loader/spring-boot-loader/src/main/java/org/springframework/boot/loader/zip/ZipContent.java
+@@ -13,6 +13,7 @@ import java.nio.ByteBuffer;
+ import java.nio.channels.ClosedChannelException;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ import java.util.Arrays;
+ import java.util.List;
+ import java.util.Map;
+@@ -347,7 +348,7 @@ public final class ZipContent implements Closeable {
+ 	 * @return a {@link ZipContent} instance
+ 	 * @throws IOException on I/O error
+ 	 */
+-	public static ZipContent open(Path path) throws IOException {
++	public static ZipContent open(@MaybeToFileSupported Path path) throws IOException {
+ 		return open(new Source(path.toAbsolutePath(), null));
+ 	}
+ 
+@@ -359,7 +360,7 @@ public final class ZipContent implements Closeable {
+ 	 * @return a {@link ZipContent} instance
+ 	 * @throws IOException on I/O error
+ 	 */
+-	public static ZipContent open(Path path, String nestedEntryName) throws IOException {
++	public static ZipContent open(@MaybeToFileSupported Path path, String nestedEntryName) throws IOException {
+ 		return open(new Source(path.toAbsolutePath(), nestedEntryName));
+ 	}
+ 
+@@ -412,7 +413,7 @@ public final class ZipContent implements Closeable {
+ 	 * @param path the path of the zip or container zip
+ 	 * @param nestedEntryName the name of the nested entry to use or {@code null}
+ 	 */
+-	private record Source(Path path, String nestedEntryName) {
++	private record Source(@MaybeToFileSupported Path path, String nestedEntryName) {
+ 
+ 		/**
+ 		 * Return if this is the source of a nested zip.

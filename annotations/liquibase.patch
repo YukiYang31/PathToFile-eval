@@ -92,6 +92,28 @@ index ff0cdc4..8e2674e 100644
          return new PathResource(pathToAdd, file);
      }
  
+diff --git a/liquibase-standard/src/main/java/liquibase/resource/FileSystemResourceAccessor.java b/liquibase-standard/src/main/java/liquibase/resource/FileSystemResourceAccessor.java
+index 1224141..ab853ca 100644
+--- a/liquibase-standard/src/main/java/liquibase/resource/FileSystemResourceAccessor.java
++++ b/liquibase-standard/src/main/java/liquibase/resource/FileSystemResourceAccessor.java
+@@ -7,6 +7,7 @@ import liquibase.util.CollectionUtil;
+ import java.io.File;
+ import java.io.FileNotFoundException;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * A @{link ResourceAccessor} implementation for files on the file system.
+@@ -34,7 +35,8 @@ public class FileSystemResourceAccessor extends CompositeResourceAccessor {
+ 
+     }
+ 
+-    protected void addRootPath(Path path) {
++    @SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this protected method, which has no documentation that restricts it to the default file system
++    protected void addRootPath(@MaybeToFileSupported Path path) {
+         if (path == null) {
+             return;
+         }
 diff --git a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java b/liquibase-standard/src/main/java/liquibase/resource/PathResource.java
 index 1ea1cce..b1a59e9 100644
 --- a/liquibase-standard/src/main/java/liquibase/resource/PathResource.java

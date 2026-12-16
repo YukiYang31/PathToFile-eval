@@ -5,10 +5,13 @@
 #
 # For each subject, fetches the released jars that repro/<subject>/pom.xml names into
 # repro/<subject>/lib, compiles repro/<subject>/Repro.java against them and runs it.  The output
-# of a run is in repro/<subject>/out.log; this script prints the lines that Repro itself printed
-# and, for each UnsupportedOperationException in the log, the frames in the subject's own code.
+# of a run is in repro/<subject>/out.log; this script prints the lines that Repro itself printed:
+# for each case, the exception that the call threw and the frame that called Path.toFile().
 #
-# Requires java, javac and mvn.
+# A subject whose release has files that are not on Maven Central lists their URLs in
+# repro/<subject>/extra-urls.txt; they are fetched into repro/<subject>/extra.
+#
+# Requires java, javac, mvn and curl.
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -19,14 +22,16 @@ for subject in "$@"; do
   (
     cd "$subject"
     [ -d lib ] || mvn -q -B dependency:copy-dependencies -DoutputDirectory=lib > mvn.log 2>&1
+    if [ -f extra-urls.txt ]; then
+      mkdir -p extra
+      while read -r url; do
+        [ -f "extra/${url##*/}" ] || curl -sSfL -o "extra/${url##*/}" "$url"
+      done < extra-urls.txt
+    fi
     rm -rf classes
     javac -nowarn -cp 'lib/*' -d classes Repro.java
-    java -Dorg.slf4j.simpleLogger.defaultLogLevel=debug -cp "classes:lib/*" Repro > out.log 2>&1 || true
-    grep -A1 -E '^[A-Za-z][^\[]*: ' out.log | grep -v -E '^(\[|--|WARNING|SLF4J)' || true
-    echo "--- frames of the subject under each UnsupportedOperationException in out.log:"
-    awk '/UnsupportedOperationException/ { n = 8 }
-         n > 0 { n--; if ($0 ~ /^\tat / && $0 !~ /at (java\.|jdk\.|com\.google\.common\.jimfs|Repro)/) print }' out.log |
-      sort | uniq -c
-    grep -E 'Failed \(UnsupportedOperationException\)' out.log | sed -E 's/^\[[^]]*\] //' | cut -c1-200 || true
+    java -cp "classes:lib/*" Repro > out.log 2>&1 || true
+    grep -E '^# |^[A-Za-z][^\[]*: |^    (at|caused by|called from) ' out.log |
+      grep -v -E '^(WARNING|SLF4J)' || true
   )
 done

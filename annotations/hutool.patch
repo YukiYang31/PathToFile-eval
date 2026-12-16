@@ -44,6 +44,42 @@ index a6ab97b..eca7745 100755
  		try {
  			if(value instanceof URI){
  				return Paths.get((URI)value);
+diff --git a/hutool-core/src/main/java/cn/hutool/core/img/Img.java b/hutool-core/src/main/java/cn/hutool/core/img/Img.java
+index 6ed55f6..acded5d 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/img/Img.java
++++ b/hutool-core/src/main/java/cn/hutool/core/img/Img.java
+@@ -23,6 +23,7 @@ import java.awt.image.ImageFilter;
+ import java.io.*;
+ import java.net.URL;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * 图像编辑器
+@@ -58,7 +59,8 @@ public class Img implements Flushable, Serializable {
+ 	 * @param imagePath 图片文件路径
+ 	 * @return Img
+ 	 */
+-	public static Img from(Path imagePath) {
++	@SuppressWarnings("pathtofile:method.invocation") // true positive: imagePath is a parameter of this public method, whose documentation does not restrict it to the default file system
++	public static Img from(@MaybeToFileSupported Path imagePath) {
+ 		return from(imagePath.toFile());
+ 	}
+ 
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java
+index 3939c2b..389fe5b 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/FileUtil.java
+@@ -3643,7 +3643,8 @@ public class FileUtil extends PathUtil {
+ 	 * @return {@link RandomAccessFile}
+ 	 * @since 4.5.2
+ 	 */
+-	public static RandomAccessFile createRandomAccessFile(Path path, FileMode mode) {
++	@SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this public method, whose documentation does not restrict it to the default file system
++	public static RandomAccessFile createRandomAccessFile(@org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported Path path, FileMode mode) {
+ 		return createRandomAccessFile(path.toFile(), mode);
+ 	}
+ 
 diff --git a/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java
 index 215fd36..320e6fc 100755
 --- a/hutool-core/src/main/java/cn/hutool/core/io/NioUtil.java
@@ -86,6 +122,191 @@ index 502bf09..0b6d6cb 100755
  		return fileSystem.getPath(StrUtil.SLASH);
  	}
  }
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/file/PathUtil.java b/hutool-core/src/main/java/cn/hutool/core/io/file/PathUtil.java
+index 60dfd6c..e8dc07e 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/file/PathUtil.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/file/PathUtil.java
+@@ -13,6 +13,8 @@ import java.io.*;
+ import java.nio.charset.Charset;
+ import java.nio.file.*;
+ import java.nio.file.attribute.BasicFileAttributes;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
++import org.checkerframework.checker.pathtofile.qual.PolyToFileSupported;
+ import java.util.ArrayList;
+ import java.util.EnumSet;
+ import java.util.List;
+@@ -49,7 +51,7 @@ public class PathUtil {
+ 	 * @return 文件列表
+ 	 * @since 5.4.1
+ 	 */
+-	public static List<File> loopFiles(Path path, FileFilter fileFilter) {
++	public static List<File> loopFiles(@MaybeToFileSupported Path path, FileFilter fileFilter) {
+ 		return loopFiles(path, -1, fileFilter);
+ 	}
+ 
+@@ -63,7 +65,7 @@ public class PathUtil {
+ 	 * @return 文件列表
+ 	 * @since 5.4.1
+ 	 */
+-	public static List<File> loopFiles(Path path, int maxDepth, FileFilter fileFilter) {
++	public static List<File> loopFiles(@MaybeToFileSupported Path path, int maxDepth, FileFilter fileFilter) {
+ 		return loopFiles(path, maxDepth, false, fileFilter);
+ 	}
+ 
+@@ -78,7 +80,8 @@ public class PathUtil {
+ 	 * @return 文件列表
+ 	 * @since 5.4.1
+ 	 */
+-	public static List<File> loopFiles(final Path path, final int maxDepth, final boolean isFollowLinks, final FileFilter fileFilter) {
++	@SuppressWarnings("pathtofile:method.invocation") // true positive (2 warnings): path is a parameter of this public method, whose documentation does not restrict it to the default file system; the visited paths are on its file system
++	public static List<File> loopFiles(final @MaybeToFileSupported Path path, final int maxDepth, final boolean isFollowLinks, final FileFilter fileFilter) {
+ 		final List<File> fileList = new ArrayList<>();
+ 
+ 		if (!exists(path, isFollowLinks)) {
+@@ -91,10 +94,10 @@ public class PathUtil {
+ 			return fileList;
+ 		}
+ 
+-		walkFiles(path, maxDepth, isFollowLinks, new SimpleFileVisitor<Path>() {
++		walkFiles(path, maxDepth, isFollowLinks, new SimpleFileVisitor<@MaybeToFileSupported Path>() {
+ 
+ 			@Override
+-			public FileVisitResult visitFile(final Path path, final BasicFileAttributes attrs) {
++			public FileVisitResult visitFile(final @MaybeToFileSupported Path path, final BasicFileAttributes attrs) {
+ 				final File file = path.toFile();
+ 				if (null == fileFilter || fileFilter.accept(file)) {
+ 					fileList.add(file);
+@@ -114,7 +117,7 @@ public class PathUtil {
+ 	 * @see Files#walkFileTree(Path, java.util.Set, int, FileVisitor)
+ 	 * @since 5.5.2
+ 	 */
+-	public static void walkFiles(Path start, FileVisitor<? super Path> visitor) {
++	public static void walkFiles(@PolyToFileSupported Path start, FileVisitor<? super @PolyToFileSupported Path> visitor) {
+ 		walkFiles(start, -1, visitor);
+ 	}
+ 
+@@ -127,7 +130,7 @@ public class PathUtil {
+ 	 * @see Files#walkFileTree(Path, java.util.Set, int, FileVisitor)
+ 	 * @since 4.6.3
+ 	 */
+-	public static void walkFiles(Path start, int maxDepth, FileVisitor<? super Path> visitor) {
++	public static void walkFiles(@PolyToFileSupported Path start, int maxDepth, FileVisitor<? super @PolyToFileSupported Path> visitor) {
+ 		walkFiles(start, maxDepth, false, visitor);
+ 	}
+ 
+@@ -141,7 +144,7 @@ public class PathUtil {
+ 	 * @see Files#walkFileTree(Path, java.util.Set, int, FileVisitor)
+ 	 * @since 5.8.23
+ 	 */
+-	public static void walkFiles(final Path start, int maxDepth, final boolean isFollowLinks, final FileVisitor<? super Path> visitor) {
++	public static void walkFiles(final @PolyToFileSupported Path start, int maxDepth, final boolean isFollowLinks, final FileVisitor<? super @PolyToFileSupported Path> visitor) {
+ 		if (maxDepth < 0) {
+ 			// < 0 表示遍历到最底层
+ 			maxDepth = Integer.MAX_VALUE;
+@@ -164,7 +167,7 @@ public class PathUtil {
+ 	 * @throws IORuntimeException IO异常
+ 	 * @since 4.4.2
+ 	 */
+-	public static boolean del(Path path) throws IORuntimeException {
++	public static boolean del(@MaybeToFileSupported Path path) throws IORuntimeException {
+ 		if (null == path || Files.notExists(path)) {
+ 			return true;
+ 		}
+@@ -328,7 +331,7 @@ public class PathUtil {
+ 	 * @return 如果为目录true
+ 	 * @since 5.5.1
+ 	 */
+-	public static boolean isDirectory(Path path) {
++	public static boolean isDirectory(@MaybeToFileSupported Path path) {
+ 		return isDirectory(path, false);
+ 	}
+ 
+@@ -340,7 +343,7 @@ public class PathUtil {
+ 	 * @return 如果为目录true
+ 	 * @since 3.1.0
+ 	 */
+-	public static boolean isDirectory(Path path, boolean isFollowLinks) {
++	public static boolean isDirectory(@MaybeToFileSupported Path path, boolean isFollowLinks) {
+ 		if (null == path) {
+ 			return false;
+ 		}
+@@ -622,7 +625,7 @@ public class PathUtil {
+ 	 * @return 是否存在
+ 	 * @since 5.5.3
+ 	 */
+-	public static boolean exists(Path path, boolean isFollowLinks) {
++	public static boolean exists(@MaybeToFileSupported Path path, boolean isFollowLinks) {
+ 		return Files.exists(path, getLinkOptions(isFollowLinks));
+ 	}
+ 
+@@ -760,7 +763,8 @@ public class PathUtil {
+ 	 * @throws IOException IO异常
+ 	 * @since 5.7.7
+ 	 */
+-	protected static void delFile(Path path) throws IOException {
++	@SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this protected method and of the public del(Path), whose documentation does not restrict it to the default file system
++	protected static void delFile(@MaybeToFileSupported Path path) throws IOException {
+ 		try {
+ 			Files.delete(path);
+ 		} catch (AccessDeniedException e) {
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/file/visitor/DelVisitor.java b/hutool-core/src/main/java/cn/hutool/core/io/file/visitor/DelVisitor.java
+index 4e435fb..8ddf80b 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/file/visitor/DelVisitor.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/file/visitor/DelVisitor.java
+@@ -6,6 +6,7 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.SimpleFileVisitor;
+ import java.nio.file.attribute.BasicFileAttributes;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * 删除操作的FileVisitor实现，用于递归遍历删除文件夹
+@@ -13,12 +14,12 @@ import java.nio.file.attribute.BasicFileAttributes;
+  * @author looly
+  * @since 5.5.1
+  */
+-public class DelVisitor extends SimpleFileVisitor<Path> {
++public class DelVisitor extends SimpleFileVisitor<@MaybeToFileSupported Path> {
+ 
+ 	public static DelVisitor INSTANCE = new DelVisitor();
+ 
+ 	@Override
+-	public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
++	public FileVisitResult visitFile(@MaybeToFileSupported Path file, BasicFileAttributes attrs) throws IOException {
+ 		Files.delete(file);
+ 		return FileVisitResult.CONTINUE;
+ 	}
+@@ -33,7 +34,7 @@ public class DelVisitor extends SimpleFileVisitor<Path> {
+ 	 * @throws IOException IO异常
+ 	 */
+ 	@Override
+-	public FileVisitResult postVisitDirectory(Path dir, IOException e) throws IOException {
++	public FileVisitResult postVisitDirectory(@MaybeToFileSupported Path dir, IOException e) throws IOException {
+ 		if (e == null) {
+ 			Files.delete(dir);
+ 			return FileVisitResult.CONTINUE;
+diff --git a/hutool-core/src/main/java/cn/hutool/core/io/resource/FileResource.java b/hutool-core/src/main/java/cn/hutool/core/io/resource/FileResource.java
+index 06b661e..3be477d 100755
+--- a/hutool-core/src/main/java/cn/hutool/core/io/resource/FileResource.java
++++ b/hutool-core/src/main/java/cn/hutool/core/io/resource/FileResource.java
+@@ -10,6 +10,7 @@ import java.io.InputStream;
+ import java.io.Serializable;
+ import java.net.URL;
+ import java.nio.file.Path;
++import org.checkerframework.checker.pathtofile.qual.MaybeToFileSupported;
+ 
+ /**
+  * 文件资源访问对象，支持{@link Path} 和 {@link File} 访问
+@@ -39,7 +40,8 @@ public class FileResource implements Resource, Serializable {
+ 	 * @param path 文件
+ 	 * @since 4.4.1
+ 	 */
+-	public FileResource(Path path) {
++	@SuppressWarnings("pathtofile:method.invocation") // true positive: path is a parameter of this public constructor, whose documentation does not restrict it to the default file system
++	public FileResource(@MaybeToFileSupported Path path) {
+ 		this(path.toFile());
+ 	}
+ 
 diff --git a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java b/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java
 index 08e9e7d..c0567b3 100755
 --- a/hutool-core/src/main/java/cn/hutool/core/io/watch/WatchMonitor.java
