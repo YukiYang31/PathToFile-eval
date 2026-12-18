@@ -20,6 +20,21 @@ warnings() {
   grep -cE 'warning: \[' "$1" || true
 }
 
+# Writes work/github.tsv: each subject's GitHub stars and the date of the latest commit on its
+# default branch.  Both are read at run time, so they change from run to run.
+for subject in $subjects; do
+  repo=$(grep "^$subject|" subjects.txt | cut -d'|' -f2)
+  stars=$(curl -sf "https://api.github.com/repos/$repo" | grep -m1 '"stargazers_count"' | tr -dc 0-9)
+  [ -n "$stars" ] || { echo "cannot read the stars of $repo from the GitHub API" >&2; exit 1; }
+  # Fetches only the latest commit object, without its tree.
+  tmp=$(mktemp -d)
+  git init -q "$tmp"
+  git -C "$tmp" fetch -q --depth 1 --filter=tree:0 "https://github.com/$repo.git" HEAD
+  last_commit=$(git -C "$tmp" log -1 --format=%cs FETCH_HEAD)
+  rm -rf "$tmp"
+  printf '%s\t%s\t%s\n' "$subject" "$stars" "$last_commit"
+done > work/github.tsv
+
 # Prints the number of matches of extended regex $2 in the lines that patch $1 adds, other than
 # import statements and suppressions, whose comments may name a qualifier.
 added() {
@@ -55,14 +70,17 @@ for subject in $subjects; do
 done
 
 {
-  printf 'subject\tJava files\tcode lines\ttoFile call sites'
+  printf 'subject\trepository\tGitHub stars\tlast commit'
+  printf '\tJava files\tcode lines\ttoFile call sites'
   printf '\tPath implementations\tFileSystem subclasses\tdeclarations of type Path'
   printf '\twarnings without annotations\tqualifiers written\tclass-level defaults'
   printf '\ttrue positives\tfalse positives of the PathToFile Checker'
   printf '\tfalse positives of the Checker Framework\n'
   for subject in $subjects; do
     dir=results/$subject
-    printf '%s\t%s' "$subject" "$(cut -f2 "$dir/counts.tsv" | paste -s)"
+    repo=$(grep "^$subject|" subjects.txt | cut -d'|' -f2)
+    printf '%s\thttps://github.com/%s\t%s' "$subject" "$repo" "$(grep "^$subject	" work/github.tsv | cut -f2-)"
+    printf '\t%s' "$(cut -f2 "$dir/counts.tsv" | paste -s)"
     printf '\t%s' "$(warnings "$dir/unannotated.log")"
     patch=annotations/$subject.patch
     if [ -f "$patch" ]; then
@@ -77,8 +95,9 @@ done
       printf '\t0\t0\t0\t0\t0\n'
     fi
   done
-} | awk -F'\t' -v OFS=',' '
-  NR > 1 { for (i = 2; i <= NF; i++) total[i] += $i }
+} | awk -F'\t' -v OFS=',' -v first=5 '
+  # Columns before column first are not counts and get no total.
+  NR > 1 { for (i = first; i <= NF; i++) total[i] += $i }
   # Writes CSV: a field that contains a comma or a double quote is quoted, its quotes doubled.
   {
     for (i = 1; i <= NF; i++) {
@@ -90,7 +109,12 @@ done
     $1 = $1
     print
   }
-  END { printf "total"; for (i = 2; i <= NF; i++) printf ",%d", total[i]; printf "\n" }
+  END {
+    printf "total"
+    for (i = 2; i < first; i++) printf ","
+    for (i = first; i <= NF; i++) printf ",%d", total[i]
+    printf "\n"
+  }
 ' > summary.csv
 
 echo "== summary.csv"

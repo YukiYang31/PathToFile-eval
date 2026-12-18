@@ -1,9 +1,9 @@
-subject,Java files,code lines,toFile call sites,Path implementations,FileSystem subclasses,declarations of type Path,warnings without annotations,qualifiers written,class-level defaults,true positives,false positives of the PathToFile Checker,false positives of the Checker Framework
-junit,887,49581,7,0,0,158,24,78,0,0,5,14
-liquibase,1087,94514,8,0,0,43,4,17,0,3,0,0
-maven-resolver,619,46134,29,0,0,352,8,31,47,24,2,1
-fabric-loader,159,15036,14,0,0,155,16,18,0,0,4,9
-spring-boot-loader,79,6771,7,1,1,84,33,54,0,1,3,0
-hutool,1555,110061,12,0,0,168,14,28,0,6,7,0
-bundletool,389,41100,43,0,0,344,11,114,0,36,10,3
-total,4775,363197,120,1,1,1304,110,340,47,70,31,27
+subject,repository,GitHub stars,last commit,Java files,code lines,toFile call sites,Path implementations,FileSystem subclasses,declarations of type Path,warnings without annotations,qualifiers written,class-level defaults,true positives,false positives of the PathToFile Checker,false positives of the Checker Framework
+junit,https://github.com/junit-team/junit-framework,7070,2026-12-18,887,49581,7,0,0,158,24,78,0,0,5,14
+liquibase,https://github.com/liquibase/liquibase,5662,2026-12-10,1087,94514,8,0,0,43,4,17,0,3,0,0
+maven-resolver,https://github.com/apache/maven-resolver,150,2026-12-14,619,46134,29,0,0,352,8,31,47,24,2,1
+fabric-loader,https://github.com/FabricMC/fabric-loader,914,2026-10-19,159,15036,14,0,0,155,16,18,0,0,4,9
+spring-boot-loader,https://github.com/spring-projects/spring-boot,81977,2026-12-17,79,6771,7,1,1,84,33,54,0,1,3,0
+hutool,https://github.com/chinabugotech/hutool,30206,2026-10-09,1555,110061,12,0,0,168,14,28,0,6,7,0
+bundletool,https://github.com/google/bundletool,4061,2025-12-15,389,41100,43,0,0,344,11,114,0,36,10,3
+total,,,,4775,363197,120,1,1,1304,110,340,47,70,31,27

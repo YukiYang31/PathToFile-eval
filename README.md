@@ -37,7 +37,12 @@ is if this directory is next to the two above. Set the environment variable
 
 This fetches the seven libraries at fixed commits (each library's default
 branch as of 2026-12-01), counts and type-checks each one, and rewrites
-`summary.csv` and every file in `results/`. On a 32-core machine it took 4
+`summary.csv` and every file in `results/`. If the run reproduces,
+`git status` shows no change afterwards, except in the `GitHub stars` and
+`last commit` columns of `summary.csv`: these are read from GitHub at run
+time, the last commit being the latest on each library's default branch.
+spring-boot-loader is one module of Spring Boot, so its stars are those of
+the whole Spring Boot repository. On a 32-core machine it took 4
 minutes with the libraries already fetched and their classpaths resolved; the
 first run also fetches and resolves, which took roughly 7 minutes more.
 
@@ -66,7 +71,7 @@ the jars are there.
 | JDK 17, in `JAVA17_HOME` | 17 | bundletool's Gradle wrapper, which does not run on JDK 25 |
 | git | 2.52 | fetching the libraries |
 | Maven | 3.9.9 | resolving compile classpaths and the jars of the reproductions |
-| curl | 8 | the one jar of the reproductions that is not on Maven Central |
+| curl | 8 | reading each library's GitHub stars; the one jar of the reproductions that is not on Maven Central |
 | [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
 
 JUnit, fabric-loader, spring-boot-loader and bundletool resolve their
@@ -95,7 +100,7 @@ These decide nothing. They can be read and rerun.
 ### 2. Results: output of the scripts
 
 Nothing in `summary.csv` or `results/` was written or edited by hand or by the
-AI assistant. `./run-all.sh` regenerates all of it. The last three columns of
+AI assistant. `./run-all.sh` regenerates all of it. Three columns of
 `summary.csv` (true positives, false positives of the PathToFile Checker,
 false positives of the Checker Framework) count the comments in
 `annotations/`, which are judgments (see below).
